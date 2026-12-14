@@ -21,7 +21,7 @@ window.COUPONS = [
   { id:"takashimaya", cat:"百貨", name:"高島屋 Takashimaya", deal:"95 折（5% OFF）", end:null, area:"tokyo",
     stores:"新宿高島屋、日本橋高島屋、大阪難波、京都等全日本分店", cond:"單件未稅滿 ¥3,000（部分精品與食品除外）", how:"免稅櫃檯出示護照領取 Hello Kitty 外國人購物卡（免下載條碼，效期 1 個月）", combo:"不可與其他優惠併用", img:[], tip:"領卡後可重複使用，刷 YouTrip 享 0% 手續費" },
   { id:"mitsui", cat:"百貨", name:"三井 Outlet / LaLaport", deal:"最高 10% OFF 優惠券本 ＋ 贈品", end:null, area:"tokyo",
-    stores:"三井 Mitsui Outlet Park、LaLaport（含台場 DiverCity 等）", cond:"依各設施與專櫃規定", how:"至綜合服務台出示 QR Code 兌換外國旅客優惠券本", combo:"依專櫃公告", link:"https://livejapan.com/public/operation/coupon/top/ja.html", img:[] },
+    stores:"三井 Mitsui Outlet Park、LaLaport（含台場 DiverCity 等）", cond:"依各設施與專櫃規定", how:"至綜合服務台出示 QR Code 兌換外國旅客優惠券本", combo:"依專櫃公告", link:"https://livejapan.com/public/operation/coupon/mitsui/zh-tw.html", img:[] },
   { id:"kintetsu", cat:"百貨", name:"近鐵百貨店", deal:"5% OFF", end:"2026-12-31", area:"other",
     stores:"近鐵百貨店（關西為主）", cond:"未稅滿 ¥2,000", how:"結帳出示", combo:"", img:["kintetsu.jpg"] },
 
@@ -35,15 +35,15 @@ window.COUPONS = [
   { id:"ana-haneda", cat:"免稅店", name:"ANA DUTY FREE 羽田 T2/T3", deal:"5% OFF", end:"2027-03-31", area:"airport",
     stores:"羽田機場第 2、第 3 航廈 ANA 免稅店", cond:"部分品項除外；需事先線上預約", how:"出示優惠碼 6600-5513", combo:"", img:["ana-haneda.jpg"] },
   { id:"tiat-haneda", cat:"免稅店", name:"羽田 TIAT DUTY FREE（線上預購）", deal:"免稅 ＋ 即時 5% OFF", end:null, area:"airport",
-    stores:"羽田機場出境免稅店（事前線上訂購、機場取貨）", cond:"需透過指定連結完成事前預購", how:"點選連結預訂，結帳自動享 5% OFF", combo:"不可併用", link:"https://travelcontentsapp.com/jp/coupon/", img:[] },
+    stores:"羽田機場出境免稅店（事前線上訂購、機場取貨）", cond:"需透過指定連結完成事前預購", how:"點選連結預訂，結帳自動享 5% OFF", combo:"不可併用", link:"https://travelcontentsapp.com/coupon/haneda-airport-tiat-duty-free/", img:[] },
   { id:"aeon", cat:"免稅店", name:"永旺 AEON", deal:"免稅 10% ＋ 5% OFF", end:"2027-02-28", area:"nationwide",
     stores:"全日本 AEON 超市、AEON Style 與指定免稅商場", cond:"需符合免稅條件", how:"手機開啟電子優惠券畫面於結帳前出示", combo:"不可併用", img:[], tip:"採買超市零食、日用品很好用，可刷 YouTrip" },
   { id:"wamazing", cat:"免稅店", name:"完美行 WAmazing 線上免稅", deal:"免稅 ＋ 7% OFF（最高折 ¥10,000）", end:"2026-12-31", area:"airport",
     stores:"線上訂購，羽田／成田機場及指定車站自動取貨機領取", cond:"折扣前滿 ¥22,000（無名額上限）；特價品、家電與部分商品除外", how:"結帳輸入官方折扣碼 444JJA（需於取貨日前先預約）", combo:"不可併用", link:"https://tw.wamazing.com/kaimono/st/coupon-list", img:[], tip:"12/31 前下單享 7% OFF，可選 1/10 回程機場取貨免扛行李" },
   { id:"handmade-ikebukuro", cat:"美食・景點", name:"HANDMADE GARDENS 池袋", deal:"DIY 手作課程 8 折 ＋ 購物 95 折", end:null, area:"tokyo",
-    stores:"東京池袋（LikeJapan 合作店）", cond:"依 LikeJapan 活動頁規定", how:"點選連結開啟 LikeJapan 頁面出示", combo:"不可併用", link:"https://app.likejapan.com/zh-cn/category/shopping-mall", img:[], tip:"就在池袋住處周邊，適合親子室內行程備案" },
+    stores:"東京池袋（LikeJapan 合作店）", cond:"依 LikeJapan 活動頁規定", how:"點選連結開啟 LikeJapan 頁面出示", combo:"不可併用", link:"https://app.likejapan.com/zh-hk/coupon/handmade-gardens", img:[], tip:"就在池袋住處周邊，適合親子室內行程備案" },
   { id:"donki", cat:"免稅店", name:"唐吉訶德（電子券）", deal:"免稅 + 5% OFF；未稅滿 ¥30,000 為 7%", end:null, area:"nationwide",
-    stores:"唐吉訶德全國免稅店", cond:"未稅滿 ¥10,000，需免稅資格", how:"手機連網開啟電子券頁面（截圖無效），付款前出示", combo:"", link:"https://reurl.cc/54yOlV",
+    stores:"唐吉訶德全國免稅店", cond:"未稅滿 ¥10,000，需免稅資格", how:"手機連網開啟電子券頁面（截圖無效），付款前出示", combo:"", link:"https://japanportal.donki-global.com/coupon/cp001_zhtw.html",
     tip:"打不出 7% 選項時，改用無痕／私密瀏覽開啟；刷 YouTrip 選 JPY 扣款享 0% 手續費", img:[] },
 
   // ===== 電器 =====
@@ -61,8 +61,8 @@ window.COUPONS = [
     stores:"Joshin 免稅店（關西為主）", cond:"限免稅門市", how:"結帳出示新版條碼", combo:"不可併用", img:["joshin.jpg"], tip:"已更新效期至 2027/10/31" },
 
   // ===== 藥妝 =====
-  { id:"fukutaro", cat:"藥妝", name:"福太郎藥妝 Fukutaro", deal:"免稅 10% ＋ 最高 8% OFF", end:null, area:"tokyo",
-    stores:"東京、千葉地區指定免稅門市", cond:"限免稅結帳，達指定消費門檻", how:"結帳前透過 Joy Pass 頁面出示優惠券", combo:"不可併用", link:"https://travelcontentsapp.com/jp/coupon/", img:[] },
+  { id:"fukutaro", cat:"藥妝", name:"福太郎藥妝 Fukutaro", deal:"免稅 10% ＋ 最高 8% OFF", end:"2027-04-30", area:"tokyo",
+    stores:"東京、千葉地區指定免稅門市", cond:"限免稅結帳，達指定消費門檻", how:"結帳前出示優惠券畫面（結帳後不能補折）", combo:"不可併用", link:"https://matcha-jp.com/tw/coupon/143", img:[] },
   { id:"daikoku", cat:"藥妝", name:"大國藥妝 Daikoku Drug", deal:"3% / 5% / 8%（滿 1 / 3 / 5 萬，免稅另計）", end:null, area:"nationwide",
     stores:"全日本大國藥妝免稅店（東京池袋、新宿皆有分店）", cond:"限免稅結帳", how:"手機開啟樂吃購優惠券畫面出示給店員", combo:"不可併用", link:"https://www.letsgojp.com/coupon/336446/", img:[], tip:"可刷 YouTrip；另有官方全球旗艦店網購碼 04b2026（滿 ¥10,000 折 ¥1,200，至 2027/3/31）" },
   { id:"matsukiyo", cat:"藥妝", name:"松本清 matsukiyo", deal:"3% / 5% / 7%（滿 1 / 3 / 5 萬）", end:"2027-03-31", area:"nationwide",
