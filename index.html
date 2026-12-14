@@ -128,7 +128,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 </header>
 
 <main class="wrap">
-  <div class="summary" id="summary"></div>
+  <div class="count" id="count"></div>
   <div id="list"></div>
   <footer>
     個人旅遊備忘用。實際適用店舖、除外商品與期限以券面與店家公告為準；2026/11 起日本改為先付全額、機場退稅，但店家優惠券仍可現場折抵，刷 YouTrip 請選擇 JPY 扣款。
@@ -184,18 +184,9 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     const b=document.createElement("button"); b.className="chip"; b.textContent=name;
     b.setAttribute("aria-pressed", name===cat); b.onclick=()=>{cat=name; render();}; b.dataset.cat=name; chips.appendChild(b);
   });
-  const tb=document.createElement("button"); tb.className="chip toggle"; tb.textContent="只看這趟用得到";
-  tb.setAttribute("aria-pressed","false"); tb.onclick=()=>{onlyTrip=!onlyTrip; render();}; chips.prepend(tb);
   document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase(); render();});
 
-  const usable = C.filter(c=>c._usable).length;
-  const soon = C.filter(c=>c._s.k==="soon").length;
-  const dead = C.filter(c=>c._s.k==="dead").length;
-  document.getElementById("summary").innerHTML =
-    `<div class="stat"><b>${C.length}</b><small>張券（含線上優惠碼）</small></div>`+
-    `<div class="stat"><b style="color:var(--green)">${usable}</b><small>這趟用得到（東京・機場）</small></div>`+
-    `<div class="stat"><b style="color:var(--amber)">${soon}</b><small>旅程中會到期</small></div>`+
-    `<div class="stat"><b style="color:var(--muted)">${dead}</b><small>已過期或出發前失效</small></div>`;
+  document.getElementById("count").textContent = "共 "+C.length+" 張券";
 
   const esc = s => String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 
@@ -221,8 +212,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 
   function render(){
     chips.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.cat===cat));
-    tb.setAttribute("aria-pressed", onlyTrip);
-    let items = C.filter(c=>(cat==="全部"||c.cat===cat) && (!onlyTrip||c._usable) &&
+    let items = C.filter(c=>(cat==="全部"||c.cat===cat) && 
       (!q || (c.name+c.stores+c.deal+c.cat+c.cond+c.how+(c.tip||"")+(c.warn||"")).toLowerCase().includes(q)));
     items.sort((a,b)=> (a._s.rank-b._s.rank) || ((a.end||"9")<(b.end||"9")?-1:1));
     const list=document.getElementById("list");
