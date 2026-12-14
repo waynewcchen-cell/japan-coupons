@@ -36,8 +36,6 @@ window.COUPONS = [
     stores:"羽田機場出境免稅店（事前線上訂購、機場取貨）", cond:"需透過指定連結完成事前預購", how:"點選連結預訂，結帳自動享 5% OFF", combo:"不可併用", link:"https://travelcontentsapp.com/jp/coupon/", img:[] },
   { id:"aeon", cat:"免稅店", name:"永旺 AEON", deal:"免稅 10% ＋ 5% OFF", end:"2027-02-28", area:"nationwide",
     stores:"全日本 AEON 超市、AEON Style 與指定免稅商場", cond:"需符合免稅條件", how:"手機開啟電子優惠券畫面於結帳前出示", combo:"不可併用", img:[], tip:"採買超市零食、日用品很好用，可刷 YouTrip" },
-  { id:"laox", cat:"免稅店", name:"Laox", deal:"免稅 10% + 7% OFF", end:"2026-10-31", area:"tokyo",
-    stores:"Laox 指定門市", cond:"滿 ¥5,000", how:"結帳出示", combo:"不可併用", img:["laox.jpg"] },
   { id:"wamazing", cat:"免稅店", name:"完美行 WAmazing 線上免稅", deal:"免稅 ＋ 7% OFF（最高折 ¥10,000）", end:"2026-12-31", area:"airport",
     stores:"線上訂購，羽田／成田機場及指定車站自動取貨機領取", cond:"折扣前滿 ¥22,000（無名額上限）；特價品、家電與部分商品除外", how:"結帳輸入官方折扣碼 444JJA（需於取貨日前先預約）", combo:"不可併用", link:"https://tw.wamazing.com/kaimono/st/coupon-list", img:[], tip:"12/31 前下單享 7% OFF，可選 1/10 回程機場取貨免扛行李" },
   { id:"handmade-ikebukuro", cat:"美食・景點", name:"HANDMADE GARDENS 池袋", deal:"DIY 手作課程 8 折 ＋ 購物 95 折", end:null, area:"tokyo",
@@ -51,8 +49,6 @@ window.COUPONS = [
     stores:"日本全國 Bic Camera（池袋本店、池袋西口店等）", cond:"折扣後免稅金額仍需滿 ¥5,000（未稅）", how:"結帳出示兩個條碼", combo:"Salonia 券可併用", img:["bic.jpg"], tip:"池袋有多家分店；Bic Camera 吸收 2026/11 退稅新制手續費（¥0），刷 YouTrip 選 JPY" },
   { id:"kojima", cat:"電器", name:"KOJIMA × Bic Camera", deal:"家電 7%、藥妝 5%、清酒 3%（免稅另計）", end:"2027-04-30", area:"nationwide",
     stores:"KOJIMA、Bic Camera 全國免稅門市", cond:"未稅滿 ¥5,000", how:"出示新版 Bic Camera / KOJIMA 通用條碼", combo:"不可併用", link:"https://livejapan.com/public/operation/coupon/biccamera/en.html", img:["kojima.jpg"], tip:"已更新為 2027/04/30 新版（與 Bic Camera 通用）" },
-  { id:"salonia", cat:"電器", name:"Salonia × Bic Camera", deal:"指定美容家電 5% OFF", end:"2026-11-30", area:"tokyo",
-    stores:"Bic Camera 各店", cond:"限免稅結帳", how:"結帳出示", combo:"可與 Bic Camera 券併用", img:["salonia.jpg"] },
   { id:"yamada", cat:"電器", name:"山田電機 YAMADA", deal:"7% OFF（免稅另計）", end:"2027-03-31", area:"tokyo",
     stores:"山田電機指定免稅店（LABI 池袋等）", cond:"折扣後未稅滿 ¥5,000；Apple、遊戲主機、部分 Dyson 與 Panasonic 等除外", how:"結帳出示條碼", combo:"不可併用", img:["yamada.jpg"] },
   { id:"kitamura", cat:"電器", name:"北村相機", deal:"紅標商品 5% OFF", end:"2026-12-31", area:"tokyo",
@@ -144,14 +140,8 @@ window.COUPONS = [
     stores:"日本全國 Nippon Rent-A-Car", cond:"需透過英文官網輸入專屬優惠碼預訂", how:"一般租車碼 iUzM2RfVlJ（10%）；6 天以上長租碼 N5GAeKzEvh（15%）", combo:"不可併用", link:"https://livejapan.com/public/operation/coupon/nipponrentacar/en.html", img:[] },
   { id:"bounce", cat:"其他・線上", name:"Bounce 行李寄放", deal:"5% OFF", end:null, area:"tokyo",
     stores:"東京超過 1,400 個寄放據點（車站／商店）", cond:"線上預約寄放", how:"結帳輸入優惠碼 TOKYOCHEAPO5", combo:"", link:"https://usebounce.com/", img:[], tip:"退房後或轉乘時寄放滑雪大行李很實用" },
-  { id:"tocoo", cat:"其他・線上", name:"ToCoo! 租車", deal:"滿 ¥10,000 折 ¥1,000", end:"2026-03-31", area:"nationwide",
-    stores:"ToCoo! 中文網站預約", cond:"", how:"優惠碼 SAMHVT", combo:"", img:[] },
   { id:"miyoko", cat:"其他・線上", name:"美黛子包車", deal:"95 折", end:null, area:"nationwide",
     stores:"miyoko-jp.com", cond:"", how:"優惠碼 linshibi", combo:"", link:"https://miyoko-jp.com/", img:[] },
   { id:"bankenya", cat:"其他・線上", name:"萬軒屋 日本直送", deal:"滿 ¥10,000 95 折；滿 ¥15,000 9 折", end:null, area:"nationwide",
-    stores:"bankenya.com", cond:"9 折最多折 ¥3,000", how:"優惠碼 linshibi／linshibi2025", combo:"", link:"https://www.bankenya.com/", img:[] },
-  { id:"tsugitsugi", cat:"其他・線上", name:"宿喜宿嬉 TsugiTsugi", deal:"住宿方案再 97 折", end:"2026-03-31", area:"nationwide",
-    stores:"宿喜宿嬉中文網站", cond:"", how:"會員頁輸入折扣碼 676887", combo:"", img:[] },
-  { id:"skischool", cat:"其他・線上", name:"王子／巨人滑雪學校", deal:"95 折", end:"2026-04-30", area:"other",
-    stores:"輕井澤、苗場、神樂、GALA", cond:"2025–26 雪季", how:"報名表填 linshibi", combo:"", img:[] }
+    stores:"bankenya.com", cond:"9 折最多折 ¥3,000", how:"優惠碼 linshibi／linshibi2025", combo:"", link:"https://www.bankenya.com/", img:[] }
 ];
