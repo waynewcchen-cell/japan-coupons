@@ -153,7 +153,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     </div>
     <div class="upd" id="upd"></div>
     <div class="disc">本頁為個人興趣製作，僅供自家旅遊備忘使用，請勿轉發或分享給他人。內容整理自公開資訊，不代表任何店家或品牌，圖片與標誌版權屬原權利人所有。</div>
-    個人旅遊備忘用。實際適用店舖、除外商品與期限以券面與店家公告為準；2026/11 起日本改為先付全額、機場退稅，但店家優惠券仍可現場折抵，刷 YouTrip 請選擇 JPY 扣款。
+    實際適用店舖、除外商品與期限，以券面與店家公告為準。
   </footer>
 </main>
 
@@ -180,7 +180,6 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   const AREA = {tokyo:"東京",airport:"機場",nationwide:"全國連鎖",other:"東京以外"};
   const today = new Date(); today.setHours(0,0,0,0);
   const d = s => { const [y,m,dd]=s.split("-").map(Number); return new Date(y,m-1,dd); };
-  const tripStart = d(T.start), tripEnd = d(T.end);
   const fmt = s => s.replace(/-/g,"/");
   const esc = s => String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
   const store = {
@@ -190,16 +189,14 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 
   function status(c){
     if(!c.end) return {k:"na", t:"券面未標期限", rank:3};
-    const e = d(c.end);
-    if(e < today) return {k:"dead", t:"已過期", rank:9};
-    if(e < tripStart) return {k:"dead", t:fmt(c.end)+" 到期・出發前失效", rank:8};
-    if(e < tripEnd) return {k:"soon", t:fmt(c.end)+" 到期・旅程中失效", rank:1};
+    const days = Math.round((d(c.end)-today)/86400000);
+    if(days < 0) return {k:"dead", t:"已過期", rank:9};
+    if(days <= 14) return {k:"soon", t:(days===0?"今天到期":"剩 "+days+" 天")+"・"+fmt(c.end), rank:1};
     return {k:"ok", t:"至 "+fmt(c.end), rank:2};
   }
   C.forEach(c=>{
     c._s = status(c);
     if(c.area==="other" && c._s.k!=="dead") c._s.rank+=5;
-    if(c._s.k==="soon") c._s.t=fmt(c.end)+" 到期・只剩旅程前兩天";
   });
 
   document.getElementById("today").textContent = "今天 " + today.getFullYear()+"/"+(today.getMonth()+1)+"/"+today.getDate();
@@ -224,6 +221,30 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   const sel=document.getElementById("deadMode"); sel.value=deadMode;
   sel.onchange=()=>{deadMode=sel.value; store.set("deadMode",deadMode); render();};
 
+  const ALIAS=[
+    ["唐吉訶德","ドン・キホーテ","ドンキ","donki","don quijote","驚安"],
+    ["松本清","マツモトキヨシ","マツキヨ","matsukiyo","matsumoto"],
+    ["大國","大国","ダイコク","daikoku"],
+    ["必酷","ビックカメラ","bic camera","biccamera","bic"],
+    ["優衣庫","ユニクロ","uniqlo"],
+    ["三麗鷗","サンリオ","sanrio"],
+    ["無印","無印良品","muji"],
+    ["山田","ヤマダ","yamada"],
+    ["友都八喜","ヨドバシ","yodobashi"],
+    ["成田","narita"],["羽田","haneda"],
+    ["免稅","免税","duty free","tax free"]
+  ];
+  function match(c){
+    if(!q) return true;
+    const hay=(c.name+c.stores+c.deal+c.cat+c.cond+c.how+(c.tip||"")+(c.warn||"")).toLowerCase();
+    if(hay.includes(q)) return true;
+    for(const g of ALIAS){
+      if(g.some(w=>w.toLowerCase().includes(q)||q.includes(w.toLowerCase()))){
+        if(g.some(w=>hay.includes(w.toLowerCase()))) return true;
+      }
+    }
+    return false;
+  }
   function detailRows(c){
     return [["地點",AREA[c.area]+"｜"+c.stores],["條件",c.cond],["使用",c.how],["併用",c.combo]]
       .filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
@@ -235,7 +256,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     const thumb = c.img.length
       ? `<div class="thumb"><img loading="lazy" src="img/${c.img[0]}" alt="${esc(c.name)} 優惠券">${c.img.length>1?`<span class="count2">${c.img.length} 頁</span>`:""}</div>`
       : `<div class="nothumb">${logoImg(c,"")}</div>`;
-    return `<article class="card ${s.k==="dead"?"dead":""} ${isFav?"isfav":""}" data-id="${c.id}">
+    return `<article tabindex="0" role="button" class="card ${s.k==="dead"?"dead":""} ${isFav?"isfav":""}" data-id="${c.id}">
       <button class="star ${isFav?"on":""}" type="button" data-star="${c.id}" aria-label="加入最愛">${isFav?"★":"☆"}</button>
       ${thumb}<div class="body">
       <div class="row1"><div class="name">${esc(c.name)}</div><span class="badge b-${s.k}">${esc(s.t)}</span></div>
@@ -255,7 +276,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     favChip.setAttribute("aria-pressed", favOnly);
 
     let items = C.filter(c=>(cat==="全部"||c.cat===cat) && (!area||c.area===area) && (!favOnly||favs.has(c.id)) &&
-      (!q || (c.name+c.stores+c.deal+c.cat+c.cond+c.how+(c.tip||"")+(c.warn||"")).toLowerCase().includes(q)));
+      match(c));
     items.sort(byRank);
 
     let live=items, dead=[];
@@ -298,9 +319,12 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
       ? c.img.map(f=>`<img src="img/${f}" alt="${esc(c.name)} 優惠券">`).join("")
       : `<div class="face">${logoImg(c,"flogo")}<div class="fn">${esc(c.name)}</div><div class="fd">${esc(c.deal)}</div>${c.how?`<div class="fc">${esc(c.how)}</div>`:""}<div class="fm">備忘卡（非官方券面）｜若需出示網頁，請點上方按鈕開啟原頁面</div></div>`;
     paintVF();
+    history.pushState({v:1},"");
     V.classList.add("open"); document.body.style.overflow="hidden"; VS.scrollTop=0;
   }
-  const close=()=>{V.classList.remove("open"); document.body.style.overflow=""; render();};
+  const hideViewer=()=>{ if(!V.classList.contains("open")) return; V.classList.remove("open"); document.body.style.overflow=""; render(); };
+  const close=()=>{ if(!V.classList.contains("open")) return; if(history.state&&history.state.v) history.back(); else hideViewer(); };
+  window.addEventListener("popstate",hideViewer);
 
   document.getElementById("list").addEventListener("click",e=>{
     const st=e.target.closest("[data-star]");
@@ -308,6 +332,11 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     if(e.target.closest("a")) return;
     const el=e.target.closest(".card"); if(!el) return;
     const c=C.find(x=>x.id===el.dataset.id); if(c) open(c);
+  });
+  document.getElementById("list").addEventListener("keydown",e=>{
+    if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){
+      e.preventDefault(); const c=C.find(x=>x.id===e.target.dataset.id); if(c) open(c);
+    }
   });
   VF.onclick=()=>{ toggleFav(curId); paintVF(); };
   document.getElementById("vclose").onclick=close;
