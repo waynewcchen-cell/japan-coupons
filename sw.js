@@ -1,4 +1,4 @@
-const SHELL = "japan-coupons-shell-v14";
+const SHELL = "japan-coupons-shell-v15";
 const IMG = "japan-coupons-img";
 const CORE = ["./", "./index.html", "./data.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
