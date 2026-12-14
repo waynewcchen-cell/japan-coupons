@@ -76,13 +76,13 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 .settings select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
 
 /* viewer */
-.viewer{position:fixed;inset:0;z-index:20;background:#fff;display:none;flex-direction:column}
+.viewer{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;z-index:20;background:#fff;display:none;flex-direction:column}
 .viewer.open{display:flex}
 .vbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid #eee;background:#fff}
 .vbar b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vbar button{font:inherit;font-size:14px;border:1px solid #ddd;background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;color:#222;flex:none}
 .vbar button.on{background:var(--gold);border-color:var(--gold)}
-.vscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 14px}
+.vscroll{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px}
 .vmeta{max-width:680px;margin:0 auto 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .vmeta .vdeal{color:var(--red);font-weight:900;font-size:16px}
 .vmeta a.vbtn{display:inline-block;margin-top:4px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px;align-self:flex-start}
@@ -323,13 +323,13 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
       `${c.tip?`<div class="tip">${esc(c.tip)}</div>`:""}`+
       `${c.link?`<a class="vbtn" href="${c.link}" target="_blank" rel="noopener">開啟優惠券／網站 ↗</a>`:""}`;
     VI.innerHTML = c.img.length
-      ? c.img.map(f=>`<img src="img/${f}" alt="${esc(c.name)} 優惠券">`).join("")
+      ? c.img.map(f=>`<img decoding="async" src="img/${f}" alt="${esc(c.name)} 優惠券">`).join("")
       : `<div class="face">${logoImg(c,"flogo")}<div class="fn">${esc(c.name)}</div><div class="fd">${esc(c.deal)}</div>${c.how?`<div class="fc">${esc(c.how)}</div>`:""}<div class="fm">備忘卡（非官方券面）｜若需出示網頁，請點上方按鈕開啟原頁面</div></div>`;
     paintVF();
     history.pushState({v:1},"");
-    V.classList.add("open"); document.body.style.overflow="hidden"; VS.scrollTop=0;
+    V.classList.add("open"); VS.scrollTop=0;
   }
-  const hideViewer=()=>{ if(!V.classList.contains("open")) return; V.classList.remove("open"); document.body.style.overflow=""; render(); };
+  const hideViewer=()=>{ if(!V.classList.contains("open")) return; V.classList.remove("open"); render(); };
   const close=()=>{ if(!V.classList.contains("open")) return; if(history.state&&history.state.v) history.back(); else hideViewer(); };
   window.addEventListener("popstate",hideViewer);
 
