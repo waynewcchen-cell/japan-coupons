@@ -160,9 +160,17 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   .card:hover{box-shadow:0 6px 18px rgba(30,50,80,.14);transform:translateY(-2px);transition:.15s}
   .vmeta,.vimgs{margin-left:auto;margin-right:auto}
 }
+.snow{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.snow::before,.snow::after{content:"";position:absolute;inset:-200px 0 0 0;background-repeat:repeat;will-change:transform}
+.snow::before{background-size:240px 240px;opacity:.85;background-image:radial-gradient(2.5px 2.5px at 30px 40px,#fff 60%,transparent 100%),radial-gradient(2px 2px at 110px 90px,rgba(255,255,255,.9) 60%,transparent 100%),radial-gradient(3px 3px at 190px 30px,#fff 60%,transparent 100%),radial-gradient(2px 2px at 70px 180px,rgba(255,255,255,.85) 60%,transparent 100%),radial-gradient(2.5px 2.5px at 160px 150px,#fff 60%,transparent 100%),radial-gradient(1.8px 1.8px at 220px 210px,rgba(255,255,255,.8) 60%,transparent 100%);animation:snowfall 14s linear infinite}
+.snow::after{background-size:320px 320px;opacity:.6;background-image:radial-gradient(3.5px 3.5px at 60px 70px,#fff 55%,transparent 100%),radial-gradient(2.5px 2.5px at 170px 40px,rgba(255,255,255,.9) 55%,transparent 100%),radial-gradient(3px 3px at 260px 130px,#fff 55%,transparent 100%),radial-gradient(2px 2px at 120px 240px,rgba(255,255,255,.85) 55%,transparent 100%),radial-gradient(3px 3px at 290px 280px,#fff 55%,transparent 100%);animation:snowfall2 22s linear infinite}
+@keyframes snowfall{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(18px,240px,0)}}
+@keyframes snowfall2{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-24px,320px,0)}}
+@media (prefers-reduced-motion:reduce){.snow::before,.snow::after{animation:none}}
 </style>
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
 <div class="hero">
   <div class="wrap">
     <h1>日本優惠券夾</h1>
