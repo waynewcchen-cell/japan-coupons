@@ -1,16 +1,19 @@
-const CACHE = "japan-coupons-v4";
+const SHELL = "japan-coupons-shell-v5";
+const IMG = "japan-coupons-img";
 const CORE = ["./", "./index.html", "./data.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
+  e.waitUntil(
+    caches.open(SHELL).then(c => Promise.allSettled(CORE.map(u => c.add(u))))
+  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", e => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== SHELL && k !== IMG).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", e => {
@@ -18,20 +21,21 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  // 圖片：快取優先，沒有才下載並存起來
   if (url.pathname.includes("/img/")) {
     e.respondWith(
-      caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      caches.open(IMG).then(async cache => {
+        const cached = await cache.match(e.request);
+        if (cached) return cached;
+        const res = await fetch(e.request);
+        if (res.ok) cache.put(e.request, res.clone());
         return res;
-      }))
+      })
     );
     return;
   }
 
-  // 網頁與資料：先秒開快取版，同時背景更新，下次開啟就是新版
   e.respondWith(
-    caches.open(CACHE).then(async cache => {
+    caches.open(SHELL).then(async cache => {
       const cached = await cache.match(e.request, { ignoreSearch: true });
       const net = fetch(e.request).then(async res => {
         if (res.ok) {
