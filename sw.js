@@ -1,4 +1,4 @@
-const CACHE = "japan-coupons-v2";
+const CACHE = "japan-coupons-v3";
 const CORE = ["./", "./index.html", "./data.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -18,28 +18,27 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  // 優惠券圖片：優先讀快取，沒有再抓網路並存起來
+  // 圖片：快取優先，沒有才下載並存起來
   if (url.pathname.includes("/img/")) {
     e.respondWith(
       caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, copy));
-        }
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
         return res;
       }))
     );
     return;
   }
 
-  // 主程式與 data.js：優先抓最新網路版，離線時自動改讀快取
+  // 網頁與資料：先秒開快取版，同時背景更新，下次開啟就是新版
   e.respondWith(
-    fetch(e.request).then(res => {
-      if (res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-      }
-      return res;
-    }).catch(() => caches.match(e.request))
+    caches.open(CACHE).then(async cache => {
+      const cached = await cache.match(e.request, { ignoreSearch: true });
+      const net = fetch(e.request).then(res => {
+        if (res.ok) cache.put(e.request, res.clone());
+        return res;
+      }).catch(() => null);
+      if (cached) { e.waitUntil(net); return cached; }
+      return (await net) || Response.error();
+    })
   );
 });

@@ -12,8 +12,6 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>日本優惠券夾</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f1e7; --paper:#fffdf8; --ink:#231f1a; --muted:#6f665b; --line:#e4dccd;
@@ -22,7 +20,7 @@
   --r:14px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px}
@@ -149,8 +147,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
         <option value="fold">收合在最下面</option>
         <option value="hide">完全隱藏</option>
         <option value="inline">留在原處（淡色）</option>
-      </select>
-    </div>
+\1    <div class="settings"><button class="chip" id="dlAll" type="button">下載全部券面供離線使用</button><span id="dlMsg"></span></div>
     <div class="upd" id="upd"></div>
     <div class="disc">本頁為個人興趣製作，僅供自家旅遊備忘使用，請勿轉發或分享給他人。內容整理自公開資訊，不代表任何店家或品牌，圖片與標誌版權屬原權利人所有。</div>
     實際適用店舖、除外商品與期限，以券面與店家公告為準。
@@ -217,7 +214,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   });
   const airChip=document.createElement("button"); airChip.className="chip"; airChip.textContent="✈ 機場";
   airChip.onclick=()=>{area=(area==="airport")?"":"airport"; render();}; chips.appendChild(airChip);
-  document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase(); render();});
+  let qt; document.getElementById("q").addEventListener("input",e=>{const v=e.target.value.trim().toLowerCase(); clearTimeout(qt); qt=setTimeout(()=>{q=v; render();},120);});
   const sel=document.getElementById("deadMode"); sel.value=deadMode;
   sel.onchange=()=>{deadMode=sel.value; store.set("deadMode",deadMode); render();};
 
@@ -254,7 +251,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   function card(c){
     const s=c._s, isFav=favs.has(c.id);
     const thumb = c.img.length
-      ? `<div class="thumb"><img loading="lazy" src="img/${c.img[0]}" alt="${esc(c.name)} 優惠券">${c.img.length>1?`<span class="count2">${c.img.length} 頁</span>`:""}</div>`
+      ? `<div class="thumb"><img loading="lazy" decoding="async" src="img/${c.img[0]}" alt="${esc(c.name)} 優惠券">${c.img.length>1?`<span class="count2">${c.img.length} 頁</span>`:""}</div>`
       : `<div class="nothumb">${logoImg(c,"")}</div>`;
     return `<article tabindex="0" role="button" class="card ${s.k==="dead"?"dead":""} ${isFav?"isfav":""}" data-id="${c.id}">
       <button class="star ${isFav?"on":""}" type="button" data-star="${c.id}" aria-label="加入最愛">${isFav?"★":"☆"}</button>
@@ -298,6 +295,16 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     list.innerHTML=out;
   }
   render();
+
+  const dl=document.getElementById("dlAll"), dm=document.getElementById("dlMsg");
+  dl.onclick=async()=>{
+    const files=[...new Set(C.flatMap(c=>c.img))]; let n=0; dl.disabled=true;
+    for(const f of files){
+      try{ await fetch("img/"+f); }catch(e){}
+      dm.textContent=" "+(++n)+" / "+files.length;
+    }
+    dm.textContent=" 完成，已可離線查看"; dl.disabled=false;
+  };
 
   // viewer
   const V=document.getElementById("viewer"), VM=document.getElementById("vmeta"), VI=document.getElementById("vimgs"),
