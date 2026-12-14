@@ -101,6 +101,15 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   .card dl,.card .tip,.card .warn{display:none}
   .card a{font-size:12px}
 }
+
+/* PWA install */
+.install{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:15;background:var(--ink);color:var(--paper);border-radius:14px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:520px;margin:0 auto}
+.install.show{display:flex}
+.install .t{flex:1;font-size:14px;line-height:1.4}
+.install .t b{display:block;font-size:15px}
+.install button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+#installBtn{background:var(--red);color:#fff}
+#installClose{background:transparent;color:#bbb;padding:8px}
 </style>
 </head>
 <body>
@@ -135,6 +144,11 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   <div class="vhint">給店員掃碼時，請把螢幕亮度調高</div>
 </div>
 
+<div class="install" id="installBar" role="region" aria-label="安裝 App">
+  <div class="t" id="installText"><b>安裝成 App</b>離線也能開條碼</div>
+  <button id="installBtn" type="button">安裝</button>
+  <button id="installClose" type="button" aria-label="關閉">✕</button>
+</div>
 <script src="data.js"></script>
 <script>
 (function(){
@@ -246,6 +260,35 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
 }
+})();
+
+// PWA 安裝引導
+(function(){
+  const bar=document.getElementById("installBar"), txt=document.getElementById("installText"),
+        btn=document.getElementById("installBtn"), cls=document.getElementById("installClose");
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if(standalone || localStorage.getItem("installDismissed")==="1") return;
+  let deferred=null;
+  const hide=(perm)=>{bar.classList.remove("show"); if(perm) localStorage.setItem("installDismissed","1");};
+  cls.onclick=()=>hide(true);
+  window.addEventListener("appinstalled",()=>hide(true));
+  window.addEventListener("beforeinstallprompt",e=>{
+    e.preventDefault(); deferred=e;
+    txt.innerHTML="<b>安裝成 App</b>離線也能開條碼";
+    btn.textContent="安裝"; btn.style.display="";
+    btn.onclick=async()=>{ deferred.prompt(); await deferred.userChoice; deferred=null; hide(false); };
+    bar.classList.add("show");
+  });
+  const ua=navigator.userAgent;
+  const isIOS=/iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  if(isIOS){
+    const isSafari=/Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Line|FBAN|FBAV|Instagram/.test(ua);
+    txt.innerHTML = isSafari
+      ? "<b>安裝成 App</b>點下方 <b style='display:inline'>分享 ⬆️</b> → 選「加入主畫面」"
+      : "<b>安裝成 App</b>請改用 <b style='display:inline'>Safari</b> 開啟本頁，再點分享 ⬆️ →「加入主畫面」";
+    btn.style.display="none";
+    setTimeout(()=>bar.classList.add("show"),1500);
+  }
 })();
 </script>
 </body>
