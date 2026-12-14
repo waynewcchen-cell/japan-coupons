@@ -1,4 +1,4 @@
-const CACHE = "japan-coupons-v3";
+const CACHE = "japan-coupons-v4";
 const CORE = ["./", "./index.html", "./data.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -33,8 +33,19 @@ self.addEventListener("fetch", e => {
   e.respondWith(
     caches.open(CACHE).then(async cache => {
       const cached = await cache.match(e.request, { ignoreSearch: true });
-      const net = fetch(e.request).then(res => {
-        if (res.ok) cache.put(e.request, res.clone());
+      const net = fetch(e.request).then(async res => {
+        if (res.ok) {
+          if (cached) {
+            const [a, b] = await Promise.all([cached.clone().text(), res.clone().text()]);
+            if (a !== b) {
+              await cache.put(e.request, res.clone());
+              const cs = await self.clients.matchAll();
+              cs.forEach(c => c.postMessage("updated"));
+            }
+          } else {
+            cache.put(e.request, res.clone());
+          }
+        }
         return res;
       }).catch(() => null);
       if (cached) { e.waitUntil(net); return cached; }

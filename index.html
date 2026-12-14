@@ -98,6 +98,9 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 .face .fm{margin-top:14px;font-size:12px;color:#888}
 .vhint{font-size:12px;color:#777;text-align:center;padding:6px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid #f0f0f0}
 
+.updbar{position:fixed;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));z-index:30;display:none;align-items:center;justify-content:space-between;gap:10px;max-width:420px;margin:0 auto;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.updbar.show{display:flex}
+.updbar button{font:inherit;font-weight:700;border:0;border-radius:8px;background:var(--red);color:#fff;padding:7px 14px;cursor:pointer}
 /* PWA install */
 .install{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:15;background:var(--ink);color:var(--paper);border-radius:14px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:520px;margin:0 auto}
 .install.show{display:flex}
@@ -167,6 +170,8 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   </div>
   <div class="vhint">給店員掃碼時，請把螢幕亮度調高</div>
 </div>
+
+<div class="updbar" id="updBar"><span>有新版本</span><button id="updBtn" type="button">立即更新</button></div>
 
 <div class="install" id="installBar" role="region" aria-label="安裝 App">
   <div class="t" id="installText"><b>安裝成 App</b>離線也能開條碼</div>
@@ -356,6 +361,10 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+    navigator.serviceWorker.addEventListener("message", e => {
+      if (e.data === "updated") document.getElementById("updBar").classList.add("show");
+    });
+    document.getElementById("updBtn").onclick = () => location.reload();
   }
 })();
 
