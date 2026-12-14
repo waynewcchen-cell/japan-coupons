@@ -79,9 +79,12 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 .viewer{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;z-index:20;background:#fff;display:none;flex-direction:column}
 .viewer.open{display:flex}
 .vbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid #eee;background:#fff}
-.vbar b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar b{font-size:15px;flex:1;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vbar button{font:inherit;font-size:14px;border:1px solid #ddd;background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;color:#222;flex:none}
 .vbar button.on{background:var(--gold);border-color:var(--gold)}
+.vbar button#vclose{padding:9px 14px;font-weight:700}
+.vbar button.vstar{width:44px;height:44px;padding:0;border-radius:50%;font-size:22px;line-height:1;color:#9a9185}
+.vbar button.vstar.on{color:#231f1a}
 .vscroll{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px}
 .vmeta{max-width:680px;margin:0 auto 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .vmeta .vdeal{color:var(--red);font-weight:900;font-size:16px}
@@ -157,7 +160,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 </main>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true">
-  <div class="vbar"><b id="vtitle"></b><button id="vfav" type="button">☆ 最愛</button><button id="vclose" type="button">關閉</button></div>
+  <div class="vbar"><button id="vclose" type="button" aria-label="返回">‹ 返回</button><b id="vtitle"></b><button id="vfav" type="button" class="vstar" aria-label="加入最愛">☆</button></div>
   <div class="vscroll" id="vscroll">
     <div class="vmeta" id="vmeta"></div>
     <div class="vimgs" id="vimgs"></div>
@@ -312,7 +315,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   const V=document.getElementById("viewer"), VM=document.getElementById("vmeta"), VI=document.getElementById("vimgs"),
         VS=document.getElementById("vscroll"), VF=document.getElementById("vfav");
   let curId=null;
-  function paintVF(){ const on=favs.has(curId); VF.textContent=on?"★ 已加入":"☆ 最愛"; VF.classList.toggle("on",on); }
+  function paintVF(){ const on=favs.has(curId); VF.textContent=on?"★":"☆"; VF.setAttribute("aria-label",on?"取消最愛":"加入最愛"); VF.classList.toggle("on",on); }
   function toggleFav(id){ favs.has(id)?favs.delete(id):favs.add(id); saveFavs(); }
 
   function open(c){
