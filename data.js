@@ -13,7 +13,7 @@ window.COUPONS = [
   { id:"odakyu", cat:"百貨", name:"小田急百貨店 新宿", deal:"6% OFF", end:"2028-03-31", area:"tokyo",
     stores:"小田急百貨店新宿店", cond:"含稅 ¥1,000 以上商品", how:"結帳出示；可用現金、信用卡（含 YouTrip）、銀聯、支付寶、微信", combo:"", img:["odakyu.jpg"] },
   { id:"tobu", cat:"百貨", name:"東武百貨店 池袋", deal:"5% OFF（需先換券）", end:"2027-09-30", area:"tokyo",
-    stores:"東武百貨店池袋本店", cond:"單件未稅 ¥1,000 以上商品", how:"持本兌換券（8282）與護照到 2F 1 號區旅客服務台，換取 5% 優惠券", combo:"", img:["tobu.jpg"], tip:"就在池袋住處附近；兌換時留意付款方式限制（部分券限現金／銀聯）" },
+    stores:"東武百貨店池袋本店", cond:"單件未稅 ¥1,000 以上商品", how:"持本兌換券（8282）與護照到 2F 1 號區旅客服務台，換取 5% 優惠券", combo:"", img:["tobu.jpg"], tip:"就在池袋住處附近；館內 Montbell 專櫃可同時享 95 折＋免稅！兌換時留意付款方式限制（部分券限現金／銀聯）" },
   { id:"seibu", cat:"百貨", name:"西武・SOGO", deal:"5% OFF", end:"2027-12-31", area:"tokyo",
     stores:"西武池袋本店、福井店；SOGO 橫濱、千葉、廣島、大宮", cond:"未稅滿 ¥1,000", how:"出示 QR 與護照", combo:"", img:["seibu.jpg"], tip:"西武池袋本店就在池袋站" },
   { id:"takashimaya", cat:"百貨", name:"高島屋 Takashimaya", deal:"95 折（5% OFF）", end:null, area:"tokyo",
@@ -38,6 +38,10 @@ window.COUPONS = [
     stores:"全日本 AEON 超市、AEON Style 與指定免稅商場", cond:"需符合免稅條件", how:"手機開啟電子優惠券畫面於結帳前出示", combo:"不可併用", img:[], tip:"採買超市零食、日用品很好用，可刷 YouTrip" },
   { id:"laox", cat:"免稅店", name:"Laox", deal:"免稅 10% + 7% OFF", end:"2026-10-31", area:"tokyo",
     stores:"Laox 指定門市", cond:"滿 ¥5,000", how:"結帳出示", combo:"不可併用", img:["laox.jpg"] },
+  { id:"wamazing", cat:"免稅店", name:"完美行 WAmazing 線上免稅", deal:"免稅 ＋ 7% OFF（最高折 ¥10,000）", end:"2026-12-31", area:"airport",
+    stores:"線上訂購，羽田／成田機場及指定車站自動取貨機領取", cond:"折扣前滿 ¥22,000（無名額上限）；特價品、家電與部分商品除外", how:"結帳輸入官方折扣碼 444JJA（需於取貨日前先預約）", combo:"不可併用", link:"https://tw.wamazing.com/kaimono/st/coupon-list", img:[], tip:"12/31 前下單享 7% OFF，可選 1/10 回程機場取貨免扛行李" },
+  { id:"handmade-ikebukuro", cat:"美食・景點", name:"HANDMADE GARDENS 池袋", deal:"DIY 手作課程 8 折 ＋ 購物 95 折", end:null, area:"tokyo",
+    stores:"東京池袋（LikeJapan 合作店）", cond:"依 LikeJapan 活動頁規定", how:"點選連結開啟 LikeJapan 頁面出示", combo:"不可併用", link:"https://app.likejapan.com/zh-cn/category/shopping-mall", img:[], tip:"就在池袋住處周邊，適合親子室內行程備案" },
   { id:"donki", cat:"免稅店", name:"唐吉訶德（電子券）", deal:"免稅 + 5% OFF；未稅滿 ¥30,000 為 7%", end:null, area:"nationwide",
     stores:"唐吉訶德全國免稅店", cond:"未稅滿 ¥10,000，需免稅資格", how:"手機連網開啟電子券頁面（截圖無效），付款前出示", combo:"", link:"https://reurl.cc/54yOlV",
     tip:"打不出 7% 選項時，改用無痕／私密瀏覽開啟；刷 YouTrip 選 JPY 扣款享 0% 手續費", img:[] },
@@ -59,6 +63,8 @@ window.COUPONS = [
     stores:"Joshin 免稅店（關西為主）", cond:"限免稅門市", how:"結帳出示新版條碼", combo:"不可併用", img:["joshin.jpg"], tip:"已更新效期至 2027/10/31" },
 
   // ===== 藥妝 =====
+  { id:"fukutaro", cat:"藥妝", name:"福太郎藥妝 Fukutaro", deal:"免稅 10% ＋ 最高 8% OFF", end:null, area:"tokyo",
+    stores:"東京、千葉地區指定免稅門市", cond:"限免稅結帳，達指定消費門檻", how:"結帳前透過 Joy Pass 頁面出示優惠券", combo:"不可併用", link:"https://travelcontentsapp.com/jp/coupon/", img:[] },
   { id:"daikoku", cat:"藥妝", name:"大國藥妝 Daikoku Drug", deal:"3% / 5% / 8%（滿 1 / 3 / 5 萬，免稅另計）", end:null, area:"nationwide",
     stores:"全日本大國藥妝免稅店（東京池袋、新宿皆有分店）", cond:"限免稅結帳", how:"手機開啟樂吃購優惠券畫面出示給店員", combo:"不可併用", link:"https://www.letsgojp.com/coupon/336446/", img:[], tip:"可刷 YouTrip；另有官方全球旗艦店網購碼 04b2026（滿 ¥10,000 折 ¥1,200，至 2027/3/31）" },
   { id:"matsukiyo", cat:"藥妝", name:"松本清 matsukiyo", deal:"3% / 5% / 7%（滿 1 / 3 / 5 萬）", end:"2027-03-31", area:"nationwide",
@@ -132,6 +138,8 @@ window.COUPONS = [
     stores:"北海道 ES CON FIELD", cond:"有舉辦球場漫步時", how:"報到處出示圖片", combo:"", img:["escon.jpg"] },
 
   // ===== 其他・線上 =====
+  { id:"kkday-linshibi", cat:"其他・線上", name:"KKday（林氏璧讀者碼）", deal:"滿 NT$2,500 享 92 折（上限 $300）；滿 $13,000 折 $1,200", end:"2026-12-31", area:"nationwide",
+    stores:"KKday 官網／App 線上預訂", cond:"限台灣會員；出發日可至 2027/06/30；機票與部分門票除外", how:"結帳輸入 KKLINSHIBI（92 折）或 LSB1200（滿 13,000 折 1,200）", combo:"不可併用", link:"https://linshibi.com/?p=8696", img:[] },
   { id:"nippon-rentacar", cat:"其他・線上", name:"Nippon Rent-A-Car 租車", deal:"一般 10% OFF；6 天以上 15% OFF", end:null, area:"nationwide",
     stores:"日本全國 Nippon Rent-A-Car", cond:"需透過英文官網輸入專屬優惠碼預訂", how:"一般租車碼 iUzM2RfVlJ（10%）；6 天以上長租碼 N5GAeKzEvh（15%）", combo:"不可併用", link:"https://livejapan.com/public/operation/coupon/nipponrentacar/en.html", img:[] },
   { id:"bounce", cat:"其他・線上", name:"Bounce 行李寄放", deal:"5% OFF", end:null, area:"tokyo",
