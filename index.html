@@ -32,14 +32,11 @@ h1 span{color:var(--red)}
 .search{margin:10px 0 8px;position:relative}
 .search input{width:100%;font:inherit;font-size:16px;padding:10px 12px 10px 38px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips.area{padding-bottom:10px}
 .chip{flex:none;font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chip.fav[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231f1a}
-.chips.area .chip{font-size:12px;padding:4px 10px}
-.chips.area .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .count{color:var(--muted);font-size:12px;margin:10px 0 0}
 section h2{font-size:15px;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
 section h2 .n{color:var(--muted);font-weight:500;font-size:13px}
@@ -50,7 +47,9 @@ section h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 .card .thumb{display:block;width:100%;height:170px;border:0;padding:0;background:#efe9de;overflow:hidden;position:relative}
 .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
 .card .thumb .count2{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
-.card .nothumb{height:56px;background:repeating-linear-gradient(45deg,#efe9de 0 8px,#f4efe6 8px 16px)}
+.card .nothumb{height:56px;background:repeating-linear-gradient(45deg,#efe9de 0 8px,#f4efe6 8px 16px);display:flex;align-items:center;justify-content:center}
+.nothumb img{max-height:70%;max-width:70%;object-fit:contain}
+.face .flogo{display:block;max-height:64px;max-width:60%;margin:0 auto 10px;object-fit:contain}
 .star{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,253,248,.92);box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:20px;line-height:34px;text-align:center;cursor:pointer;color:#9a9185;padding:0}
 .star.on{color:var(--gold)}
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -72,6 +71,8 @@ dd{margin:0}
 details.deadbox{margin:26px 0 0;border-top:1px dashed var(--line);padding-top:12px}
 details.deadbox summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:700;padding:6px 0}
 details.deadbox .grid{margin-top:10px}
+.upd{font-weight:700;margin-bottom:6px}
+.disc{background:var(--red-soft);color:#7a1f19;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:12px;line-height:1.5}
 footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 .settings{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px}
 .settings select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
@@ -112,6 +113,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   .card .thumb{height:105px}
   .card .thumb .count2{right:5px;bottom:5px;font-size:11px;padding:1px 6px}
   .card .nothumb{height:36px}
+  .nothumb img{max-height:75%}
   .star{top:5px;right:5px;width:30px;height:30px;font-size:18px;line-height:30px}
   .body{padding:8px 10px 10px;gap:4px}
   .row1{flex-direction:column;gap:3px}
@@ -135,7 +137,6 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
       <input id="q" type="search" placeholder="搜尋店名、地點，例如 池袋、Bic、YouTrip、三麗鷗" autocomplete="off">
     </div>
     <div class="chips" id="chips"></div>
-    <div class="chips area" id="areas"></div>
   </div>
 </header>
 
@@ -150,6 +151,8 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
         <option value="inline">留在原處（淡色）</option>
       </select>
     </div>
+    <div class="upd" id="upd"></div>
+    <div class="disc">本頁為個人興趣製作，僅供自家旅遊備忘使用，請勿轉發或分享給他人。內容整理自公開資訊，不代表任何店家或品牌，圖片與標誌版權屬原權利人所有。</div>
     個人旅遊備忘用。實際適用店舖、除外商品與期限以券面與店家公告為準；2026/11 起日本改為先付全額、機場退稅，但店家優惠券仍可現場折抵，刷 YouTrip 請選擇 JPY 扣款。
   </footer>
 </main>
@@ -175,7 +178,6 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   const C = window.COUPONS, T = window.TRIP;
   const CATS = ["全部","百貨","免稅店","電器","藥妝","服飾","運動・戶外","美食・景點","其他・線上"];
   const AREA = {tokyo:"東京",airport:"機場",nationwide:"全國連鎖",other:"東京以外"};
-  const AREAS = [["","全部地區"],["tokyo","東京"],["airport","機場"],["nationwide","全國連鎖"],["other","東京以外"]];
   const today = new Date(); today.setHours(0,0,0,0);
   const d = s => { const [y,m,dd]=s.split("-").map(Number); return new Date(y,m-1,dd); };
   const tripStart = d(T.start), tripEnd = d(T.end);
@@ -201,6 +203,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   });
 
   document.getElementById("today").textContent = "今天 " + today.getFullYear()+"/"+(today.getMonth()+1)+"/"+today.getDate();
+  document.getElementById("upd").textContent = T.updated ? "資料更新日期：" + fmt(T.updated) : "";
   document.getElementById("count").textContent = "共 "+C.length+" 張券";
 
   let cat="全部", area="", q="", favOnly=false;
@@ -215,11 +218,8 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     const b=document.createElement("button"); b.className="chip"; b.textContent=name; b.dataset.cat=name;
     b.onclick=()=>{cat=name; render();}; chips.appendChild(b);
   });
-  const areasEl=document.getElementById("areas");
-  AREAS.forEach(([v,label])=>{
-    const b=document.createElement("button"); b.className="chip"; b.textContent=label; b.dataset.area=v;
-    b.onclick=()=>{area=v; render();}; areasEl.appendChild(b);
-  });
+  const airChip=document.createElement("button"); airChip.className="chip"; airChip.textContent="✈ 機場";
+  airChip.onclick=()=>{area=(area==="airport")?"":"airport"; render();}; chips.appendChild(airChip);
   document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase(); render();});
   const sel=document.getElementById("deadMode"); sel.value=deadMode;
   sel.onchange=()=>{deadMode=sel.value; store.set("deadMode",deadMode); render();};
@@ -228,11 +228,13 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     return [["地點",AREA[c.area]+"｜"+c.stores],["條件",c.cond],["使用",c.how],["併用",c.combo]]
       .filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
   }
+  const LOGOS=new Set(window.LOGOS||[]);
+  const logoImg=(c,cls)=>LOGOS.has(c.id)?`<img ${cls?`class="${cls}" `:""}src="img/logo/${c.id}.png" alt="${esc(c.name)} 標誌" onerror="this.remove()">`:"";
   function card(c){
     const s=c._s, isFav=favs.has(c.id);
     const thumb = c.img.length
       ? `<div class="thumb"><img loading="lazy" src="img/${c.img[0]}" alt="${esc(c.name)} 優惠券">${c.img.length>1?`<span class="count2">${c.img.length} 頁</span>`:""}</div>`
-      : `<div class="nothumb"></div>`;
+      : `<div class="nothumb">${logoImg(c,"")}</div>`;
     return `<article class="card ${s.k==="dead"?"dead":""} ${isFav?"isfav":""}" data-id="${c.id}">
       <button class="star ${isFav?"on":""}" type="button" data-star="${c.id}" aria-label="加入最愛">${isFav?"★":"☆"}</button>
       ${thumb}<div class="body">
@@ -249,7 +251,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 
   function render(){
     chips.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.cat===cat));
-    areasEl.querySelectorAll("[data-area]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.area===area));
+    airChip.setAttribute("aria-pressed", area==="airport");
     favChip.setAttribute("aria-pressed", favOnly);
 
     let items = C.filter(c=>(cat==="全部"||c.cat===cat) && (!area||c.area===area) && (!favOnly||favs.has(c.id)) &&
@@ -294,7 +296,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
       `${c.link?`<a class="vbtn" href="${c.link}" target="_blank" rel="noopener">開啟優惠券／網站 ↗</a>`:""}`;
     VI.innerHTML = c.img.length
       ? c.img.map(f=>`<img src="img/${f}" alt="${esc(c.name)} 優惠券">`).join("")
-      : `<div class="face"><div class="fn">${esc(c.name)}</div><div class="fd">${esc(c.deal)}</div>${c.how?`<div class="fc">${esc(c.how)}</div>`:""}<div class="fm">備忘卡（非官方券面）｜若需出示網頁，請點上方按鈕開啟原頁面</div></div>`;
+      : `<div class="face">${logoImg(c,"flogo")}<div class="fn">${esc(c.name)}</div><div class="fd">${esc(c.deal)}</div>${c.how?`<div class="fc">${esc(c.how)}</div>`:""}<div class="fm">備忘卡（非官方券面）｜若需出示網頁，請點上方按鈕開啟原頁面</div></div>`;
     paintVF();
     V.classList.add("open"); document.body.style.overflow="hidden"; VS.scrollTop=0;
   }

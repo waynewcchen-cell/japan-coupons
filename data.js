@@ -1,6 +1,8 @@
 // 優惠券資料。end = 有效期限最後一天（YYYY-MM-DD）；null 表示券面未標示期限。
 // area: tokyo（東京有店）、airport（機場）、nationwide（全國連鎖）、other（東京以外）
-window.TRIP = { start: "2026-12-30", end: "2027-01-10", label: "12/30–1/10 日本行" };
+window.TRIP = { start: "2026-12-30", end: "2027-01-10", label: "12/30–1/10 日本行", updated: "2026-12-14" };
+// 有放標誌圖的券 id 清單；檔案放在 img/logo/<id>.png
+window.LOGOS = [];
 
 window.COUPONS = [
   // ===== 百貨 =====
