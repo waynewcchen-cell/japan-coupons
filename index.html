@@ -196,11 +196,11 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
       <select id="bgTheme">
         <option value="random">🎲 隨機切換</option>
         <option value="generated-image2.png">經典雪地</option>
-        <option value="generated-image-ski.png">帥氣滑雪</option>
-        <option value="after-skiing.png">滑雪戰損</option>
+        <option value="generated-image ski.png">帥氣滑雪</option>
+        <option value="after skiing.png">滑雪戰損</option>
         <option value="generated-image hot spring.png">露天泡湯</option>
-        <option value="generated-image-foody.png">日本美食</option>
-        <option value="generated-image-santa.png">耶誕麋鹿</option>
+        <option value="generated-image foody.png">日本美食</option>
+        <option value="generated-image santa.png">耶誕麋鹿</option>
       </select><span id="bgMsg" style="font-size:12px;color:var(--muted)"></span>
     </div>
     <div class="settings">已過期的券：
@@ -282,7 +282,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     const b=document.createElement("button"); b.className="chip"; b.textContent=label; b.dataset.area=k;
     b.onclick=()=>{area=(area===k)?"":k; render();}; chips.appendChild(b);
   });
-  const BGS=["generated-image2.png","generated-image-ski.png","after-skiing.png","generated-image hot spring.png","generated-image-foody.png","generated-image-santa.png"];
+  const BGS=["generated-image2.png","generated-image ski.png","after skiing.png","generated-image hot spring.png","generated-image foody.png","generated-image santa.png"];
   const bgSel=document.getElementById("bgTheme");
   const bgLayer=document.getElementById("bgLayer");
   const bgMsg=document.getElementById("bgMsg");
