@@ -240,6 +240,8 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 <script>
 (function(){
   const C = window.COUPONS, T = window.TRIP;
+  const _is2027 = new Date().toISOString().slice(0,10) >= "2027-01-01";
+  if(_is2027) C.forEach(c=>{ if(c.cond2027) c.cond=c.cond2027; if(c.tip2027!==undefined) c.tip=c.tip2027; if(c.deal2027) c.deal=c.deal2027; });
   const CATS = ["全部","百貨","免稅店","電器","藥妝","服飾","運動・戶外","美食・景點","其他・線上"];
   const AREA = {tokyo:"東京",airport:"機場",nationwide:"全國連鎖",other:"東京以外"};
   const today = new Date(); today.setHours(0,0,0,0);
