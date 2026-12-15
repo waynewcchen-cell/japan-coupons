@@ -197,5 +197,9 @@ window.COUPONS = [
   { id:"gurunavi_food", cat:"美食・景點", name:"Rakuten GURUNAVI 外國旅客餐廳券", deal:"5%–10% OFF 或免費飲料", end:null, area:"nationwide",
     stores:"東京（新宿、銀座、池袋）、京都、大阪、札幌等地合作餐廳", cond:"依各餐廳頁面條件為準", how:"點餐前出示手機優惠券畫面", combo:"", link:"https://gurunavi.com/en/special/sp_coupon/all", img:[] },
   { id:"savor_sapporo", cat:"美食・景點", name:"SAVOR JAPAN 札幌餐廳優惠券", deal:"札幌壽司／燒肉／居酒屋折價或贈飲", end:null, area:"other",
-    stores:"北海道札幌市區合作餐廳", cond:"依各餐廳頁面條件為準", how:"點餐前出示頁面優惠券", combo:"", link:"https://savorjapan.com/search?prefecture_codes=01&township_codes=01901&extra_codes=43", img:[] }
+    stores:"北海道札幌市區合作餐廳", cond:"依各餐廳頁面條件為準", how:"點餐前出示頁面優惠券", combo:"", link:"https://savorjapan.com/search?prefecture_codes=01&township_codes=01901&extra_codes=43", img:[] },
+  { id:"seijo_laqua", cat:"美食・景點", name:"成城石井 東京巨蛋 LaQua 店", deal:"現場免稅（Tax-Free 對應店）", end:null, area:"tokyo",
+    stores:"東京巨蛋城 LaQua 1F（少數支援免稅之成城石井分店）", cond:"達免稅門檻出示護照辦理，LaQua 各店退稅分開計算", how:"結帳時出示護照辦理免稅（另有官方 App 不定期 5% OFF 券）", combo:"", link:"https://www.tokyo-dome.co.jp/en/travel/tax-free", img:[] },
+  { id:"spa_laqua", cat:"美食・景點", name:"東京巨蛋天然溫泉 Spa LaQua", deal:"東京巨蛋城 App 入館費現折 ¥600", end:null, area:"tokyo",
+    stores:"東京巨蛋城 LaQua 5F–9F", cond:"下載東京巨蛋城官方 App 並註冊會員（不限次數）", how:"入館結帳時出示 App 會員優惠券", combo:"", link:"https://www.tokyo-dome.co.jp/zh-CHT/spa/notice/appspatokuten20260207", img:[] }
 ];
