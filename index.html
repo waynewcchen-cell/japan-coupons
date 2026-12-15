@@ -241,6 +241,13 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   <button id="installClose" type="button" aria-label="關閉">✕</button>
 </div>
 
+<div id="pdfModal" aria-hidden="true">
+  <div id="pdfBar">
+    <button type="button" id="pdfClose">← 返回優惠券夾</button>
+    <a id="pdfExt" href="#" target="_blank" rel="noopener">另開 PDF ↗</a>
+  </div>
+  <iframe id="pdfFrame" title="PDF 優惠券"></iframe>
+</div>
 <script src="data.js"></script>
 <script>
 (function(){
@@ -517,12 +524,6 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   });
 
 </script>
-<div id="pdfModal" aria-hidden="true">
-  <div id="pdfBar">
-    <button type="button" id="pdfClose">← 返回優惠券夾</button>
-    <a id="pdfExt" href="#" target="_blank" rel="noopener">另開 PDF ↗</a>
-  </div>
-  <iframe id="pdfFrame" title="PDF 優惠券"></iframe>
-</div>
+
 </body>
 </html>
