@@ -170,8 +170,8 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   dd{white-space:pre-line}
   #pdfModal{position:fixed;inset:0;z-index:9999;background:#111;display:none;flex-direction:column}
   #pdfModal.open{display:flex}
-  #pdfBar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#1e293b;color:#fff;gap:10px}
-  #pdfBar button,#pdfBar a{background:#334155;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+  #pdfBar{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;background:#0f172a;color:#fff;gap:10px;flex-shrink:0;z-index:2}
+  #pdfBar button{background:#2563eb;} #pdfBar a{background:#334155;} #pdfBar button,#pdfBar a{color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
   #pdfFrame{flex:1;width:100%;border:0;background:#fff}
 </style>
 </head>
