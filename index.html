@@ -414,7 +414,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
       `${c.tip?`<div class="tip">${esc(c.tip)}</div>`:""}`+
       `${c.link?`<a class="vbtn" href="${c.link}" target="_blank" rel="noopener">開啟優惠券／網站 ↗</a>`:""}`;
     VI.innerHTML = c.img.length
-      ? c.img.map(f=>`<img decoding="async" src="img/${f}" alt="${esc(c.name)} 優惠券">`).join("")
+      ? (c.link?`<div style="font-size:12px;color:var(--muted)">點擊圖片或上方按鈕可前往官方網站</div>`:"")+c.img.map(f=>{const im=`<img decoding="async" src="img/${f}" alt="${esc(c.name)} 優惠券">`; return c.link?`<a href="${c.link}" target="_blank" rel="noopener" style="display:block;max-width:100%">${im}</a>`:im;}).join("")
       : `<div class="face">${logoImg(c,"flogo")}<div class="fn">${esc(c.name)}</div><div class="fd">${esc(c.deal)}</div>${c.how?`<div class="fc">${esc(c.how)}</div>`:""}<div class="fm">備忘卡（非官方券面）｜若需出示網頁，請點上方按鈕開啟原頁面</div></div>`;
     paintVF();
     history.pushState({v:1},"");
