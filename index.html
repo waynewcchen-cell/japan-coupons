@@ -241,19 +241,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   <button id="installClose" type="button" aria-label="關閉">✕</button>
 </div>
 
-<script src="data.js">
-  const pdfM=document.getElementById("pdfModal"), pdfF=document.getElementById("pdfFrame"), pdfExt=document.getElementById("pdfExt");
-  document.getElementById("pdfClose").onclick=()=>{ pdfM.classList.remove("open"); pdfF.src="about:blank"; };
-  document.addEventListener("click", e=>{
-    const a=e.target.closest("a[href]");
-    if(!a) return;
-    const u=a.getAttribute("href")||"";
-    if(/\.pdf($|\?)/i.test(u) && a.id!=="pdfExt"){
-      e.preventDefault();
-      pdfF.src=u; pdfExt.href=u; pdfM.classList.add("open");
-    }
-  });
-</script>
+<script src="data.js"></script>
 <script>
 (function(){
   const C = window.COUPONS, T = window.TRIP;
@@ -515,6 +503,19 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     setTimeout(()=>bar.classList.add("show"),1500);
   }
 })();
+
+  const pdfM=document.getElementById("pdfModal"), pdfF=document.getElementById("pdfFrame"), pdfExt=document.getElementById("pdfExt");
+  document.getElementById("pdfClose").onclick=()=>{ pdfM.classList.remove("open"); pdfF.src="about:blank"; };
+  document.addEventListener("click", e=>{
+    const a=e.target.closest("a[href]");
+    if(!a) return;
+    const u=a.getAttribute("href")||"";
+    if(/\.pdf($|\?)/i.test(u) && a.id!=="pdfExt"){
+      e.preventDefault();
+      pdfF.src=u; pdfExt.href=u; pdfM.classList.add("open");
+    }
+  });
+
 </script>
 <div id="pdfModal" aria-hidden="true">
   <div id="pdfBar">
