@@ -44,11 +44,11 @@ window.COUPONS = [
     stores:"東京池袋（LikeJapan 合作店）", cond:"依 LikeJapan 活動頁規定", how:"點選連結開啟 LikeJapan 頁面出示", combo:"不可併用", link:"https://app.likejapan.com/zh-hk/coupon/handmade-gardens", img:[], tip:"就在池袋住處周邊，適合親子室內行程備案" },
   { id:"donki", cat:"免稅店", name:"唐吉訶德（電子券）", deal:"免稅 + 5% OFF；未稅滿 ¥30,000 為 7%", end:null, area:"nationwide",
     stores:"唐吉訶德全國免稅店", cond:"未稅滿 ¥10,000，需免稅資格", how:"手機連網開啟電子券頁面（截圖無效），付款前出示", combo:"", link:"https://japanportal.donki-global.com/coupon/cp001_zhtw.html",
-    tip:"打不出 7% 選項時，改用無痕／私密瀏覽開啟；刷 YouTrip 選 JPY 扣款享 0% 手續費", img:[] },
+    tip:"打不出 7% 選項時，改用無痕／私密瀏覽開啟；刷 YouTrip 選 JPY 扣款享 0% 手續費；12/31前刷台新Mastercard滿¥10,000回饋¥1,000", img:[] },
 
   // ===== 電器 =====
   { id:"bic", cat:"電器", name:"Bic Camera", deal:"家電 7%、藥妝日用品 5%、清酒 3%（免稅另計）", end:"2027-04-30", area:"tokyo",
-    stores:"日本全國 Bic Camera（池袋本店、池袋西口店等）", cond:"折扣後免稅金額仍需滿 ¥5,000（未稅）", how:"結帳出示兩個條碼", combo:"Salonia 券可併用", img:["bic.jpg"], tip:"池袋有多家分店；Bic Camera 吸收 2026/11 退稅新制手續費（¥0），刷 YouTrip 選 JPY", link:"https://www.biccamera.co.jp/taxfree/" },
+    stores:"日本全國 Bic Camera（池袋本店、池袋西口店等）", cond:"折扣後免稅金額仍需滿 ¥5,000（未稅）", how:"結帳出示兩個條碼", combo:"Salonia 券可併用", img:["bic.jpg"], tip:"池袋站周邊共 6 館（含東口本店、西口店、Outlet）；免退稅手續費，Salonia 指定品可再折 5%；12/31前刷台新Mastercard滿¥30,000回饋¥2,000；國泰CUBE切趣旅行3.3%", link:"https://www.biccamera.co.jp/taxfree/" },
   { id:"kojima", cat:"電器", name:"KOJIMA × Bic Camera", deal:"家電 7%、藥妝 5%、清酒 3%（免稅另計）", end:"2027-04-30", area:"nationwide",
     stores:"KOJIMA、Bic Camera 全國免稅門市", cond:"未稅滿 ¥5,000", how:"出示新版 Bic Camera / KOJIMA 通用條碼", combo:"不可併用", link:"https://livejapan.com/public/operation/coupon/biccamera/en.html", img:["kojima.jpg"], tip:"已更新為 2027/04/30 新版（與 Bic Camera 通用）" },
   { id:"yamada", cat:"電器", name:"山田電機 YAMADA", deal:"7% OFF（免稅另計）", end:"2027-03-31", area:"tokyo",
@@ -56,7 +56,7 @@ window.COUPONS = [
   { id:"kitamura", cat:"電器", name:"北村相機", deal:"紅標商品 5% OFF", end:"2027-12-31", area:"tokyo",
     stores:"新宿北村寫真機店、北村相機難波 CITY 店", cond:"限貼紅色標籤商品、限免稅", how:"結帳前出示條碼", combo:"不可併用", img:["kitamura.jpg"] },
   { id:"edion", cat:"電器", name:"EDION 愛電王", deal:"家電／相機／手錶 7% OFF；藥妝／食品 5% OFF", end:"2027-12-31", area:"tokyo",
-    stores:"全日本 132 間愛電王免稅門市（含東京秋葉原、大阪難波、京都、福岡等）", cond:"未稅滿 ¥5,000（免稅另計）", how:"結帳前出示 LIVE JAPAN 優惠券與護照", combo:"不可併用", link:"https://www.edion.co.jp/zh-CHT/store", img:["edion.jpg"], tip:"已更新為 2027/12/31 新版，建議同步替換 img/edion.jpg 或直接開連結" },
+    stores:"全日本 132 間愛電王免稅門市（含東京秋葉原、大阪難波、京都、福岡等）", cond:"未稅滿 ¥5,000（免稅另計）", how:"結帳前出示 LIVE JAPAN 優惠券與護照", combo:"不可併用", link:"https://www.edion.co.jp/zh-CHT/store", img:["edion.jpg"], tip:"採 Global Blue 退稅，每筆收定額 ¥210 手續費；12/31前國泰CUBE JCB切冬日遊+App領券最高10.2%(上限400點)" },
   { id:"joshin", cat:"電器", name:"Joshin 上新電機", deal:"免稅 10% ＋ 最高 8% OFF", end:"2026-12-31", area:"other",
     stores:"Joshin 免稅店（關西為主）", cond:"限免稅門市", how:"結帳出示新版條碼", combo:"不可併用", img:["joshin.jpg"], tip:"已更新效期至 2027/10/31" },
 
@@ -66,7 +66,7 @@ window.COUPONS = [
   { id:"daikoku", cat:"藥妝", name:"大國藥妝 Daikoku Drug", deal:"3% / 5% / 8%（滿 1 / 3 / 5 萬，免稅另計）", end:null, area:"nationwide",
     stores:"全日本大國藥妝免稅店（東京池袋、新宿皆有分店）", cond:"限免稅結帳", how:"手機開啟樂吃購優惠券畫面出示給店員", combo:"不可併用", link:"https://www.letsgojp.com/coupon/336446/", img:[], tip:"可刷 YouTrip；另有官方全球旗艦店網購碼 04b2026（滿 ¥10,000 折 ¥1,200，至 2027/3/31）" },
   { id:"matsukiyo", cat:"藥妝", name:"松本清 matsukiyo", deal:"3% / 5% / 7%（滿 1 / 3 / 5 萬）", end:"2027-03-31", area:"nationwide",
-    stores:"全國松本清（Outlet 等部分店除外）", cond:"店內商品滿 ¥10,000 起；高級化妝品、菸、雜誌、尿布等除外", how:"結帳前出示對應金額的 QR", combo:"不可併用", img:["drug1.jpg"], tip:"刷 YouTrip（Mastercard）選 JPY 享 0% 手續費" },
+    stores:"全國松本清（Outlet 等部分店除外）", cond:"店內商品滿 ¥10,000 起；高級化妝品、菸、雜誌、尿布等除外", how:"結帳前出示對應金額的 QR", combo:"不可併用", img:["drug1.jpg"], tip:"刷 YouTrip（Mastercard）選 JPY 享 0% 手續費；12/31前刷台新Mastercard滿¥20,000回饋¥2,000" },
   { id:"sundrug", cat:"藥妝", name:"尚都樂客 Sundrug", deal:"3% / 5% / 7%（未稅滿 1 / 3 / 5 萬）", end:null, area:"nationwide",
     stores:"全國 Sundrug 免稅店", cond:"限免稅結帳；醫藥品、化妝品部分除外", how:"結帳前出示對應條碼", combo:"不可併用", img:["drug2.jpg"] },
   { id:"satudora", cat:"藥妝", name:"札幌藥妝 Satudora", deal:"5% OFF；未稅滿 ¥38,888 為 7%", end:null, area:"nationwide",
@@ -203,5 +203,8 @@ window.COUPONS = [
   { id:"spa_laqua", cat:"美食・景點", name:"東京巨蛋天然溫泉 Spa LaQua", deal:"東京巨蛋城 App 入館費現折 ¥600", end:null, area:"tokyo",
     stores:"東京巨蛋城 LaQua 5F–9F", cond:"下載東京巨蛋城官方 App 並註冊會員（不限次數）", how:"入館結帳時出示 App 會員優惠券", combo:"", link:"https://www.tokyo-dome.co.jp/zh-CHT/spa/notice/appspatokuten20260207", img:[] },
   { id:"ozio_sundrug", cat:"藥妝", name:"OZIO 蜂王乳凝露（Sundrug 限定）", deal:"10% OFF（可併用 Sundrug 免稅券）", end:"2026-12-31", area:"nationwide", stores:"日本全國 Sundrug 尚都樂客免稅門市", cond:"指定蜂王乳凝露／EX／A 醇緊緻精華／QQ 潤白凝露系列", how:"免稅結帳時出示條碼，可與 Sundrug 免稅優惠券併用", combo:"可併用免稅＋Sundrug 券", img:[] },
-  { id:"ysroad", cat:"運動・戶外", name:"Y's Road 日本連鎖腳踏車店", deal:"免稅 10% ＋ 5% OFF", end:"2027-07-31", area:"nationwide", stores:"新宿本館／車衣館／越野館、新橋、池袋、橫濱、名古屋等分店", cond:"限免稅購物旅客", how:"結帳前出示條碼與護照", combo:"可併用免稅", img:[] }
+  { id:"ysroad", cat:"運動・戶外", name:"Y's Road 日本連鎖腳踏車店", deal:"免稅 10% ＋ 5% OFF", end:"2027-07-31", area:"nationwide", stores:"新宿本館／車衣館／越野館、新橋、池袋、橫濱、名古屋等分店", cond:"限免稅購物旅客", how:"結帳前出示條碼與護照", combo:"可併用免稅", img:[] },
+  { id:"madarao_wamazing", cat:"美食・景點", name:"斑尾高原滑雪場・完美行纜車票", deal:"早鳥雪票 NT$1,476 起（手機取票）", end:"2027-03-28", area:"other", stores:"長野縣斑尾高原滑雪場（2026–27 全山 1 日券原價 ¥9,000）", cond:"限線上預購，依完美行商品頁規範為準", how:"線上預訂後當日出示手機兌換券取票，免排隊購票", combo:"", link:"https://tw.wamazing.com/snow/resorts/madarao/items", img:[] },
+  { id:"tokyo_ichibangai", cat:"百貨・購物", name:"東京站一番街", deal:"滿 ¥5,500 折 ¥500（可併用免稅）", end:"2027-03-31", area:"tokyo", stores:"JR 東京車站八重洲口地下 1 樓（東京動漫人物街、伴手禮區）", cond:"單筆消費滿 ¥5,500 即可折抵 ¥500，可與免稅併用", how:"結帳前出示優惠券與護照", combo:"可併用免稅", link:"https://www.bubu-jp.com/archives/53257", img:[] },
+  { id:"card_perks_2027", cat:"其他", name:"旅日刷卡加碼備忘（CUBE／台新／新加坡卡）", deal:"最高 3.3%～10.2% 回饋與滿額現折", end:"2027-12-31", area:"nationwide", stores:"日本全國實體門市、免稅店、三井 Outlet", cond:"國泰CUBE：切「趣旅行」最高3.3%無上限；12/31前CUBE JCB切「JCB冬日遊」實體3.5%、免稅店4%、EDION領券10.2%。台新黑狗/Richart卡：切「玩旅刷」最高3.3%；12/31前Mastercard刷Bic滿¥3萬回饋¥2千、松本清滿¥2萬回饋¥2千、唐吉滿¥1萬回饋¥1千。新加坡卡：DBS Visa至2027/7/31三井Outlet滿¥5千贈¥500券；一般新加坡卡外幣費約3.25%，建議優先刷台灣卡或0%FX卡", how:"出發與消費當日務必在 CUBE App／Richart Life App 確認已切換正確權益方案", combo:"皆可與店家免稅及優惠券疊加", img:[] }
 ];
