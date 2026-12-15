@@ -9,7 +9,7 @@ window.COUPONS = [
   { id:"daimaru", cat:"百貨", name:"大丸・松坂屋", deal:"95 折（5% OFF）", end:"2027-08-31", area:"tokyo",
     stores:"大丸東京、松坂屋上野；另有心齋橋、梅田、京都、神戶、札幌、下關、松坂屋名古屋、靜岡",
     cond:"單筆含稅滿 ¥3,000；退稅含稅滿 ¥100,000 再送 ¥2,000 美食券", how:"出示券面，需護照（入境未滿 6 個月）", combo:"不可與其他優惠併用",
-    img:["daimaru1.jpg","daimaru2.jpg"], link:"https://dmdepart.jp/fl/coupon/c/" },
+    img:["daimaru1.jpg","daimaru2.jpg"], link:"img/daimaru.pdf", tip:"部分專櫃不接受截圖，請點上方按鈕開啟內建 PDF 檔出示" },
   { id:"keio", cat:"百貨", name:"京王百貨店 新宿", deal:"5% OFF", end:"2027-03-31", area:"tokyo",
     stores:"京王百貨店新宿店", cond:"未稅滿 ¥3,000", how:"結帳出示，優待番號 76-35", combo:"", img:["keio.jpg"] },
   { id:"odakyu", cat:"百貨", name:"小田急百貨店 新宿", deal:"6% OFF", end:"2028-03-31", area:"tokyo",
@@ -53,11 +53,11 @@ window.COUPONS = [
     stores:"KOJIMA、Bic Camera 全國免稅門市", cond:"未稅滿 ¥5,000", how:"出示新版 Bic Camera / KOJIMA 通用條碼", combo:"不可併用", link:"https://livejapan.com/public/operation/coupon/biccamera/en.html", img:["kojima.jpg"], tip:"已更新為 2027/04/30 新版（與 Bic Camera 通用）" },
   { id:"yamada", cat:"電器", name:"山田電機 YAMADA", deal:"7% OFF（免稅另計）", end:"2027-03-31", area:"tokyo",
     stores:"山田電機指定免稅店（LABI 池袋等）", cond:"折扣後未稅滿 ¥5,000；Apple、遊戲主機、部分 Dyson 與 Panasonic 等除外", how:"結帳出示條碼", combo:"不可併用", img:["yamada.jpg"] },
-  { id:"kitamura", cat:"電器", name:"北村相機", deal:"紅標商品 5% OFF", end:"2026-12-31", area:"tokyo",
+  { id:"kitamura", cat:"電器", name:"北村相機", deal:"紅標商品 5% OFF", end:"2027-12-31", area:"tokyo",
     stores:"新宿北村寫真機店、北村相機難波 CITY 店", cond:"限貼紅色標籤商品、限免稅", how:"結帳前出示條碼", combo:"不可併用", img:["kitamura.jpg"] },
   { id:"edion", cat:"電器", name:"EDION 愛電王", deal:"家電／相機／手錶 7% OFF；藥妝／食品 5% OFF", end:"2027-12-31", area:"tokyo",
     stores:"全日本 132 間愛電王免稅門市（含東京秋葉原、大阪難波、京都、福岡等）", cond:"未稅滿 ¥5,000（免稅另計）", how:"結帳前出示 LIVE JAPAN 優惠券與護照", combo:"不可併用", link:"https://www.edion.co.jp/zh-CHT/store", img:["edion.jpg"], tip:"已更新為 2027/12/31 新版，建議同步替換 img/edion.jpg 或直接開連結" },
-  { id:"joshin", cat:"電器", name:"Joshin 上新電機", deal:"免稅 10% ＋ 最高 8% OFF", end:"2027-10-31", area:"other",
+  { id:"joshin", cat:"電器", name:"Joshin 上新電機", deal:"免稅 10% ＋ 最高 8% OFF", end:"2026-12-31", area:"other",
     stores:"Joshin 免稅店（關西為主）", cond:"限免稅門市", how:"結帳出示新版條碼", combo:"不可併用", img:["joshin.jpg"], tip:"已更新效期至 2027/10/31" },
 
   // ===== 藥妝 =====
@@ -131,7 +131,7 @@ window.COUPONS = [
     stores:"澀谷、新宿三丁目、西日暮里本店、神田秋葉原、神樂坂飯田橋、橫濱、大宮、輕井澤", cond:"", how:"點餐時出示", combo:"不可併用", img:["agingbeef.jpg"], link:"https://linshibi.com/?p=52163" },
   { id:"sunshine", cat:"美食・景點", name:"陽光水族館／陽光 60 展望台", deal:"水族館折 ¥200（平日）；展望台折 ¥100", end:"2027-03-19", area:"tokyo",
     stores:"池袋 Sunshine City", cond:"水族館限平日、12/28–12/31 不可用；展望台 12/24–1/3 不可用；水族館 1/14 休館", how:"售票處出示", combo:"", img:["sunshine.jpg"],
-    warn:"池袋住宿期間（12/30–1/3）兩者都撞到不可使用日期", tip:"要用的話只能排在 1/8 回東京後", link:"https://linshibi.com/?p=31658" },
+    warn:"展望台 12/24–1/3 不適用；水族館限平日使用", tip:"要用的話只能排在 1/8 回東京後", link:"https://linshibi.com/?p=31658" },
   { id:"escon", cat:"美食・景點", name:"ES CON FIELD 球場漫步", deal:"同行全員免費", end:"2027-03-31", area:"other",
     stores:"北海道 ES CON FIELD", cond:"有舉辦球場漫步時", how:"報到處出示圖片", combo:"", img:["escon.jpg"] },
 
@@ -156,8 +156,8 @@ window.COUPONS = [
     stores:"大阪難波 CITY、難波 PARKS、難波 SkyO", cond:"依各檔期外國旅客優惠門檻為準", how:"至館內服務台出示護照或開啟優惠頁領取", combo:"", link:"https://nambaparks.com/", img:[] },
   { id:"premium_outlets", cat:"百貨", name:"Premium Outlets（御殿場／臨空城等）", deal:"外國旅客電子優惠券（E-coupon）", end:null, area:"nationwide",
     stores:"御殿場、臨空城、酒酒井、神戶三田、鳥栖、深谷花園等三菱地所・Simon 體系 Outlet", cond:"各品牌店舖折扣門檻不同", how:"掃描場內或服務中心 QR Code 領取電子優惠券，結帳前出示", combo:"各店獨立辦理免稅", link:"https://www.premiumoutlets.co.jp/en/gotemba/sp/gift/", img:[], tip:"可與三井 Outlet 互補；持有特定發卡地 JCB 卡另可留意滿額回饋活動" },
-  { id:"laox", cat:"免稅店", name:"LAOX 樂購仕免稅店", deal:"免稅 10% ＋ 5%–8% OFF", end:null, area:"nationwide",
-    stores:"秋葉原本店、新宿東口、銀座、大阪道頓堀、心齋橋、成田／新千歲機場等分店", cond:"滿額免稅門檻以上（依券面為準）", how:"結帳前出示 LIVE JAPAN 等官方合作優惠券畫面與護照", combo:"可併用免稅", link:"https://laox-globalretailing.co.jp/laox_store/", img:["laox.jpg"] },
+  { id:"laox", cat:"免稅店", name:"LAOX 樂購仕免稅店", deal:"免稅 10% ＋ 5%–8% OFF", end:"2026-12-31", area:"nationwide",
+    stores:"秋葉原本店、新宿東口、銀座、大阪道頓堀、心齋橋、成田／新千歲機場等分店", cond:"滿額免稅門檻以上（依券面為準）", how:"結帳前出示 LIVE JAPAN 等官方合作優惠券畫面與護照", combo:"可併用免稅", link:"https://livejapan.com/public/operation/coupon/laox/zh-cn.html", img:["laox.jpg"] },
   { id:"kix_df", cat:"免稅店", name:"KIX DUTY FREE 關西機場 T1", deal:"線上預約享 3% OFF", end:null, area:"airport",
     stores:"關西國際機場第一航廈出境免稅店", cond:"出境前透過官網線上預訂免稅品", how:"至 KIX DUTY FREE 官網預約並於出境後領取", combo:"", link:"https://www.kixdutyfree.jp/", img:[] },
   { id:"jdf_ginza", cat:"免稅店", name:"Japan Duty Free GINZA（銀座三越）", deal:"免稅 ＋ 5% OFF", end:null, area:"tokyo",
@@ -201,5 +201,7 @@ window.COUPONS = [
   { id:"seijo_laqua", cat:"美食・景點", name:"成城石井 東京巨蛋 LaQua 店", deal:"現場免稅（Tax-Free 對應店）", end:null, area:"tokyo",
     stores:"東京巨蛋城 LaQua 1F（少數支援免稅之成城石井分店）", cond:"達免稅門檻出示護照辦理，LaQua 各店退稅分開計算", how:"結帳時出示護照辦理免稅（另有官方 App 不定期 5% OFF 券）", combo:"", link:"https://www.tokyo-dome.co.jp/en/travel/tax-free", img:[] },
   { id:"spa_laqua", cat:"美食・景點", name:"東京巨蛋天然溫泉 Spa LaQua", deal:"東京巨蛋城 App 入館費現折 ¥600", end:null, area:"tokyo",
-    stores:"東京巨蛋城 LaQua 5F–9F", cond:"下載東京巨蛋城官方 App 並註冊會員（不限次數）", how:"入館結帳時出示 App 會員優惠券", combo:"", link:"https://www.tokyo-dome.co.jp/zh-CHT/spa/notice/appspatokuten20260207", img:[] }
+    stores:"東京巨蛋城 LaQua 5F–9F", cond:"下載東京巨蛋城官方 App 並註冊會員（不限次數）", how:"入館結帳時出示 App 會員優惠券", combo:"", link:"https://www.tokyo-dome.co.jp/zh-CHT/spa/notice/appspatokuten20260207", img:[] },
+  { id:"ozio_sundrug", cat:"藥妝", name:"OZIO 蜂王乳凝露（Sundrug 限定）", deal:"10% OFF（可併用 Sundrug 免稅券）", end:"2026-12-31", area:"nationwide", stores:"日本全國 Sundrug 尚都樂客免稅門市", cond:"指定蜂王乳凝露／EX／A 醇緊緻精華／QQ 潤白凝露系列", how:"免稅結帳時出示條碼，可與 Sundrug 免稅優惠券併用", combo:"可併用免稅＋Sundrug 券", img:[] },
+  { id:"ysroad", cat:"運動・戶外", name:"Y's Road 日本連鎖腳踏車店", deal:"免稅 10% ＋ 5% OFF", end:"2027-07-31", area:"nationwide", stores:"新宿本館／車衣館／越野館、新橋、池袋、橫濱、名古屋等分店", cond:"限免稅購物旅客", how:"結帳前出示條碼與護照", combo:"可併用免稅", img:[] }
 ];
