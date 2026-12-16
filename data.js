@@ -208,49 +208,31 @@ window.COUPONS = [
   { id:"tokyo_ichibangai", cat:"百貨", name:"東京站一番街", deal:"滿 ¥5,500 折 ¥500（可併用免稅）", end:"2027-03-31", area:"tokyo", stores:"JR 東京車站八重洲口地下 1 樓（東京動漫人物街、伴手禮區）", cond:"單筆消費滿 ¥5,500 即可折抵 ¥500，可與免稅併用", how:"結帳前出示優惠券與護照", combo:"可併用免稅", link:"https://www.bubu-jp.com/archives/53257", img:[] },
   { id:"card_perks_2027", cat:"其他・線上", name:"台灣信用卡優惠備忘（國泰 CUBE／台新黑狗／中國信託／富邦好市多）", deal:"最高 3.3%～10.2% 回饋與滿額現折", end:"2027-12-31", area:"nationwide", stores:"日本全國實體門市、免稅店、三井 Outlet", cond:"【國泰世華 CUBE 卡】\n• 切「趣旅行」：日本實體、交通卡、指定飯店最高 3.3% 無上限\n• 12/31 前 CUBE JCB 切「JCB 冬日遊」：實體 3.5%、機場免稅 4%、EDION 領券最高 10.2%（上限 400 點）\n\n【台新黑狗／Richart 卡】\n• 切「玩旅刷」：海外消費最高 3.3%（至 2027/12/31）\n• 12/31 前 Mastercard 加碼：Bic 滿 ¥3 萬回饋 ¥2 千、松本清滿 ¥2 萬回饋 ¥2 千、唐吉滿 ¥1 萬回饋 ¥1 千\n\n【中國信託】\n• 12/31 前 uniopen 卡：海外實體最高 11%（免登錄，月上限 $500／刷約 $6,250 封頂）\n• LINE Pay 卡：海外 2.8% 無上限（週二登錄最高 5%）；完美行滑雪滿額折 ¥800\n• 無印 JCB 卡：12/31 前免手續費＋4.5%；全中信卡三井 Outlet（至 2027/6/30）贈 ¥500 券＋折價本\n\n【富邦 Costco 好市多卡】\n• 海外一般 1% 好多金（日本 Costco 賣場 2%）\n• 鈦商／世界卡先至 Mastercard 海外回饋官網登錄，刷 Bic／EDION／唐吉／松本清／Suica 加值享加碼", how:"出發與消費當日務必在 CUBE App／Richart Life App 確認已切換正確權益方案", combo:"皆可與店家免稅及優惠券疊加", img:[], cond2027:"【國泰世華 CUBE 卡（2027/1/1～6/30）】\n• ⚠️ 12月「JCB冬日遊」已結束，請務必在 CUBE App 切回「趣旅行」\n• 切「趣旅行」：日本實體、交通卡、指定飯店最高 3.3% 無上限\n• CUBE JCB 指定門市 10% 現金回饋（至 2027/3/31，累積上限 ¥20,000）\n\n【台新黑狗／Richart 卡（2027 全年）】\n• 切「玩旅刷」：海外消費、Suica/ICOCA/PASMO 最高 3.3%（至 2027/12/31）\n• 2027/1/1～3/31 赴日用台新 Pay+ 綁 Richart 卡：新戶最高 19% 優惠＋10% 回饋\n• 成田／羽田 ANA DUTY FREE SHOP（至 2027/3/31）：刷台新卡＋優惠券現折 5%\n\n【中國信託（2027）】\n• 三井 Outlet（至 2027/6/30）：贈 ¥500 購物餐飲券＋最高 10% 折價本\n• uniopen／LINE Pay 卡 2027 新一季回饋請依中信最新公告為準\n\n【富邦 Costco 好市多卡】\n• 海外一般 1% 好多金（日本 Costco 賣場 2%）；鈦商／世界卡可查 Mastercard 海外回饋官網" },
   { id:"card_perks_sg_amex", cat:"其他・線上", name:"新加坡信用卡＆YouTrip／AE 優惠（UOB／DBS／HSBC／OCBC／Citi／YouTrip／Amex）", deal:"最高 6% 現金回饋／5 mpd／三井 ¥500 券／AE 贈品", end:"2027-07-31", area:"nationwide", stores:"日本全國實體門市、大丸松坂屋、Bic Camera、Cocokara Fine、三井 Outlet", cond:"【OCBC 365（2026/11 起升級）】\n• 月滿 S$800，海外餐飲／超市／陸上交通／加油一律 6%（月上限 S$160，扣 3.25% 費淨賺 2.75%）\n\n【YouTrip & YouTrip Perks】\n• 結帳選 JPY 一律 0% 外幣費＋批發匯率，一般購物首選\n• 開 App「Perks」領唐吉訶德（至 2027/10/1 免稅＋最高 7%）、三井 Outlet（查最新效期）及 Klook／Trip.com／Agoda／Booking 導購最高 5%～12% 回饋\n\n【HSBC 新加坡】\n• Live+ 卡：海外餐飲／購物／娛樂 5%（新戶最高 8%）\n• Revolution 卡：感應／線上旅遊購物 4 mpd（月上限 S$1,000）\n• TravelOne：外幣 2.4 mpd＋4 次貴賓室\n• HSBC Visa 三井 Outlet／DiverCity（至 2027/11/30）贈 10% 折價本＋休足時間；HSBC Mastercard Bic／東急（至 2027/3/31）最高 7%／5% OFF\n\n【UOB／DBS／Maybank／Mastercard】\n• UOB One（至 2027/1/31 需登錄）：外幣餐飲購物滿 S$2,000 最高 6%（上限 S$120）\n• UOB PRVI Miles（至 12/31）：海外實體滿 S$1,500 享 5 mpd（上限 S$4,000）\n• Maybank Horizon（至 2027/1/31）：日本外幣 3.2 mpd\n• DBS Takashimaya Amex（至 12/31）：日圓滿 S$1,000 享 5%（上限 S$150）；DBS Visa 三井 Outlet（至 2027/7/31）滿 ¥5,000 贈 ¥500 券＋折價本\n• Mastercard（需登錄 mtr.mastercardservices.com）：大丸、Bic、Cocokara Fine 滿 ¥2 萬回饋\n\n【American Express（AE 卡）】\n• Explore Japan（至 2027/1/31）：東京合作店單筆滿 ¥5,000 換原創贈品＋Bic Camera 專屬券\n\n【不建議日本主刷】\n• Citi Cash Back+（1.6%）與 DBS yuu（0.5%）因收 3.25% 外幣費，建議改刷 YouTrip／OCBC 365／HSBC Live+", how:"UOB One 與 Mastercard 務必消費前先上網登錄；AE 卡先於 Amex App 啟用 Amex Offers（日本與 JCB 合作，大多數實體店皆可刷 AE）", combo:"可與店家免稅及優惠券疊加", link:"https://www.americanexpress.com/en-sg/business/merchant/explore-japan-with-amex/", img:[], cond2027:"【OCBC 365（持續有效）】\n• 月滿 S$800，海外餐飲／超市／陸上交通／加油一律 6%（月上限 S$160，扣 3.25% 費淨賺 2.75%）\n\n【YouTrip & YouTrip Perks（持續有效）】\n• 結帳選 JPY 一律 0% 外幣費＋批發匯率，一般購物首選\n• 開 App「Perks」領唐吉訶德（至 2027/10/1 免稅＋最高 7%）、三井 Outlet（查最新效期）及 Klook／Trip.com／Agoda／Booking 導購回饋\n\n【HSBC 新加坡（持續有效）】\n• Live+ 卡：海外餐飲／購物／娛樂 5%（新戶最高 8%）\n• Revolution 卡：感應／線上旅遊購物 4 mpd（月上限 S$1,000）；TravelOne：外幣 2.4 mpd\n• HSBC Visa 三井 Outlet／DiverCity（至 2027/11/30）贈 10% 折價本＋休足時間；HSBC Mastercard Bic／東急（至 2027/3/31）最高 7%／5% OFF\n\n【UOB／DBS／Maybank／AE 卡（至 2027/1/31）】\n• UOB One（至 2027/1/31 需登錄）：外幣餐飲購物滿 S$2,000 最高 6%（上限 S$120）\n• Maybank Horizon（至 2027/1/31）：日本外幣 3.2 mpd\n• DBS Visa 三井 Outlet（至 2027/7/31）：滿 ¥5,000 贈 ¥500 券＋折價本\n• AE 卡 Explore Japan（至 2027/1/31）：東京合作店單筆滿 ¥5,000 換原創贈品＋Bic 專屬券" }
-  ,{id:"matsuya_ginza", cat:"百貨", name:"松屋銀座 Matsuya Ginza", badge:"免稅 + 95 折",
+  ,{ id:"matsuya_ginza", cat:"百貨", name:"松屋銀座 Matsuya Ginza", deal:"免稅 + 95 折", end:"2027-02-28", area:"tokyo", stores:"松屋銀座（東京銀座）",
     cond:"結帳出示外國護照正本即享 95 折（免稅無手續費；部分精品／食品／特價品除外）。有效至 2027/2/28。另刷 JCB 卡亦有 95 折活動至 2027/3/31。",
-    tip:"外國旅客服務櫃台在 3F。",
-    link:"https://www.matsuyaginza.com/en/ginza/international/special-offers-20261015",
-    tags:["松屋銀座","Matsuya","銀座","百貨","95折","JCB"]}
-  ,{id:"oioi_0101", cat:"百貨", name:"丸井百貨 0101（OIOI）", badge:"免稅 + 季節性 9～95 折",
-    cond:"新宿／澀谷／上野／錦糸町等分店多可合併免稅；不定期有「マルコとマルオの7日間」或台灣信用卡（JCB／中信／台新等）合作 9～95 折。",
-    tip:"館內常有動漫快閃店與日系鞋包品牌，結帳前可先問服務台當期旅客活動。",
-    link:"https://www.0101.co.jp/",
-    tags:["丸井","0101","OIOI","新宿","澀谷","上野","百貨"]}
-  ,{id:"parco_jp", cat:"百貨", name:"PARCO パルコ", badge:"免稅 + 不定期合作 95 折",
-    cond:"澀谷／池袋／上野／吉祥寺等分店多數櫃位支援免稅；非全年常態 95 折，建議出發前確認 JCB 或旅遊平台（Klook／完美行）當季合作券。",
-    tip:"澀谷 PARCO 6F 集結任天堂、寶可夢、JUMP SHOP 等動漫旗艦店。",
-    link:"https://parco.jp/",
-    tags:["PARCO","澀谷","池袋","上野","百貨","動漫"]}
-  ,{id:"abcmart_jp", cat:"服飾", name:"ABC-MART / GRAND STAGE", badge:"免稅 + 指定觀光店 95 折",
-    cond:"新宿、原宿等大型觀光旗艦店支援免稅，部分門市不定期提供外國旅客 95 折優惠券（結帳前可先出示護照詢問）。",
-    tip:"買日本限定配色 Nike／New Balance／ASICS 很划算。",
-    link:"https://www.abc-mart.net/",
-    tags:["ABC-MART","鞋店","運動鞋","新宿","原宿","服飾"]}
-  ,{id:"hotpepper_jp", cat:"美食・景點", name:"HOT PEPPER Gourmet 餐廳券", badge:"居酒屋／燒肉最高 9 折",
+    tip:"外國旅客服務櫃台在 3F。", link:"https://www.matsuyaginza.com/en/ginza/international/special-offers-20261015", img:[] }
+  ,{ id:"oioi_0101", cat:"百貨", name:"丸井百貨 0101（OIOI）", deal:"免稅 + 季節性 9～95 折", end:"2027-12-31", area:"tokyo", stores:"新宿、澀谷、上野、錦糸町等丸井百貨",
+    cond:"多數分店可合併免稅；不定期有「マルコとマルオの7日間」或台灣信用卡（JCB／中信／台新等）合作 9～95 折。",
+    tip:"館內常有動漫快閃店與日系鞋包品牌，結帳前可先問服務台當期旅客活動。", link:"https://www.0101.co.jp/", img:[] }
+  ,{ id:"parco_jp", cat:"百貨", name:"PARCO パルコ", deal:"免稅 + 不定期合作 95 折", end:"2027-12-31", area:"tokyo", stores:"澀谷、池袋、上野、吉祥寺等 PARCO",
+    cond:"多數櫃位支援免稅；非全年常態 95 折，出發前可確認 JCB 或旅遊平台（Klook／完美行）當季合作券。",
+    tip:"澀谷 PARCO 6F 集結任天堂、寶可夢、JUMP SHOP 等動漫旗艦店。", link:"https://parco.jp/", img:[] }
+  ,{ id:"abcmart_jp", cat:"服飾", name:"ABC-MART / GRAND STAGE", deal:"免稅 + 指定觀光店 95 折", end:"2027-12-31", area:"nationwide", stores:"新宿、原宿等大型觀光旗艦店",
+    cond:"大型觀光旗艦店支援免稅，部分門市不定期提供外國旅客 95 折優惠券（結帳前可先出示護照詢問）。",
+    tip:"買日本限定配色 Nike／New Balance／ASICS 很划算。", link:"https://www.abc-mart.net/", img:[] }
+  ,{ id:"hotpepper_jp", cat:"美食・景點", name:"HOT PEPPER Gourmet 餐廳券", deal:"居酒屋／燒肉最高 9 折", end:"2027-12-31", area:"nationwide", stores:"東京及全日本居酒屋、燒肉、鍋物餐廳",
     cond:"東京居酒屋、燒肉、鍋物最強在地券庫！搜尋店名後點「クーポン（Coupon）」分頁，常見整單 9 折、免費招待第一杯飲料或暢飲延長 30 分鐘。",
-    tip:"用手機瀏覽器內建翻譯即可操作；部分券需線上預約時勾選。",
-    link:"https://www.hotpepper.jp/",
-    tags:["HOT PEPPER","居酒屋","燒肉","鍋物","餐廳","美食","優惠券"]}
-  ,{id:"tabelog_tw", cat:"美食・景點", name:"Tabelog 繁中版（名店券＆午間套餐）", badge:"免費配料／高 CP 午間套餐",
+    tip:"用手機瀏覽器內建翻譯即可操作；部分券需線上預約時勾選。", link:"https://www.hotpepper.jp/", img:[] }
+  ,{ id:"tabelog_tw", cat:"美食・景點", name:"Tabelog 繁中版（名店券＆午間套餐）", deal:"免費配料／高 CP 午間套餐", end:"2027-12-31", area:"nationwide", stores:"東京及全日本拉麵、燒鳥、獨立名店",
     cond:"查東京拉麵、燒鳥、獨立名店評分與「クーポン」分頁（如免費加蛋、飲品招待）；想省錢可鎖定「ランチ（平日午間套餐）」，晚餐上萬日圓的名店中午常只要 1,200～2,500 日圓。",
-    tip:"搭配 Google／IG 搜「店名 + ハッピーアワー」常有 16:00～19:00 半價酒水。",
-    link:"https://tabelog.com/tw/",
-    tags:["Tabelog","拉麵","燒鳥","午間套餐","餐廳","美食"]}
-  ,{id:"jcb_syotaibiyori", cat:"美食・景點", name:"JCB 白金卡「招待日和」", badge:"指定套餐 2 人同行 1 人免費",
-    cond:"海外發行 JCB 白金卡等級以上適用（2026/10～2027/3 期間）；兩人以上於東京指定中高價位餐廳點指定套餐享 1 人免費。須於用餐日 3 天前（不含新年假期）日本時間 19:00 前線上預約。",
-    tip:"每人每期間於每家餐廳限用一次，飲料與加點另計。",
-    link:"https://www.tw.jcb/zh-tw/consumers/platinum/restaurant_syotaibiyori.html",
-    tags:["JCB","白金卡","招待日和","買一送一","兩人同行一人免費","餐廳","美食"]}
-  ,{id:"jcb_omakase", cat:"美食・景點", name:"JCB 極緻卡 × OMAKASE 頂級餐廳", badge:"指定名店菜單原價 95 折",
+    tip:"搭配 Google／IG 搜「店名 + ハッピーアワー」常有 16:00～19:00 半價酒水。", link:"https://tabelog.com/tw/", img:[] }
+  ,{ id:"jcb_syotaibiyori", cat:"美食・景點", name:"JCB 白金卡「招待日和」", deal:"指定套餐 2 人同行 1 人免費", end:"2027-03-31", area:"nationwide", stores:"東京及全日本指定中高價位餐廳",
+    cond:"海外發行 JCB 白金卡等級以上適用（2026/10～2027/3 期間）；兩人以上於指定餐廳點指定套餐享 1 人免費。須於用餐日 3 天前（不含新年假期）日本時間 19:00 前線上預約。",
+    tip:"每人每期間於每家餐廳限用一次，飲料與加點另計。", link:"https://www.tw.jcb/zh-tw/consumers/platinum/restaurant_syotaibiyori.html", img:[] }
+  ,{ id:"jcb_omakase", cat:"美食・景點", name:"JCB 極緻卡 × OMAKASE 頂級餐廳", deal:"指定名店菜單原價 95 折", end:"2027-10-30", area:"nationwide", stores:"日本頂級米其林／預約制名店",
     cond:"2026/11/4～2027/10/30 期間，JCB 極緻卡持卡人透過日本頂級餐廳預約平台 OMAKASE 預訂指定餐廳並以 JCB 付款，享菜單原價 5% OFF。",
-    tip:"適合預約米其林或一位難求的東京壽司／懷石／燒肉名店。",
-    link:"https://www.specialoffers.jcb/zh-tw/campaign/detail/omakase/95877/",
-    tags:["JCB","極緻卡","OMAKASE","米其林","頂級餐廳","95折","美食"]}
-  ,{id:"taxfree_2026_guide", cat:"其他・線上", name:"2026/11 日本退稅新制＋小店省錢速查", badge:"必看！先付含稅・機場退款",
-    cond:"【2026/11/1 起退稅新制】1. 結帳先付含稅全額（滿未稅 5,000 日圓），掃收據 QR 到退稅平台（如 J-TaxRefund）登記退款（建議選退回原信用卡）。2. 回程成田／羽田等機場「託運行李前」先用 Visit Japan Web（連海關專用 Wi-Fi）或 KIOSK 掃護照查驗，顯示 GREEN 再託運！3. 已取消消耗品 50 萬上限與密封袋，但離境前仍不可拆封（零食請分開結帳）。【在地小店省錢】SmartNews（切日文版）領麥當勞／松屋／吉野家券；拉麵小店用台灣全支付／玉山 Wallet／街口掃 PayPay 免 1.5% 手續費；百貨地下街 19:00、超市 19:30～21:00 搶半額貼紙。",
-    tip:"記得：先過海關退稅確認 → 再託運行李！",
-    link:"https://vjw-lp.digital.go.jp/zh-hant/",
-    tags:["退稅","免稅","新制","2026","機場","VJW","SmartNews","PayPay","半額","超市","速查"]}
+    tip:"適合預約米其林或一位難求的東京壽司／懷石／燒肉名店。", link:"https://www.specialoffers.jcb/zh-tw/campaign/detail/omakase/95877/", img:[] }
+  ,{ id:"taxfree_2026_guide", cat:"其他・線上", name:"2026/11 日本退稅新制＋小店省錢速查", deal:"必看！先付含稅・機場退款", end:"2027-12-31", area:"nationwide", stores:"日本全國免稅店、成田／羽田機場、超市小店",
+    cond:"【2026/11/1 起退稅新制】\n• 結帳先付含稅全額（滿未稅 5,000 日圓），掃收據 QR 到退稅平台（如 J-TaxRefund）登記退款（建議選退回原信用卡）。\n• 回程成田／羽田等機場「託運行李前」先用 Visit Japan Web（連海關專用 Wi-Fi）或 KIOSK 掃護照查驗，顯示 GREEN 再託運！\n• 已取消消耗品 50 萬上限與密封袋，但離境前仍不可拆封（零食請分開結帳）。\n\n【在地小店省錢】\n• SmartNews（切日文版）領麥當勞／松屋／吉野家券\n• 拉麵小店用台灣全支付／玉山 Wallet／街口掃 PayPay 免 1.5% 手續費\n• 百貨地下街 19:00、超市 19:30～21:00 搶半額貼紙",
+    tip:"記得：先過海關退稅確認 → 再託運行李！", link:"https://vjw-lp.digital.go.jp/zh-hant/", img:[] }
 ];
