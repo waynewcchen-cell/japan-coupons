@@ -268,4 +268,37 @@ window.COUPONS = [
   ,{ id:"tk_juppou", cat:"美食・景點", name:"十方夷第 都ビル店（札幌）", deal:"滿 ¥5,000 享 9 折", end:"2027-12-31", area:"hokkaido", stores:"十方夷第 都ビル店（札幌狸小路周邊）",
     cond:"海鮮居酒屋／相撲鍋；消費滿 5,000 日圓出示 Klook 免費折價券享 9 折。",
     tip:"點餐前請先向店員出示憑證。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"gyubei_souan", cat:"美食・景點", name:"牛兵衛 草庵（池袋西口／東京巨蛋／秋葉原）", deal:"套餐現折 1,000 日圓", end:"2027-10-20", area:"tokyo", stores:"池袋西口店、東京巨蛋飯店店、Yodobashi Akiba 店",
+    cond:"嚴選整頭山形牛燒肉與和牛壽司；出示樂吃購優惠券畫面享套餐 1,000 日圓折扣（僅限上述三間分店）。",
+    tip:"就在池袋西口，住池袋超順路。", link:"https://tokyo.letsgojp.com/coupon/802486/", img:[] }
+  ,{ id:"fujiyama_tokyo", cat:"美食・景點", name:"FUJIYAMA TOKYO 新宿東口店（壽司＆螃蟹吃到飽）", deal:"螃蟹吃到飽套餐 9 折", end:"2027-06-01", area:"tokyo", stores:"新宿東口店等 FUJIYAMA TOKYO 全店",
+    cond:"出示樂吃購優惠券畫面，點 Plan X（壽司＆帝王蟹＆松葉蟹吃到飽）或 Plan P（壽司＆松葉蟹吃到飽）享 9 折。",
+    tip:"全店鋪皆可使用，手機提示畫面即可。", link:"https://tokyo.letsgojp.com/coupon/756840/", img:[] }
+  ,{ id:"uesugi_ginza", cat:"美食・景點", name:"米澤牛上杉 銀座本店", deal:"午餐 95 折／晚餐 9 折", end:"2027-08-05", area:"tokyo", stores:"米澤牛上杉 銀座本店（東京銀座）",
+    cond:"日本三大和牛米澤牛燒肉、牛排、肉壽司；內用出示樂吃購優惠券畫面享午餐 95 折、晚餐 9 折（不可與其他優惠併用）。",
+    tip:"熱門時段建議先預約。", link:"https://tokyo.letsgojp.com/coupon/588017/", img:[] }
+  ,{ id:"ginza_shikai", cat:"美食・景點", name:"銀座四海（帝王蟹＆A5 和牛海鮮 Buffet）", deal:"週末假日午餐每人現折 1,200 日圓", end:"2027-12-31", area:"tokyo", stores:"銀座ベルビア館 9F（東京銀座）",
+    cond:"帝王蟹、A5 和牛、現握壽司約 200 種料理含飲料暢飲；週末及假日 12:00～16:00 入店選 2 小時套餐，出示樂吃購優惠券享優惠價 ¥12,000（每人省 ¥1,200）。",
+    tip:"2026 年 8 月新開幕大型頂級 Buffet。", link:"https://tokyo.letsgojp.com/coupon/914206/", img:[] }
+  ,{ id:"asakusa_kotaro", cat:"美食・景點", name:"和牛壽喜燒 淺草 孝太郎", deal:"免費贈送甜點阿芙佳朵 1 份", end:"2027-11-24", area:"tokyo", stores:"和牛壽喜燒 淺草 孝太郎（淺草站步行 2 分）",
+    cond:"淺草和牛壽喜燒專賣（吧台座一人也 OK）；出示樂吃購優惠券畫面免費贈送甜點阿芙佳朵 1 份。",
+    tip:"另有沙朗×肋眼御膳與飯後抹茶體驗。", link:"https://tokyo.letsgojp.com/coupon/917008/", img:[] }
+  ,{ id:"isshin_tansuke_meguro", cat:"美食・景點", name:"燒肉一心たん助 目黑店（牛舌吃到飽）", deal:"限定「極」和牛＆牛舌套餐每人折 1,000 日圓", end:"2027-05-29", area:"tokyo", stores:"燒肉一心たん助 目黑店（東京目黑）",
+    cond:"出示樂吃購優惠券畫面，目黑店限定「【極-KIWAMI-】仙台黑毛和牛＆夢幻 WAGYU 牛舌」每人現折 1,000 日圓（原價未稅 ¥14,980 → ¥13,980）。",
+    tip:"12 款牛舌與和牛吃到飽名店，建議先預約。", link:"https://tokyo.letsgojp.com/coupon/862959/", img:[] }
+  ,{ id:"yakiniku_oboro_kichijoji", cat:"美食・景點", name:"燒肉朧 吉祥寺店（生牛舌＆和牛吃到飽）", deal:"暢飲折 ¥300／滿 ¥5,000 再折 ¥500", end:"2027-09-01", area:"tokyo", stores:"燒肉朧 吉祥寺店（東京吉祥寺）",
+    cond:"未冷凍極上生牛舌與黑毛和牛吃到飽；出示樂吃購優惠券畫面享①全員暢飲方案現折 300 日圓，或②吃到飽每組滿 5,000 日圓折 500 日圓（不可併用）。",
+    tip:"每組每次限用一張。", link:"https://tokyo.letsgojp.com/coupon/892389/", img:[] }
+  ,{ id:"sumibi_takumi", cat:"美食・景點", name:"炭火焼肉 たくみ（東京石垣牛燒肉）", deal:"用餐結帳 9 折（10% OFF）", end:"2027-09-08", area:"tokyo", stores:"炭火焼肉 たくみ（東京都內）",
+    cond:"東京都內唯一整頭購入「石垣牛」燒肉＆涮涮鍋店；結帳出示樂吃購優惠券畫面享全單 9 折。",
+    tip:"手機提示優惠券畫面即可使用。", link:"https://tokyo.letsgojp.com/coupon/897731/", img:[] }
+  ,{ id:"hanasato_roppongi", cat:"美食・景點", name:"花鄉 六本木店（日本料理／鐵板燒）", deal:"免費招待飲品一杯", end:"2027-09-01", area:"tokyo", stores:"花鄉 六本木店（東京六本木）",
+    cond:"六本木日本料理與鐵板燒餐廳；點餐時出示樂吃購優惠券畫面免費招待飲品一杯。",
+    tip:"適合逛完六本木新城或看夜景順路用餐。", link:"https://tokyo.letsgojp.com/coupons/popular", img:[] }
+  ,{ id:"kuroshiro_takadanobaba", cat:"美食・景點", name:"角煮丼屋 くろしろ 總本店（高田馬場）", deal:"結帳金額 9 折（10% OFF）", end:"2027-12-31", area:"tokyo", stores:"新宿區高田馬場 4-17-17（JR 高田馬場站步行 4 分）",
+    cond:"東京豚角煮丼專門店；內用出示樂吃購優惠券畫面享結帳金額 9 折（營業時間 11:00～15:00，週三公休）。",
+    tip:"僅營業午餐時段，距離池袋／新宿都很近。", link:"https://tokyo.letsgojp.com/coupon/891670/", img:[] }
+  ,{ id:"shinjukutei_ramen", cat:"美食・景點", name:"HALAL WAGYU RAMEN 新宿亭（A5 和牛拉麵）", deal:"樂吃購專屬優惠券", end:"2027-12-31", area:"tokyo", stores:"新宿三丁目店、銀座店、澀谷店、上野公園店、淺草店",
+    cond:"米其林星級主廚監修 A5 和牛拉麵（清真友善）；出示樂吃購優惠券頁面享專屬優惠，支援線上訂位與多國語言菜單。",
+    tip:"新宿、銀座、澀谷、上野皆有分店。", link:"https://tokyo.letsgojp.com/coupon/854541/", img:[] }
 ];
