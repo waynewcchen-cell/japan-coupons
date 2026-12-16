@@ -244,7 +244,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
 <div id="pdfModal" aria-hidden="true">
   <div id="pdfBar">
     <button type="button" id="pdfClose">← 返回優惠券夾</button>
-    <a id="pdfExt" href="#" target="_blank" rel="noopener">另開 PDF ↗</a>
+    <a id="pdfExt" href="#" target="_blank" rel="noopener">瀏覽器看完整 PDF ↗</a>
   </div>
   <iframe id="pdfFrame" title="PDF 優惠券"></iframe>
 </div>
@@ -519,7 +519,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     const u=a.getAttribute("href")||"";
     if(/\.pdf($|\?)/i.test(u) && a.id!=="pdfExt"){
       e.preventDefault();
-      pdfF.src=u; pdfExt.href=u; pdfM.classList.add("open");
+      const abs=new URL(u,location.href).href; const gv="https://docs.google.com/gview?embedded=true&url="+encodeURIComponent(abs); pdfF.src=navigator.onLine?gv:u; pdfExt.href=(new URL(abs).origin===location.origin)?("https://docs.google.com/viewer?url="+encodeURIComponent(abs)):abs; pdfM.classList.add("open");
     }
   });
 
