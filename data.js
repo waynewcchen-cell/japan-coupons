@@ -313,4 +313,13 @@ window.COUPONS = [
   ,{ id:"happybeefcurry_asakusa", cat:"美食・景點", name:"HappyBeefCurry 淺草中央店", deal:"免費招待 200 日圓以下配料 1 份", end:"2027-06-26", area:"tokyo", stores:"HappyBeefCurry 淺草中央店（東京淺草）",
     cond:"淺草牛肉咖哩專賣店；點餐出示樂吃購優惠券畫面免費招待 200 日圓以下配料 1 份。",
     tip:"淺草平價快速用餐選擇。", link:"https://tokyo.letsgojp.com/coupons/popular", img:[] }
+  ,{ id:"ushihachi_ueno", cat:"美食・景點", name:"上野 和牛焼肉 USHIHACHI 極（上野站步行 1 分）", deal:"早晚鳥套餐每人折 ¥500／預約贈鹽味牛舌", end:"2027-12-31", area:"tokyo", stores:"上野 7-2-4 FUNDES 上野 10F（JR 上野站旁）",
+    cond:"黑毛和牛一頭買燒肉，全席禁菸有夜景；官網／Tabelog 優惠券享①18:30 前（或晚鳥時段）套餐預約每人折 500 日圓、②預約贈鹽味牛舌 1 份、③平日 19:00 前指定飲品半價。",
+    tip:"帶小孩（未滿 20 歲）完全 OK，年末年初營業時間會調整。", link:"https://ushihachi-ueno.foodre.jp/", img:[] }
+  ,{ id:"kaiou_shibuya", cat:"美食・景點", name:"海王 澀谷店（Kaiou 壽司＆天婦羅居酒屋）", deal:"17:30 前飲品半價／預約套餐折 ¥1,000", end:"2027-12-31", area:"tokyo", stores:"海王 澀谷店（澀谷站步行 2 分）",
+    cond:"壽司與天婦羅居酒屋，有繁中菜單與中文店員；Hot Pepper／Tabelog 優惠券享①每日 17:30 前生啤／Highball／沙瓦半價、②線上預約暢飲套餐現折 1,000 日圓（¥4,500→¥3,500）、③8 人以上預約 1 名免費。",
+    tip:"有包廂、分煙，建議透過 Tabelog 或 Hot Pepper 預約套用優惠。", link:"https://tabelog.com/tokyo/A1303/A130301/13311378/", img:[] }
+  ,{ id:"ginza_shabutsu", cat:"美食・景點", name:"銀座 しゃぶ通 本店（Ginza Shabu-tsu）", deal:"2H 暢飲 ¥1,600→¥1,200／套餐最高折 ¥1,500", end:"2027-12-31", area:"tokyo", stores:"東京都中央區銀座 6-9-15 鳥繁ビル B1（銀座本店）",
+    cond:"創業 50 年元祖涮涮鍋吃到飽；①SAVOR JAPAN 優惠券（限預訂、點餐時出示）：2 小時暢飲 ¥1,600→¥1,200；②Tabelog 指定套餐預約折 ¥500～¥1,500（みゆき折 ¥500、金春折 ¥1,000、A5 神戶＆松阪牛折 ¥1,500）。",
+    tip:"12/31 跨年聚餐餐廳！點餐時記得先出示 SAVOR JAPAN 暢飲券，若尚未訂套餐可從 Tabelog 套用套餐折扣。", link:"https://tw.savorjapan.com/0008100158/coupons", img:[] }
 ];
