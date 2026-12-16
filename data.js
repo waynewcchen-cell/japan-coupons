@@ -190,14 +190,8 @@ window.COUPONS = [
     stores:"東京鐵塔 Foot Town 售票處與官方商店", cond:"出示日本境外發行 JCB 卡；TOP DECK 須線上預訂", how:"現場出示 JCB 卡或直接於官網線上購票", combo:"", link:"https://en.tokyotower.co.jp/fee/", img:[] },
   { id:"sapporo_select", cat:"美食・景點", name:"札幌電視塔／Sapporo Select 套票", deal:"景點套票最高省 ¥1,300（生日前後 3 天免費）", end:null, area:"other",
     stores:"札幌電視塔、藻岩山纜車、大倉山展望台纜車、羊之丘展望台等", cond:"A 方案 ¥3,000（原價 ¥4,300）；B 方案 ¥2,100（原價 ¥3,200）", how:"依官網說明於指定窗口購買套票", combo:"", link:"https://www.tv-tower.co.jp/en/price/", img:[] },
-  { id:"tanukikoji_food", cat:"美食・景點", name:"札幌狸小路 10 家餐廳免費折價券", deal:"9 折（10% OFF）或毛蟹半價／贈菜", end:null, area:"other",
-    stores:"羊羊亭成吉思汗、鮨竜狸小路店、燒肉 FAM、いろりあん海鮮居酒屋等 10 店", cond:"點餐前出示免費領取之電子憑證", how:"透過 Klook 免費領取並於店內出示", combo:"", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] },
   { id:"rokkasen", cat:"美食・景點", name:"燒肉亭 六歌仙（新宿西口 2 號店）", deal:"結帳享 95 折（5% OFF）", end:"2027-08-30", area:"tokyo",
     stores:"新宿西口 2 號店（小瀧橋通店）", cond:"限小瀧橋通店使用，無人數限制", how:"結帳時出示手機優惠券畫面即可（不可併用其他優惠）", combo:"", link:"https://tokyo.letsgojp.com/coupon/310393/", img:[] },
-  { id:"gurunavi_food", cat:"美食・景點", name:"Rakuten GURUNAVI 外國旅客餐廳券", deal:"5%–10% OFF 或免費飲料", end:null, area:"nationwide",
-    stores:"東京（新宿、銀座、池袋）、京都、大阪、札幌等地合作餐廳", cond:"依各餐廳頁面條件為準", how:"點餐前出示手機優惠券畫面", combo:"", link:"https://gurunavi.com/en/special/sp_coupon/all", img:[] },
-  { id:"savor_sapporo", cat:"美食・景點", name:"SAVOR JAPAN 札幌餐廳優惠券", deal:"札幌壽司／燒肉／居酒屋折價或贈飲", end:null, area:"other",
-    stores:"北海道札幌市區合作餐廳", cond:"依各餐廳頁面條件為準", how:"點餐前出示頁面優惠券", combo:"", link:"https://savorjapan.com/search?prefecture_codes=01&township_codes=01901&extra_codes=43", img:[] },
   { id:"seijo_laqua", cat:"美食・景點", name:"成城石井 東京巨蛋 LaQua 店", deal:"現場免稅（Tax-Free 對應店）", end:null, area:"tokyo",
     stores:"東京巨蛋城 LaQua 1F（少數支援免稅之成城石井分店）", cond:"達免稅門檻出示護照辦理，LaQua 各店退稅分開計算", how:"結帳時出示護照辦理免稅（另有官方 App 不定期 5% OFF 券）", combo:"", link:"https://www.tokyo-dome.co.jp/en/travel/tax-free", img:[] },
   { id:"spa_laqua", cat:"美食・景點", name:"東京巨蛋天然溫泉 Spa LaQua", deal:"東京巨蛋城 App 入館費現折 ¥600", end:null, area:"tokyo",
@@ -220,19 +214,58 @@ window.COUPONS = [
   ,{ id:"abcmart_jp", cat:"服飾", name:"ABC-MART / GRAND STAGE", deal:"免稅 + 指定觀光店 95 折", end:"2027-12-31", area:"nationwide", stores:"新宿、原宿等大型觀光旗艦店",
     cond:"大型觀光旗艦店支援免稅，部分門市不定期提供外國旅客 95 折優惠券（結帳前可先出示護照詢問）。",
     tip:"買日本限定配色 Nike／New Balance／ASICS 很划算。", link:"https://www.abc-mart.net/", img:[] }
-  ,{ id:"hotpepper_jp", cat:"美食・景點", name:"HOT PEPPER Gourmet 餐廳券", deal:"居酒屋／燒肉最高 9 折", end:"2027-12-31", area:"nationwide", stores:"東京及全日本居酒屋、燒肉、鍋物餐廳",
-    cond:"東京居酒屋、燒肉、鍋物最強在地券庫！搜尋店名後點「クーポン（Coupon）」分頁，常見整單 9 折、免費招待第一杯飲料或暢飲延長 30 分鐘。",
-    tip:"用手機瀏覽器內建翻譯即可操作；部分券需線上預約時勾選。", link:"https://www.hotpepper.jp/", img:[] }
-  ,{ id:"tabelog_tw", cat:"美食・景點", name:"Tabelog 繁中版（名店券＆午間套餐）", deal:"免費配料／高 CP 午間套餐", end:"2027-12-31", area:"nationwide", stores:"東京及全日本拉麵、燒鳥、獨立名店",
-    cond:"查東京拉麵、燒鳥、獨立名店評分與「クーポン」分頁（如免費加蛋、飲品招待）；想省錢可鎖定「ランチ（平日午間套餐）」，晚餐上萬日圓的名店中午常只要 1,200～2,500 日圓。",
-    tip:"搭配 Google／IG 搜「店名 + ハッピーアワー」常有 16:00～19:00 半價酒水。", link:"https://tabelog.com/tw/", img:[] }
-  ,{ id:"jcb_syotaibiyori", cat:"美食・景點", name:"JCB 白金卡「招待日和」", deal:"指定套餐 2 人同行 1 人免費", end:"2027-03-31", area:"nationwide", stores:"東京及全日本指定中高價位餐廳",
-    cond:"海外發行 JCB 白金卡等級以上適用（2026/10～2027/3 期間）；兩人以上於指定餐廳點指定套餐享 1 人免費。須於用餐日 3 天前（不含新年假期）日本時間 19:00 前線上預約。",
-    tip:"每人每期間於每家餐廳限用一次，飲料與加點另計。", link:"https://www.tw.jcb/zh-tw/consumers/platinum/restaurant_syotaibiyori.html", img:[] }
-  ,{ id:"jcb_omakase", cat:"美食・景點", name:"JCB 極緻卡 × OMAKASE 頂級餐廳", deal:"指定名店菜單原價 95 折", end:"2027-10-30", area:"nationwide", stores:"日本頂級米其林／預約制名店",
-    cond:"2026/11/4～2027/10/30 期間，JCB 極緻卡持卡人透過日本頂級餐廳預約平台 OMAKASE 預訂指定餐廳並以 JCB 付款，享菜單原價 5% OFF。",
-    tip:"適合預約米其林或一位難求的東京壽司／懷石／燒肉名店。", link:"https://www.specialoffers.jcb/zh-tw/campaign/detail/omakase/95877/", img:[] }
   ,{ id:"taxfree_2026_guide", cat:"其他・線上", name:"2026/11 日本退稅新制＋小店省錢速查", deal:"必看！先付含稅・機場退款", end:"2027-12-31", area:"nationwide", stores:"日本全國免稅店、成田／羽田機場、超市小店",
     cond:"【2026/11/1 起退稅新制】\n• 結帳先付含稅全額（滿未稅 5,000 日圓），掃收據 QR 到退稅平台（如 J-TaxRefund）登記退款（建議選退回原信用卡）。\n• 回程成田／羽田等機場「託運行李前」先用 Visit Japan Web（連海關專用 Wi-Fi）或 KIOSK 掃護照查驗，顯示 GREEN 再託運！\n• 已取消消耗品 50 萬上限與密封袋，但離境前仍不可拆封（零食請分開結帳）。\n\n【在地小店省錢】\n• SmartNews（切日文版）領麥當勞／松屋／吉野家券\n• 拉麵小店用台灣全支付／玉山 Wallet／街口掃 PayPay 免 1.5% 手續費\n• 百貨地下街 19:00、超市 19:30～21:00 搶半額貼紙",
     tip:"記得：先過海關退稅確認 → 再託運行李！", link:"https://vjw-lp.digital.go.jp/zh-hant/", img:[] }
+  ,{ id:"seiyu_sunshine", cat:"美食・景點", name:"西友超市 Sunshine 店（池袋）", deal:"滿額現折 500 日圓", end:"2027-03-31", area:"tokyo", stores:"西友超市 Sunshine 店（東京池袋）",
+    cond:"透過樂吃購東京版優惠券專區領取，結帳出示即享 500 日圓折扣（就在池袋太陽城旁，買零食、飲料、水果超方便）。",
+    tip:"建議與晚上 19:30～21:00 超市熟食半額時段搭配。", link:"https://tokyo.letsgojp.com/", img:[] }
+  ,{ id:"maruya_ginza", cat:"美食・景點", name:"MARUYA 本店 銀座 GLASSE（名古屋鰻魚飯）", deal:"免費贈送氣泡酒", end:"2027-03-31", area:"tokyo", stores:"MARUYA 本店 銀座 GLASSE（東京銀座）",
+    cond:"名古屋名店鰻魚三吃（ひつまぶし）；透過樂吃購東京版優惠券專區領取，點餐出示即贈送氣泡酒。",
+    tip:"熱門時段建議提早到場或先預約。", link:"https://tokyo.letsgojp.com/", img:[] }
+  ,{ id:"matsunami_asakusa", cat:"美食・景點", name:"松浪（淺草鐵板燒老店）", deal:"免費贈送冰淇淋一杯", end:"2027-03-31", area:"tokyo", stores:"松浪（東京淺草）",
+    cond:"淺草人氣鐵板燒／文字燒老店；透過樂吃購東京版優惠券專區領取，結帳或點餐出示即贈送冰淇淋一杯。",
+    tip:"逛完淺草寺、雷門順路用餐很適合。", link:"https://tokyo.letsgojp.com/", img:[] }
+  ,{ id:"tamatebako_shibuya", cat:"美食・景點", name:"海鮮自助餐＆濱燒 BBQ 玉手箱（澀谷）", deal:"線上預付最高現折 5,500 日圓", end:"2027-05-31", area:"tokyo", stores:"海鮮自助餐＆濱燒 BBQ 玉手箱（東京澀谷）",
+    cond:"透過 Gurunavi 外語版線上預付預約（預約至 2027/3/31、入店至 2027/5/31），每月前 100 組限定享最高現折 5,500 日圓優惠券。",
+    tip:"須於預約時先完成線上信用卡預付。", link:"https://www.japaholic.com/tw/article/detail/943811", img:[] }
+  ,{ id:"sunanoya_shinosaka", cat:"美食・景點", name:"壽司居酒屋 Sunanoya 新大阪店", deal:"線上預付最高現折 5,500 日圓", end:"2027-05-31", area:"kansai", stores:"壽司居酒屋 Sunanoya（大阪新大阪）",
+    cond:"透過 Gurunavi 外語版線上預付預約（預約至 2027/3/31、入店至 2027/5/31），每月前 100 組限定享最高現折 5,500 日圓優惠券。",
+    tip:"須於預約時先完成線上信用卡預付。", link:"https://www.japaholic.com/tw/article/detail/943811", img:[] }
+  ,{ id:"tk_taverna_amico", cat:"美食・景點", name:"taverna la amico（札幌狸小路）", deal:"全單 9 折（10% OFF）", end:"2027-12-31", area:"hokkaido", stores:"taverna la amico（札幌狸小路）",
+    cond:"透過 Klook 免費領取札幌狸小路餐廳折價券，點餐／結帳出示享 9 折優惠（義式披薩、義大利麵）。",
+    tip:"不可與其他優惠併用。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_curry_shop_s", cat:"美食・景點", name:"CURRY SHOP エス（札幌狸小路湯咖哩）", deal:"每組免費贈印度拉西 1 杯", end:"2027-12-31", area:"hokkaido", stores:"CURRY SHOP エス（札幌狸小路）",
+    cond:"透過 Klook 免費領取札幌狸小路餐廳折價券，點餐出示每組贈印度拉西（Indian Lassi）1 杯。",
+    tip:"人氣札幌湯咖哩店。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_yakiniku_fam", cat:"美食・景點", name:"焼肉ダイナーハウス FAM 札幌大通店", deal:"全單 9 折（10% OFF）", end:"2027-12-31", area:"hokkaido", stores:"焼肉ダイナーハウス FAM（札幌大通／狸小路）",
+    cond:"透過 Klook 免費領取折價券，點套餐或一份餐點＋一杯飲料出示享 9 折（不可與其他優惠併用）。",
+    tip:"點餐時須先向店員出示憑證。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_dip_merry", cat:"美食・景點", name:"ディップ&メリー Dip & Merry（札幌狸小路）", deal:"全單 9 折（10% OFF）", end:"2027-12-31", area:"hokkaido", stores:"Dip & Merry（札幌狸小路）",
+    cond:"札幌人氣收尾聖代／咖啡餐酒館；透過 Klook 免費領取折價券出示享 9 折。",
+    tip:"適合飯後吃北海道聖代。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_meer_lounge", cat:"美食・景點", name:"OUTDOOR DINING MEER LOUNGE 狸小路店", deal:"Klook 合作餐飲優惠", end:"2027-12-31", area:"hokkaido", stores:"OUTDOOR DINING MEER LOUNGE（札幌狸小路）",
+    cond:"戶外風格餐酒館／義大利麵創意料理；透過 Klook 免費領取札幌狸小路餐廳折價券使用。",
+    tip:"點餐前請先出示憑證確認當期內容。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_lounge_valor", cat:"美食・景點", name:"ラウンジ ヴァローレ Lounge Valor（札幌）", deal:"全單 9 折（10% OFF）", end:"2027-12-31", area:"hokkaido", stores:"Lounge Valor（札幌狸小路周邊）",
+    cond:"餐酒館／聖代／西式料理；透過 Klook 免費領取折價券出示享 9 折。",
+    tip:"不可與其他優惠併用。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_shichifukujin", cat:"美食・景點", name:"さかなや 七福神商店（札幌狸小路）", deal:"全單 9 折（10% OFF）", end:"2027-12-31", area:"hokkaido", stores:"さかなや 七福神商店（札幌狸小路）",
+    cond:"北海道海鮮居酒屋／串燒；透過 Klook 免費領取折價券出示享 9 折。",
+    tip:"點餐前請先向店員出示憑證。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_gariya", cat:"美食・景點", name:"元祖北海魚串 がりや（札幌）", deal:"每人免費贈魚串 1 支", end:"2027-12-31", area:"hokkaido", stores:"元祖北海魚串 がりや（札幌狸小路周邊）",
+    cond:"海鮮居酒屋／燒鳥串燒；透過 Klook 免費領取折價券出示，每位用餐者贈魚串 1 支。",
+    tip:"點餐前請先向店員出示憑證。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_kakikukeko", cat:"美食・景點", name:"牡蠣喰家来 すすきの 3.4 店（札幌薄野）", deal:"滿 ¥2,000 享 9 折", end:"2027-12-31", area:"hokkaido", stores:"牡蠣喰家来 すすきの 3.4 店（札幌薄野）",
+    cond:"北海道牡蠣海鮮居酒屋／牛腸鍋；消費滿 2,000 日圓出示 Klook 免費折價券享 9 折。",
+    tip:"點餐前請先向店員出示憑證。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_sushitatsu", cat:"美食・景點", name:"鮨竜 狸小路店 Sushi-Tatsu（札幌）", deal:"全單 9 折（10% OFF）", end:"2027-12-31", area:"hokkaido", stores:"鮨竜 狸小路店（札幌狸小路）",
+    cond:"北海道壽司、海鮮丼專賣；透過 Klook 免費領取折價券出示享 9 折。",
+    tip:"點餐前請先向店員出示憑證。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_irorian", cat:"美食・景點", name:"北海道海鮮居酒屋 いろりあん すすきの南 3 条店", deal:"Klook 合作餐飲優惠", end:"2027-12-31", area:"hokkaido", stores:"北海道海鮮居酒屋 いろりあん（札幌薄野）",
+    cond:"北海道海鮮居酒屋／燒鳥；透過 Klook 免費領取札幌狸小路餐廳折價券使用。",
+    tip:"點餐前請先出示憑證確認當期內容。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
+  ,{ id:"tk_juppou", cat:"美食・景點", name:"十方夷第 都ビル店（札幌）", deal:"滿 ¥5,000 享 9 折", end:"2027-12-31", area:"hokkaido", stores:"十方夷第 都ビル店（札幌狸小路周邊）",
+    cond:"海鮮居酒屋／相撲鍋；消費滿 5,000 日圓出示 Klook 免費折價券享 9 折。",
+    tip:"點餐前請先向店員出示憑證。", link:"https://www.klook.com/en-SG/activity/24463-free-sapporo-tanukikoji-coupon-hokkaido/", img:[] }
 ];
