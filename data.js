@@ -219,7 +219,7 @@ window.COUPONS = [
     tip:"記得：先過海關退稅確認 → 再託運行李！", link:"https://vjw-lp.digital.go.jp/zh-hant/", img:[] }
   ,{ id:"seiyu_sunshine", cat:"美食・景點", name:"西友超市 Sunshine 店（池袋）", deal:"滿額現折 500 日圓", end:"2027-03-31", area:"tokyo", stores:"西友超市 Sunshine 店（東京池袋）",
     cond:"透過樂吃購東京版優惠券專區領取，結帳出示即享 500 日圓折扣（就在池袋太陽城旁，買零食、飲料、水果超方便）。",
-    tip:"建議與晚上 19:30～21:00 超市熟食半額時段搭配。", link:"https://tokyo.letsgojp.com/", img:[] }
+    tip:"建議與晚上 19:30～21:00 超市熟食半額時段搭配。", link:"https://tokyo.letsgojp.com/coupon/887146/", img:[] }
   ,{ id:"maruya_ginza", cat:"美食・景點", name:"MARUYA 本店 銀座 GLASSE（名古屋鰻魚飯）", deal:"免費贈送氣泡酒", end:"2027-03-31", area:"tokyo", stores:"MARUYA 本店 銀座 GLASSE（東京銀座）",
     cond:"名古屋名店鰻魚三吃（ひつまぶし）；透過樂吃購東京版優惠券專區領取，點餐出示即贈送氣泡酒。",
     tip:"熱門時段建議提早到場或先預約。", link:"https://tokyo.letsgojp.com/", img:[] }
@@ -294,7 +294,7 @@ window.COUPONS = [
     tip:"手機提示優惠券畫面即可使用。", link:"https://tokyo.letsgojp.com/coupon/897731/", img:[] }
   ,{ id:"hanasato_roppongi", cat:"美食・景點", name:"花鄉 六本木店（日本料理／鐵板燒）", deal:"免費招待飲品一杯", end:"2027-09-01", area:"tokyo", stores:"花鄉 六本木店（東京六本木）",
     cond:"六本木日本料理與鐵板燒餐廳；點餐時出示樂吃購優惠券畫面免費招待飲品一杯。",
-    tip:"適合逛完六本木新城或看夜景順路用餐。", link:"https://tokyo.letsgojp.com/coupons/popular", img:[] }
+    tip:"適合逛完六本木新城或看夜景順路用餐。", link:"https://tokyo.letsgojp.com/coupon/884207/", img:[] }
   ,{ id:"kuroshiro_takadanobaba", cat:"美食・景點", name:"角煮丼屋 くろしろ 總本店（高田馬場）", deal:"結帳金額 9 折（10% OFF）", end:"2027-12-31", area:"tokyo", stores:"新宿區高田馬場 4-17-17（JR 高田馬場站步行 4 分）",
     cond:"東京豚角煮丼專門店；內用出示樂吃購優惠券畫面享結帳金額 9 折（營業時間 11:00～15:00，週三公休）。",
     tip:"僅營業午餐時段，距離池袋／新宿都很近。", link:"https://tokyo.letsgojp.com/coupon/891670/", img:[] }
@@ -303,17 +303,14 @@ window.COUPONS = [
     tip:"新宿、銀座、澀谷、上野皆有分店。", link:"https://tokyo.letsgojp.com/coupon/854541/", img:[] }
   ,{ id:"yabaton_ginza", cat:"美食・景點", name:"矢場豬排（矢場とん）東京銀座店", deal:"用餐結帳 9 折（10% OFF）", end:"2027-05-20", area:"tokyo", stores:"矢場豬排 東京銀座店（東京銀座）",
     cond:"名古屋味噌豬排超人氣名店；內用出示樂吃購優惠券畫面享結帳 9 折優惠。",
-    tip:"銀座逛街吃味噌豬排直接省 10%。", link:"https://tokyo.letsgojp.com/coupons/popular", img:[] }
+    tip:"銀座逛街吃味噌豬排直接省 10%。", link:"https://tokyo.letsgojp.com/coupon/653640/", img:[] }
   ,{ id:"ginza_happo_shinjuku", cat:"美食・景點", name:"海鮮自助餐 Dining 銀座八芳 新宿店", deal:"16:00 前來店免費延長 30 分鐘", end:"2027-09-30", area:"tokyo", stores:"海鮮自助餐 Dining 銀座八芳 新宿店（東京新宿）",
     cond:"新宿人氣海鮮與螃蟹自助餐；16:00 前入店出示樂吃購優惠券畫面享利用時間免費延長 30 分鐘。",
-    tip:"適合下午茶時段或提早吃晚餐慢慢享用。", link:"https://tokyo.letsgojp.com/coupons/popular", img:[] }
+    tip:"適合下午茶時段或提早吃晚餐慢慢享用。", link:"https://tokyo.letsgojp.com/coupon/585531/", img:[] }
   ,{ id:"shingari_asakusa", cat:"美食・景點", name:"玄蕎麥 Shingari 淺草本店", deal:"結帳金額 9 折（10% OFF）", end:"2027-06-16", area:"tokyo", stores:"玄蕎麥 Shingari 淺草本店（東京淺草）",
     cond:"淺草人氣手打蕎麥麵店；結帳出示樂吃購優惠券畫面享 9 折優惠。",
-    tip:"逛雷門與淺草寺順路用餐。", link:"https://tokyo.letsgojp.com/coupons/popular", img:[] }
-  ,{ id:"happybeefcurry_asakusa", cat:"美食・景點", name:"HappyBeefCurry 淺草中央店", deal:"免費招待 200 日圓以下配料 1 份", end:"2027-06-26", area:"tokyo", stores:"HappyBeefCurry 淺草中央店（東京淺草）",
-    cond:"淺草牛肉咖哩專賣店；點餐出示樂吃購優惠券畫面免費招待 200 日圓以下配料 1 份。",
-    tip:"淺草平價快速用餐選擇。", link:"https://tokyo.letsgojp.com/coupons/popular", img:[] }
-  ,{ id:"ushihachi_ueno", cat:"美食・景點", name:"上野 和牛焼肉 USHIHACHI 極（上野站步行 1 分）", deal:"早晚鳥套餐每人折 ¥500／預約贈鹽味牛舌", end:"2027-12-31", area:"tokyo", stores:"上野 7-2-4 FUNDES 上野 10F（JR 上野站旁）",
+    tip:"逛雷門與淺草寺順路用餐。", link:"https://tokyo.letsgojp.com/coupon/865673/", img:[] }
+,{ id:"ushihachi_ueno", cat:"美食・景點", name:"上野 和牛焼肉 USHIHACHI 極（上野站步行 1 分）", deal:"早晚鳥套餐每人折 ¥500／預約贈鹽味牛舌", end:"2027-12-31", area:"tokyo", stores:"上野 7-2-4 FUNDES 上野 10F（JR 上野站旁）",
     cond:"黑毛和牛一頭買燒肉，全席禁菸有夜景；官網／Tabelog 優惠券享①18:30 前（或晚鳥時段）套餐預約每人折 500 日圓、②預約贈鹽味牛舌 1 份、③平日 19:00 前指定飲品半價。",
     tip:"帶小孩（未滿 20 歲）完全 OK，年末年初營業時間會調整。", link:"https://ushihachi-ueno.foodre.jp/", img:[] }
   ,{ id:"kaiou_shibuya", cat:"美食・景點", name:"海王 澀谷店（Kaiou 壽司＆天婦羅居酒屋）", deal:"17:30 前飲品半價／預約套餐折 ¥1,000", end:"2027-12-31", area:"tokyo", stores:"海王 澀谷店（澀谷站步行 2 分）",
