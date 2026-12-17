@@ -1,5 +1,5 @@
-const SHELL = "japan-coupons-shell-v88";
-const IMG = "japan-coupons-img-v3";
+const SHELL = "japan-coupons-shell-v89";
+const IMG = "japan-coupons-img-v4";
 const CORE = ["./", "./index.html", "./data.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

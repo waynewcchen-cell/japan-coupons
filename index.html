@@ -176,7 +176,7 @@ section h2 .n{color:var(--blue);background:var(--blue-soft);font-weight:700;font
 .card .cover::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 85% 90% at 24% 18%,rgba(255,255,255,.18) 0%,rgba(255,255,255,.03) 55%,transparent 80%),linear-gradient(135deg,rgba(255,255,255,.16) 0%,transparent 48%,rgba(0,0,0,.06) 100%)}
 .card .cover.is-sign{flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:14px 46px 24px 16px}
 .card .cover.is-sign::after{content:"";position:absolute;inset:8px;border-radius:10px;border:1px solid rgba(255,255,255,.24);pointer-events:none}
-.cov-logo{position:relative;z-index:1;width:146px;height:146px;flex:none;background:#fff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:2px 0 14px rgba(15,23,42,.12)}
+.cov-logo{position:relative;z-index:1;width:140px;height:132px;flex:none;background:transparent;padding:8px 0 8px 14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cov-logo img{width:100%;height:100%;object-fit:contain;display:block}
 .cov-txt{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 0 18px}
 .card .cover.is-sign .cov-txt{padding:0}
@@ -272,7 +272,7 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
 .vmeta-cover{position:relative;min-height:118px;overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px 0 0}
 .vmeta-cover.is-sign-v{padding:14px 18px}
 .vmeta-cover::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 80% 90% at 22% 16%,rgba(255,255,255,.18) 0%,transparent 75%)}
-.vmeta-cover .cov-logo{width:118px;height:118px;border-radius:0;padding:0;box-shadow:2px 0 12px rgba(0,0,0,.12)}
+.vmeta-cover .cov-logo{width:110px;height:110px;border-radius:0;padding:8px 0 8px 16px;box-shadow:none}
 .vmeta-cover-in{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 0}
 .vmeta-cover-cat{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;align-self:flex-start;background:rgba(15,23,42,.56);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .vmeta-cover-title{font-size:20px;font-weight:900;line-height:1.22}
@@ -792,8 +792,8 @@ html[data-sky="night"] .card .cover{
   filter:brightness(.94) contrast(1.04);
 }
 html[data-sky="night"] .cov-logo{
-  background:#fff;
-  box-shadow:0 6px 18px rgba(0,0,0,.35);
+  background:transparent;
+  box-shadow:none;
 }
 html[data-sky="night"] .star{
   background:linear-gradient(145deg,rgba(28,45,80,.92),rgba(15,26,50,.84));
@@ -872,6 +872,10 @@ html[data-sky="night"] #installClose{color:#4b5e80}
     border-color:rgba(212,242,255,.72);
     box-shadow:inset 0 2px 1px rgba(232,248,255,.65),inset 2px 0 1px rgba(208,240,252,.42),0 7px 0 rgba(96,164,198,.82),1px 8px 0 rgba(48,108,148,.62),0 20px 38px -6px rgba(2,6,18,.82);
   }
+}
+@media (min-width:769px){
+  .chips{flex-wrap:wrap;overflow-x:visible;padding-right:0}
+  .chips-wrap::after{display:none}
 }
 @media (min-width:769px) and (min-aspect-ratio:1/1){
   #bgLayer{
@@ -1570,50 +1574,50 @@ html[data-sky="night"] #installClose{color:#4b5e80}
   }
   function catMeta(c){ return CAT_META[c.cat] || CAT_META["其他・線上"]; }
 
-  /* Verified Local Official Brand Logos -> Full-Bleed Storefront Signboard Banners */
+  /* Verified HD Official Brand Logos -> Seamless Unified-Color Storefront Banners */
   const BRAND_LOGO = {
-    tokyu_dept:       ["tokyu_dept.png",       "東急百貨店",   "TOKYU DEPT.",     "linear-gradient(135deg,#f7f9fc,#e3e9f2)", "#182232"],
-    matsuya_ginza:    ["matsuya_ginza.png",    "松屋銀座",     "MATSUYA GINZA",   "linear-gradient(135deg,#faf8f4,#ebe4d8)", "#1e1b18"],
-    takashimaya:      ["takashimaya.png",      "高島屋",       "TAKASHIMAYA",     "linear-gradient(135deg,#fdf4f6,#f5dce2)", "#8e1526"],
-    oioi_0101:        ["oioi_0101.png",        "丸井百貨",     "0101 OIOI",       "linear-gradient(135deg,#4f5a53,#333c36)", "#ffffff"],
-    parco_jp:         ["parco_jp.png",         "PARCO",       "パルコ",           "linear-gradient(135deg,#f8f9fb,#e4e8f0)", "#151922"],
-    mitsui:           ["mitsui.png",           "三井 Outlet",  "LaLaport",        "linear-gradient(135deg,#eaf2fb,#d2e4f8)", "#113a6e"],
-    hankyu:           ["hankyu.png",           "阪急・阪神",   "HANKYU HANSHIN",  "linear-gradient(135deg,#ede8f8,#d8cef0)", "#482e78"],
-    meitetsu:         ["meitetsu.png",         "名鐵百貨",     "MEITETSU",        "linear-gradient(135deg,#e8f5f3,#cdeae4)", "#0b524a"],
-    nambaparks:       ["nambaparks.png",       "難波 PARKS",   "NAMBA CITY",      "linear-gradient(135deg,#0277bd,#014f86)", "#ffffff"],
-    premium_outlets:  ["premium_outlets.png",  "PREMIUM",     "OUTLETS JAPAN",   "linear-gradient(135deg,#f4f6f9,#dfe5ee)", "#1c2838"],
-    aeon:             ["aeon_mall.png",        "永旺 AEON",    "AEON RETAIL",     "linear-gradient(135deg,#b50072,#860053)", "#ffffff"],
-    aeon_mall:        ["aeon_mall.png",        "AEON MALL",   "永旺夢樂城",       "linear-gradient(135deg,#b50072,#860053)", "#ffffff"],
-    donki:            ["donki.png",            "唐吉訶德",     "DON QUIJOTE",     "linear-gradient(135deg,#ffd900,#f5b800)", "#0e225c"],
+    tokyu_dept:       ["tokyu_dept.png",       "東急百貨店",   "TOKYU DEPT.",     "#ffffff", "#182232"],
+    matsuya_ginza:    ["matsuya_ginza.png",    "松屋銀座",     "MATSUYA GINZA",   "#ffffff", "#18181b"],
+    takashimaya:      ["takashimaya.png",      "高島屋",       "TAKASHIMAYA",     "#ffffff", "#9e1124"],
+    oioi_0101:        ["oioi_0101.png",        "丸井百貨",     "0101 OIOI",       "#50645a", "#ffffff"],
+    parco_jp:         ["parco_jp.png",         "PARCO",       "パルコ",           "#ffffff", "#151922"],
+    mitsui:           ["mitsui.png",           "三井 Outlet",  "LaLaport",        "#ffffff", "#113a6e"],
+    hankyu:           ["hankyu.png",           "阪急・阪神",   "HANKYU HANSHIN",  "linear-gradient(135deg,#7864aa,#5d4b8c)", "#ffffff"],
+    meitetsu:         ["meitetsu.png",         "名鐵百貨",     "MEITETSU",        "#ffffff", "#0b524a"],
+    nambaparks:       ["nambaparks.png",       "難波 PARKS",   "NAMBA CITY",      "#00a0ea", "#ffffff"],
+    premium_outlets:  ["premium_outlets.png",  "PREMIUM",     "OUTLETS JAPAN",   "#ffffff", "#1c2838"],
+    aeon:             ["aeon_mall.png",        "永旺 AEON",    "AEON RETAIL",     "#b40081", "#ffffff"],
+    aeon_mall:        ["aeon_mall.png",        "AEON MALL",   "永旺夢樂城",       "#b40081", "#ffffff"],
+    donki:            ["donki.png",            "唐吉訶德",     "DON QUIJOTE",     "#fde001", "#0e225c"],
     wamazing:         ["wamazing.png",         "完美行免稅",   "WAmazing",        "linear-gradient(135deg,#e31b6d,#b01053)", "#ffffff"],
-    fasola:           ["fasola.png",           "Fa-So-La",    "NARITA DUTY FREE","linear-gradient(135deg,#fff0f2,#ffdce2)", "#b81d38"],
-    "tiat-haneda":    ["tiat-haneda.png",      "羽田免稅店",   "TIAT DUTY FREE",  "linear-gradient(135deg,#15284c,#0c1a36)", "#ffffff"],
+    fasola:           ["fasola.png",           "Fa-So-La",    "NARITA DUTY FREE","#ffffff", "#b81d38"],
+    "tiat-haneda":    ["tiat-haneda.png",      "羽田免稅店",   "TIAT DUTY FREE",  "#ffffff", "#0c1a36"],
     kix_df:           ["kix_df.png",           "KIX 免稅店",   "KANSAI AIRPORT",  "linear-gradient(135deg,#0c4a7a,#082f52)", "#ffffff"],
-    joshin:           ["joshin.png",           "上新電機",     "Joshin",          "linear-gradient(135deg,#e60012,#b3000d)", "#ffffff"],
-    daikoku:          ["daikoku.png",          "大國藥妝",     "DAIKOKU DRUG",    "linear-gradient(135deg,#002496,#001660)", "#ffffff"],
-    fukutaro:         ["fukutaro.png",         "福太郎藥妝",   "FUKUTARO",        "linear-gradient(135deg,#e6f0fc,#cce0f8)", "#0e3a78"],
-    tomods:           ["tomods.png",           "Tomod's",     "トモズ藥妝",       "linear-gradient(135deg,#173f47,#0e2930)", "#ffffff"],
-    papasu:           ["papasu.png",           "Drug PAPASU", "マツキヨ系藥妝",   "linear-gradient(135deg,#fef9e6,#f9ecc0)", "#1c2430"],
-    ozio_sundrug:     ["ozio_sundrug.png",     "OZIO 蜂王乳",  "SUNDRUG 限定",     "linear-gradient(135deg,#e5587a,#c2385b)", "#ffffff"],
-    abcmart_jp:       ["abcmart_jp.png",       "ABC-MART",    "GRAND STAGE",     "linear-gradient(135deg,#f8d408,#e5bc00)", "#b50c12"],
-    ysroad:           ["ysroad.png",           "Y's Road",    "單車專門店",       "linear-gradient(135deg,#003796,#002266)", "#ffffff"],
-    sanrio:           ["sanrio.png",           "三麗鷗",       "SANRIO SHOP",     "linear-gradient(135deg,#fff0f4,#ffd8e2)", "#be123c"],
-    tokyo_tower:      ["tokyo_tower.png",      "東京鐵塔",     "TOKYO TOWER",     "linear-gradient(135deg,#ebf4fc,#d2e6f9)", "#b91c1c"],
-    sapporo_select:   ["sapporo_select.png",   "札幌電視塔",   "SAPPORO SELECT",  "linear-gradient(135deg,#ebf6f2,#d0ece2)", "#0f5132"],
-    seijo_laqua:      ["seijo_laqua.png",      "成城石井",     "SUPERMARKET",     "linear-gradient(135deg,#9c1546,#6e0c30)", "#ffffff"],
-    seiyu_sunshine:   ["seiyu_sunshine.png",   "西友超市",     "SEIYU SUNSHINE",  "linear-gradient(135deg,#dc1420,#a60b14)", "#ffffff"],
-    spa_laqua:        ["spa_laqua.png",        "Spa LaQua",   "TOKYO DOME CITY", "linear-gradient(135deg,#f0f6fc,#dceaf8)", "#143054"],
-    rokkasen:         ["rokkasen.png",         "燒肉亭 六歌仙","ROKKASEN",        "linear-gradient(135deg,#2e1416,#19090a)", "#fde6c4"],
-    yabaton_ginza:    ["yabaton_ginza.png",    "矢場とん",     "名古屋味噌豬排",   "linear-gradient(135deg,#c8161d,#940d12)", "#fff7d6"],
-    ginza_shabutsu:   ["ginza_shabutsu.png",   "銀座 しゃぶ通","GINZA SHABU-TSU", "linear-gradient(135deg,#d6dfe8,#bac7d6)", "#132030"],
-    madarao_wamazing: ["madarao_wamazing.png", "斑尾高原",     "MADARAO SKI",     "linear-gradient(135deg,#e4f2fc,#c4e2f8)", "#0d4478"],
+    joshin:           ["joshin.png",           "上新電機",     "Joshin",          "#ff0000", "#ffffff"],
+    daikoku:          ["daikoku.png",          "大國藥妝",     "DAIKOKU DRUG",    "#000099", "#ffffff"],
+    fukutaro:         ["fukutaro.png",         "福太郎藥妝",   "FUKUTARO",        "#ffffff", "#0e3a78"],
+    tomods:           ["tomods.png",           "Tomod's",     "トモズ藥妝",       "#1e445b", "#ffffff"],
+    papasu:           ["papasu.png",           "Drug PAPASU", "マツキヨ系藥妝",   "#ffffff", "#1c2430"],
+    ozio_sundrug:     ["ozio_sundrug.png",     "OZIO 蜂王乳",  "SUNDRUG 限定",     "#e85a7b", "#ffffff"],
+    abcmart_jp:       ["abcmart_jp.png",       "ABC-MART",    "GRAND STAGE",     "#f5d128", "#b50c12"],
+    ysroad:           ["ysroad.png",           "Y's Road",    "單車專門店",       "#003d94", "#ffffff"],
+    sanrio:           ["sanrio.png",           "三麗鷗",       "SANRIO SHOP",     "#ffffff", "#be123c"],
+    tokyo_tower:      ["tokyo_tower.png",      "東京鐵塔",     "TOKYO TOWER",     "#ffffff", "#b91c1c"],
+    sapporo_select:   ["sapporo_select.png",   "札幌電視塔",   "SAPPORO SELECT",  "#ffffff", "#0f5132"],
+    seijo_laqua:      ["seijo_laqua.png",      "成城石井",     "SUPERMARKET",     "#ae1654", "#ffffff"],
+    seiyu_sunshine:   ["seiyu_sunshine.png",   "西友超市",     "SEIYU SUNSHINE",  "#de0023", "#ffffff"],
+    spa_laqua:        ["spa_laqua.png",        "Spa LaQua",   "TOKYO DOME CITY", "#ffffff", "#143054"],
+    rokkasen:         ["rokkasen.png",         "燒肉亭 六歌仙","ROKKASEN",        "#ffffff", "#8b1a1a"],
+    yabaton_ginza:    ["yabaton_ginza.png",    "矢場とん",     "名古屋味噌豬排",   "#cf0b19", "#fff7d6"],
+    ginza_shabutsu:   ["ginza_shabutsu.png",   "銀座 しゃぶ通","GINZA SHABU-TSU", "#ccd6dd", "#132030"],
+    madarao_wamazing: ["madarao_wamazing.png", "斑尾高原",     "MADARAO SKI",     "#ffffff", "#0d4478"],
     tangram_wamazing: ["tangram_wamazing.png", "Tangram 斑尾", "TOKYU RESORT",    "linear-gradient(135deg,#1b3b7a,#0f2450)", "#ffffff"],
-    keisei_skyliner:  ["keisei_skyliner.png",  "Skyliner",    "京成電鐵特快",     "linear-gradient(135deg,#122d6e,#0b1c48)", "#ffffff"],
+    keisei_skyliner:  ["keisei_skyliner.png",  "Skyliner",    "京成電鐵特快",     "#ffffff", "#122d6e"],
     "kkday-linshibi": ["kkday-linshibi.png",   "KKday",       "林氏璧讀者碼",     "linear-gradient(135deg,#26b9c8,#158fa0)", "#ffffff"],
     bounce:           ["bounce.png",           "Bounce",      "行李寄放",         "linear-gradient(135deg,#3b4ce2,#2633b8)", "#ffffff"],
-    miyoko:           ["miyoko.png",           "美黛子包車",   "MIYOKO JAPAN",    "linear-gradient(135deg,#fcebf0,#f6d2de)", "#881337"],
-    bankenya:         ["bankenya.png",         "萬軒屋",       "BANKENYA",        "linear-gradient(135deg,#27272a,#141416)", "#f4f4f5"],
-    taxfree_2026_guide:["taxfree_2026_guide.png","2026 退稅新制","Visit Japan Web","linear-gradient(135deg,#eaf2fd,#cfe2fb)", "#103b82"]
+    miyoko:           ["miyoko.png",           "美黛子包車",   "MIYOKO JAPAN",    "#ffffff", "#881337"],
+    bankenya:         ["bankenya.png",         "萬軒屋",       "BANKENYA",        "#3b3b3b", "#f4f4f5"],
+    taxfree_2026_guide:["taxfree_2026_guide.png","2026 退稅新制","Visit Japan Web","#ffffff", "#103b82"]
   };
 
   /* Bespoke Full-Bleed Japanese Storefront Signboards / Noren Banners */
