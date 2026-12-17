@@ -115,14 +115,33 @@ header{position:sticky;top:0;z-index:6;background:var(--glass);backdrop-filter:b
 .chip.spot[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 2px 6px rgba(30,78,121,.25)}
 .chip-sep{flex:none;width:1px;height:18px;background:rgba(68,52,38,.18);margin:0 2px}
 
-/* Smart Context Banners (Today's Card Tip + GPS Nearby Panel) */
+/* Smart Context Banners (Weather & Snow Ticker + GPS Nearby Panel) */
 .smart-strip{margin:12px 0 4px;display:flex;flex-direction:column;gap:8px}
-.card-tip-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#1d3d66 0%,#285485 100%);color:#fff;box-shadow:0 4px 14px rgba(29,61,102,.18);cursor:pointer;border:1px solid rgba(255,255,255,.18);text-align:left;width:100%;font:inherit}
-.card-tip-banner .ct-left{display:flex;align-items:center;gap:10px;min-width:0}
-.card-tip-banner .ct-ico{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none;color:#fde68a}
-.card-tip-banner .ct-title{font-size:13px;font-weight:800;line-height:1.3}
-.card-tip-banner .ct-sub{font-size:11.5px;color:rgba(255,255,255,.86);line-height:1.35;margin-top:1px}
-.card-tip-banner .ct-go{flex:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.wx-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:15px;background:linear-gradient(135deg,rgba(255,253,250,.92) 0%,rgba(236,246,255,.88) 100%);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);color:var(--ink);box-shadow:0 4px 14px rgba(24,48,84,.10);border:1px solid rgba(255,255,255,.92);width:100%}
+.wx-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+.wx-ico{width:36px;height:36px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.wx-ico.snow{background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff}
+.wx-copy{flex:1;min-width:0;transition:opacity .28s ease,transform .28s ease}
+.wx-copy.fading{opacity:0;transform:translateY(-4px)}
+.wx-title{font-size:13px;font-weight:800;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wx-tag{font-size:10.5px;font-weight:800;padding:1.5px 7px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.wx-sub{font-size:11.5px;color:var(--ink-2);line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-switch{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:rgba(255,255,255,.88);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.wx-switch:active{transform:scale(.95)}
+.wx-dots{display:inline-flex;gap:3px;align-items:center}
+.wx-dots i{width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.35;display:block}
+.wx-dots i.on{background:var(--blue);opacity:1;width:10px;border-radius:999px}
+.wx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.wx-day{background:#f7f4ee;border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+.wx-day .wd{font-size:11.5px;font-weight:800;color:var(--muted)}
+.wx-day .wi{margin:4px 0 2px;color:var(--blue)}
+.wx-day .wt{font-size:13px;font-weight:900;color:var(--ink)}
+.wx-day .ws{font-size:10.5px;font-weight:700;color:var(--blue);margin-top:2px}
+.wx-sec-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:13px;font-weight:800;color:var(--ink)}
+.wx-sec-hd:first-child{margin-top:0}
+.wx-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wx-actions button{flex:1;min-width:130px;font:inherit;font-size:12.5px;font-weight:800;padding:9px 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--blue-soft);color:var(--blue);cursor:pointer}
+.card-mini-btn{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border:1px solid rgba(30,78,121,.2);border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
 
 .nearby-panel{display:none;padding:12px 14px;border-radius:16px;background:var(--surface);backdrop-filter:blur(12px);border:1.5px solid rgba(30,78,121,.28);box-shadow:var(--shadow)}
 .nearby-panel.show{display:block}
@@ -325,13 +344,8 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
 .updbar{position:fixed;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));z-index:30;display:none;align-items:center;justify-content:space-between;gap:10px;max-width:420px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
 .updbar.show{display:flex}
 .updbar button{font:inherit;font-weight:700;border:0;border-radius:9px;background:var(--red);color:#fff;padding:7px 14px;cursor:pointer}
-.install{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:16;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);max-width:520px;margin:0 auto}
-.install.show{display:flex}
-.install .t{flex:1;font-size:13.5px;line-height:1.4}
-.install .t b{display:block;font-size:14.5px}
-.install button{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
-#installBtn{background:var(--red);color:#fff}
-#installClose{background:transparent;color:#bbb;padding:8px}
+.inst-steps{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.inst-note{margin-top:10px;font-size:12px;color:var(--muted);background:var(--grey-soft);padding:8px 11px;border-radius:10px;line-height:1.45}
 #pdfModal{position:fixed;inset:0;z-index:9999;background:#111;display:none;flex-direction:column}
 #pdfModal.open{display:flex}
 #pdfBar{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;background:#0f172a;color:#fff;gap:10px;flex-shrink:0;z-index:2}
@@ -358,8 +372,11 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
   .chips{padding:0 22px 4px 0;gap:5px}
   .chip{min-height:33px;font-size:12.5px;padding:4px 10px}
   .chip.spot{font-size:12px;padding:4px 9px}
-  .card-tip-banner{padding:9px 11px}
-  .card-tip-banner .ct-go{display:none}
+  .wx-banner{padding:8px 10px;gap:8px}
+  .wx-ico{width:32px;height:32px;border-radius:9px}
+  .wx-title{font-size:12.5px}
+  .wx-sub{font-size:11px}
+  .wx-switch{padding:4px 8px;font-size:11px}
   .grid{grid-template-columns:repeat(2,1fr);gap:9px}
   .card{border-radius:14px}
   .card .thumb{height:98px}
@@ -715,10 +732,21 @@ html[data-sky="night"] .chip.spot[aria-pressed="true"]{
   box-shadow:0 2px 10px rgba(56,189,248,.32);
 }
 html[data-sky="night"] .chip-sep{background:rgba(168,204,255,.22)}
-html[data-sky="night"] .card-tip-banner{
-  background:linear-gradient(135deg,rgba(24,52,96,.92) 0%,rgba(34,74,132,.88) 100%);
-  border-color:rgba(156,204,255,.32);
+html[data-sky="night"] .wx-banner{
+  background:linear-gradient(135deg,rgba(18,34,66,.88) 0%,rgba(24,48,92,.84) 100%);
+  border-color:rgba(168,214,244,.30);
   box-shadow:0 6px 20px rgba(2,8,24,.46);
+}
+html[data-sky="night"] .wx-switch{
+  background:rgba(16,32,62,.88);
+  border-color:rgba(168,204,255,.28);
+  color:var(--ink-2);
+}
+html[data-sky="night"] .wx-day{background:#172748}
+html[data-sky="night"] .card-mini-btn{
+  background:rgba(30,64,114,.42);
+  border-color:rgba(125,211,252,.28);
+  color:#bae6fd;
 }
 html[data-sky="night"] .count{
   background:rgba(16,28,52,.82);
@@ -863,10 +891,9 @@ html[data-sky="night"] .calc-in,html[data-sky="night"] .calc-presets button,html
 }
 html[data-sky="night"] .calc-presets button.on{background:#ef4444;color:#fff;border-color:#ef4444}
 html[data-sky="night"] .calc-card{background:#172748}
-html[data-sky="night"] .toast,html[data-sky="night"] .updbar,html[data-sky="night"] .install{
+html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   background:#e6f0ff;color:#081226;
 }
-html[data-sky="night"] #installClose{color:#4b5e80}
 @media (min-width:900px){
   html[data-sky="night"] .card:hover{
     border-color:rgba(212,242,255,.72);
@@ -950,13 +977,29 @@ html[data-sky="night"] #installClose{color:#4b5e80}
 
 <main class="wrap">
   <div class="smart-strip">
-    <button type="button" class="card-tip-banner" id="cardTipBanner"></button>
+    <div class="wx-banner" id="wxBanner" role="region" aria-label="斑尾高原雪況與當地天氣">
+      <button type="button" class="wx-main" id="wxMain" aria-label="展開 3 日天氣與雪況預報">
+        <span class="wx-ico snow" id="wxIco"></span>
+        <div class="wx-copy" id="wxCopy">
+          <div class="wx-title" id="wxTitle">斑尾高原雪況＆東京天氣載入中…</div>
+          <div class="wx-sub" id="wxSub">點此查看 3 日雪況與天氣預報</div>
+        </div>
+      </button>
+      <button type="button" class="wx-switch" id="wxSwitch" aria-label="切換顯示地區天氣">
+        <span class="wx-dots" aria-hidden="true"><i class="on" id="wxD0"></i><i id="wxD1"></i></span>
+        <span id="wxSwitchTxt">切換</span>
+      </button>
+    </div>
     <div class="nearby-panel" id="nearbyPanel" role="region" aria-label="附近推薦狀態"></div>
   </div>
 
   <div class="count-bar">
     <div class="count-left">
       <div class="count" id="count" aria-live="polite"></div>
+      <button type="button" class="card-mini-btn" id="cardMiniBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        刷卡總表
+      </button>
       <button class="reset-btn" id="resetFilters" type="button">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         重設篩選
@@ -1017,6 +1060,12 @@ html[data-sky="night"] #installClose{color:#4b5e80}
           下載全部券面供離線使用
         </button>
         <span id="dlMsg" style="font-size:12px;color:var(--green);font-weight:700"></span>
+      </div>
+      <div class="settings" id="installFooterWrap">
+        <button class="chip" id="installOpenBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          加到手機桌面（安裝 App）
+        </button>
       </div>
     </div>
     <div class="upd" id="upd"></div>
@@ -1118,13 +1167,44 @@ html[data-sky="night"] #installClose{color:#4b5e80}
   </div>
 </div>
 
+<!-- 3-Day Madarao Snow & Local Weather Forecast Sheet -->
+<div class="sheet-bg" id="wxModal" role="dialog" aria-modal="true" aria-label="斑尾高原雪況與天氣預報">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <b>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/></svg>
+        斑尾雪況＆當地 3 日天氣
+      </b>
+      <button type="button" class="sheet-close" id="wxClose" aria-label="關閉天氣預報">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="wxModalBody"></div>
+    <div class="wx-actions">
+      <button type="button" id="wxGoMadarao">看斑尾・Tangram 券 ↗</button>
+      <button type="button" id="wxGoCard">看信用卡優惠總表 ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add-to-Home-Screen / Safari Install Guide Sheet -->
+<div class="sheet-bg" id="installModal" role="dialog" aria-modal="true" aria-label="加到手機桌面">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <b>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        加到手機桌面（離線也能秒開）
+      </b>
+      <button type="button" class="sheet-close" id="installClose" aria-label="關閉安裝說明">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="installBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="updbar" id="updBar"><span>有新版本優惠券資料</span><button id="updBtn" type="button">立即更新</button></div>
-<div class="install" id="installBar" role="region" aria-label="安裝 App">
-  <div class="t" id="installText"><b>安裝成 App</b>離線也能秒開條碼</div>
-  <button id="installBtn" type="button">安裝</button>
-  <button id="installClose" type="button" aria-label="關閉">✕</button>
-</div>
 <div id="pdfModal" aria-hidden="true">
   <div id="pdfBar">
     <button type="button" id="pdfClose">← 返回優惠券夾</button>
@@ -1230,15 +1310,147 @@ html[data-sky="night"] #installClose{color:#4b5e80}
   document.getElementById("today").textContent = "今天 " + today.getFullYear()+"/"+(today.getMonth()+1)+"/"+today.getDate();
   document.getElementById("upd").textContent = T.updated ? "資料更新日期：" + fmt(T.updated) : "";
 
-  /* Today's Smart Credit Card Reminder Banner */
-  const cardBanner = document.getElementById("cardTipBanner");
-  cardBanner.innerHTML = _is2027
-    ? `<div class="ct-left"><span class="ct-ico">${I.card}</span><div><div class="ct-title">2027 刷卡提醒：CUBE 切「趣旅行」3.3%</div><div class="ct-sub">台新切「玩旅刷」3.3%・新加坡 YouTrip 結帳選 JPY 0% 手續費</div></div></div><span class="ct-go">看信用卡總表 ↗</span>`
-    : `<div class="ct-left"><span class="ct-ico">${I.card}</span><div><div class="ct-title">年底加碼提醒：12/31 前 CUBE 切「JCB 冬日遊」</div><div class="ct-sub">實體 3.5%・機場免稅 4%・新加坡 YouTrip 選 JPY 0%（1/1 自動切 2027 版）</div></div></div><span class="ct-go">看信用卡總表 ↗</span>`;
-  cardBanner.onclick = ()=>{
+  /* Quick Credit Card Summary button + Madarao Snow & Local/Tokyo Weather Ticker */
+  document.getElementById("cardMiniBtn").onclick = ()=>{
     const cardObj = C.find(x=>x.id==="card_perks_2027");
     if(cardObj) open(cardObj);
   };
+
+  const wxIco=document.getElementById("wxIco"), wxCopy=document.getElementById("wxCopy"),
+        wxTitle=document.getElementById("wxTitle"), wxSub=document.getElementById("wxSub"),
+        wxSwitch=document.getElementById("wxSwitch"), wxSwitchTxt=document.getElementById("wxSwitchTxt"),
+        wxD0=document.getElementById("wxD0"), wxD1=document.getElementById("wxD1"),
+        wxModal=document.getElementById("wxModal"), wxModalBody=document.getElementById("wxModalBody");
+
+  const WX_MADARAO = {label:"斑尾高原", lat:36.8540, lng:138.2950, isSki:true};
+  let wxLocalTarget = {label:"東京", lat:35.6812, lng:139.7671, isSki:false};
+  let wxSlide = 0, wxData = {madarao:null, local:null}, wxTimer = null;
+
+  function wmoText(code){
+    if(code===0) return "晴朗";
+    if(code<=2) return "晴時多雲";
+    if(code===3) return "多雲時陰";
+    if(code===45||code===48) return "起霧";
+    if((code>=51&&code<=67)||(code>=80&&code<=82)) return "有雨";
+    if((code>=71&&code<=77)||code===85||code===86) return "降雪";
+    if(code>=95) return "雷陣雨";
+    return "多雲";
+  }
+  function wmoIco(code, isSki){
+    if((code>=71&&code<=77)||code===85||code===86||isSki) return I.snow;
+    if(code===0||code===1) return I.day;
+    return I.globe;
+  }
+
+  async function fetchOneWx(target){
+    const key = `wxCache_${target.lat.toFixed(2)}_${target.lng.toFixed(2)}`;
+    const cached = store.get(key, null);
+    if(cached && (Date.now() - cached.ts) < 1800000) return cached.data;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lng}&current=temperature_2m,weather_code,snow_depth&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&forecast_days=3&timezone=Asia%2FTokyo`;
+    try{
+      const r = await fetch(url);
+      if(!r.ok) throw new Error("wx");
+      const j = await r.json();
+      store.set(key, {ts:Date.now(), data:j});
+      return j;
+    }catch(e){
+      return cached ? cached.data : null;
+    }
+  }
+
+  function paintWxBanner(animate){
+    const useMadarao = (wxSlide === 0);
+    const target = useMadarao ? WX_MADARAO : wxLocalTarget;
+    const d = useMadarao ? wxData.madarao : wxData.local;
+    wxD0.classList.toggle("on", useMadarao);
+    wxD1.classList.toggle("on", !useMadarao);
+    wxSwitchTxt.textContent = useMadarao ? wxLocalTarget.label : "斑尾雪況";
+
+    const draw = ()=>{
+      wxIco.classList.toggle("snow", useMadarao);
+      if(!d || !d.current || !d.daily){
+        wxIco.innerHTML = useMadarao ? I.snow : I.day;
+        wxTitle.innerHTML = `${esc(target.label)} 天氣情報 <span class="wx-tag">離線／載入中</span>`;
+        wxSub.textContent = "連網後將自動更新即時氣溫與雪況・點此查看預報";
+        return;
+      }
+      const curT = Math.round(d.current.temperature_2m);
+      const code = d.current.weather_code;
+      const cond = wmoText(code);
+      const tmax = Math.round(d.daily.temperature_2m_max[0]);
+      const tmin = Math.round(d.daily.temperature_2m_min[0]);
+      const pop = d.daily.precipitation_probability_max ? d.daily.precipitation_probability_max[0] : 0;
+      const snowCm = d.daily.snowfall_sum ? Number(d.daily.snowfall_sum[0]||0) : 0;
+      const depthCm = d.current.snow_depth ? Math.round(d.current.snow_depth * 100) : 0;
+      wxIco.innerHTML = wmoIco(code, useMadarao && snowCm > 0);
+      if(useMadarao){
+        const snowTag = depthCm > 0 ? `積雪 ${depthCm}cm` : (snowCm > 0 ? `今日預估雪 ${snowCm.toFixed(1)}cm` : `雪場天氣`);
+        wxTitle.innerHTML = `斑尾高原 ${curT}°C・${cond} <span class="wx-tag">${snowTag}</span>`;
+        wxSub.textContent = `今日 ${tmin}~${tmax}°C｜降水機率 ${pop}%${snowCm>0?`｜降雪 ${snowCm.toFixed(1)}cm`:""}（點看 3 日預報）`;
+      } else {
+        wxTitle.innerHTML = `${esc(target.label)} ${curT}°C・${cond} <span class="wx-tag">降水 ${pop}%</span>`;
+        wxSub.textContent = `今日 ${tmin}~${tmax}°C｜${wxLocalTarget.label==="東京"?"預設東京天氣（開「附近」即切換所在地）":"目前位置即時天氣"}（點看 3 日）`;
+      }
+    };
+
+    if(animate){
+      wxCopy.classList.add("fading");
+      setTimeout(()=>{ draw(); wxCopy.classList.remove("fading"); }, 220);
+    } else {
+      draw();
+    }
+  }
+
+  async function refreshWeather(){
+    const [m, l] = await Promise.all([fetchOneWx(WX_MADARAO), fetchOneWx(wxLocalTarget)]);
+    wxData.madarao = m; wxData.local = l;
+    paintWxBanner(false);
+  }
+  function setLocalWxTarget(label, lat, lng){
+    wxLocalTarget = {label, lat, lng, isSki:false};
+    fetchOneWx(wxLocalTarget).then(d=>{ wxData.local = d; paintWxBanner(false); });
+  }
+  function startWxCycle(){
+    clearInterval(wxTimer);
+    wxTimer = setInterval(()=>{ wxSlide = 1 - wxSlide; paintWxBanner(true); }, 5500);
+  }
+  wxSwitch.onclick = (e)=>{
+    e.stopPropagation();
+    wxSlide = 1 - wxSlide;
+    paintWxBanner(true);
+    startWxCycle();
+  };
+  document.getElementById("wxMain").onclick = ()=>{
+    const sec = (title, d, isSki)=>{
+      if(!d || !d.daily) return `<div class="wx-sec-hd"><span>${esc(title)}</span><span style="color:var(--muted)">暫無離線資料</span></div>`;
+      const days = d.daily.time.map((dt, i)=>{
+        const lbl = i===0 ? "今天" : (i===1 ? "明天" : dt.slice(5).replace("-","/"));
+        const hi = Math.round(d.daily.temperature_2m_max[i]), lo = Math.round(d.daily.temperature_2m_min[i]);
+        const pop = d.daily.precipitation_probability_max ? d.daily.precipitation_probability_max[i] : 0;
+        const sf = d.daily.snowfall_sum ? Number(d.daily.snowfall_sum[i]||0) : 0;
+        const cd = d.daily.weather_code[i];
+        return `<div class="wx-day"><div class="wd">${lbl}</div><div class="wi">${wmoIco(cd, isSki && sf>0)}</div><div class="wt">${lo}° / ${hi}°</div><div class="ws">${isSki && sf>0 ? `雪 ${sf.toFixed(1)}cm` : `雨雪 ${pop}%`}</div></div>`;
+      }).join("");
+      const curD = (isSki && d.current && d.current.snow_depth) ? `｜積雪 ${Math.round(d.current.snow_depth*100)}cm` : "";
+      return `<div class="wx-sec-hd"><span>${esc(title)}</span><span style="color:var(--blue);font-size:12px">目前 ${Math.round(d.current.temperature_2m)}°C・${wmoText(d.current.weather_code)}${curD}</span></div><div class="wx-grid">${days}</div>`;
+    };
+    wxModalBody.innerHTML = sec("斑尾高原・Tangram 雪場", wxData.madarao, true) + sec(`${wxLocalTarget.label}（目前關注地點）`, wxData.local, false);
+    wxModal.classList.add("open");
+  };
+  document.getElementById("wxClose").onclick = ()=>wxModal.classList.remove("open");
+  wxModal.addEventListener("click", e=>{ if(e.target===wxModal) wxModal.classList.remove("open"); });
+  document.getElementById("wxGoMadarao").onclick = ()=>{
+    wxModal.classList.remove("open");
+    cats.clear(); areas.clear(); spots.clear(); spots.add("madarao"); nearbyHub=null; paintNearbyPanel(); render();
+    window.scrollTo({top:180,behavior:"smooth"});
+  };
+  document.getElementById("wxGoCard").onclick = ()=>{
+    wxModal.classList.remove("open");
+    const cardObj = C.find(x=>x.id==="card_perks_2027");
+    if(cardObj) open(cardObj);
+  };
+  refreshWeather();
+  startWxCycle();
 
   let cats=new Set(), areas=new Set(), spots=new Set(), q="", favOnly=false;
   let nearbyHub=null; // {hub, distKm, simulated}
@@ -1425,6 +1637,7 @@ html[data-sky="night"] #installClose{color:#4b5e80}
     if(!hub) return;
     spots.clear(); areas.clear();
     nearbyHub={hub, distKm:0.35, simulated:true};
+    setLocalWxTarget(hub.label, hub.lat, hub.lng);
     paintNearbyPanel();
     render();
     showToast(`已切換模擬定位：${hub.label}`);
@@ -1446,11 +1659,13 @@ html[data-sky="night"] #installClose{color:#4b5e80}
       if(best && bestD <= best.r){
         spots.clear(); areas.clear();
         nearbyHub={hub:best, distKm:bestD, simulated:false};
+        setLocalWxTarget(best.label, latitude, longitude);
         paintNearbyPanel();
         render();
         showToast(`偵測到您在「${best.label}」附近！`);
       } else {
         nearbyHub=null;
+        setLocalWxTarget("目前位置", latitude, longitude);
         paintNearbyPanel({
           title:`目前似乎尚未在日本境內（距最近據點「${best.label}」${Math.round(bestD)} km）`,
           desc:"抵達日本後按一下即可自動感應周邊優惠！現在可先點下方按鈕模擬現場效果："
@@ -1467,9 +1682,9 @@ html[data-sky="night"] #installClose{color:#4b5e80}
     }, {enableHighAccuracy:true, timeout:8000, maximumAge:60000});
   }
 
-  gpsBtn.onclick = ()=>{ if(nearbyHub){ nearbyHub=null; paintNearbyPanel(); render(); } else triggerGps(); };
+  gpsBtn.onclick = ()=>{ if(nearbyHub){ nearbyHub=null; setLocalWxTarget("東京",35.6812,139.7671); paintNearbyPanel(); render(); } else triggerGps(); };
   nearbyPanel.addEventListener("click", e=>{
-    if(e.target.id==="nearClear"){ nearbyHub=null; paintNearbyPanel(); render(); return; }
+    if(e.target.id==="nearClear"){ nearbyHub=null; setLocalWxTarget("東京",35.6812,139.7671); paintNearbyPanel(); render(); return; }
     const sb=e.target.closest("[data-sim]");
     if(sb) activateSim(sb.dataset.sim);
   });
@@ -1939,7 +2154,7 @@ html[data-sky="night"] #installClose{color:#4b5e80}
   VI.addEventListener("click",e=>{ if(e.target.closest("[data-zoom]")) openZoom(curCoupon); });
 
   const hideViewer=()=>{ ZB.classList.remove("open"); if(!V.classList.contains("open")) return; V.classList.remove("open"); render(); if(lastFocus && lastFocus.focus) lastFocus.focus(); };
-  const close=()=>{ if(ZB.classList.contains("open")){ ZB.classList.remove("open"); return; } if(calcM.classList.contains("open")){ calcM.classList.remove("open"); return; } if(!V.classList.contains("open")) return; if(history.state&&history.state.v) history.back(); else hideViewer(); };
+  const close=()=>{ if(ZB.classList.contains("open")){ ZB.classList.remove("open"); return; } if(wxModal.classList.contains("open")){ wxModal.classList.remove("open"); return; } const instM=document.getElementById("installModal"); if(instM&&instM.classList.contains("open")){ instM.classList.remove("open"); return; } if(calcM.classList.contains("open")){ calcM.classList.remove("open"); return; } if(!V.classList.contains("open")) return; if(history.state&&history.state.v) history.back(); else hideViewer(); };
   window.addEventListener("popstate",hideViewer);
 
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2044,33 +2259,41 @@ html[data-sky="night"] #installClose{color:#4b5e80}
   }
 })();
 
-// PWA 安裝引導
+// PWA 安裝引導（移入頁尾按鈕，平時不遮擋畫面）
 (function(){
-  const bar=document.getElementById("installBar"), txt=document.getElementById("installText"),
-        btn=document.getElementById("installBtn"), cls=document.getElementById("installClose");
+  const wrap=document.getElementById("installFooterWrap"), openBtn=document.getElementById("installOpenBtn"),
+        modal=document.getElementById("installModal"), closeBtn=document.getElementById("installClose"),
+        body=document.getElementById("installBody");
+  if(!wrap || !openBtn) return;
   const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if(standalone || localStorage.getItem("installDismissed")==="1") return;
+  if(standalone){ wrap.style.display="none"; return; }
   let deferred=null;
-  const hide=(perm)=>{bar.classList.remove("show"); if(perm) localStorage.setItem("installDismissed","1");};
-  cls.onclick=()=>hide(true);
-  window.addEventListener("appinstalled",()=>hide(true));
-  window.addEventListener("beforeinstallprompt",e=>{
-    e.preventDefault(); deferred=e;
-    txt.innerHTML="<b>安裝成 App</b>離線也能秒開條碼";
-    btn.textContent="安裝"; btn.style.display="";
-    btn.onclick=async()=>{ deferred.prompt(); await deferred.userChoice; deferred=null; hide(false); };
-    bar.classList.add("show");
-  });
+  window.addEventListener("appinstalled",()=>{ wrap.style.display="none"; modal.classList.remove("open"); });
+  window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; });
+
   const ua=navigator.userAgent;
   const isIOS=/iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
-  if(isIOS){
-    const isSafari=/Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Line|FBAN|FBAV|Instagram/.test(ua);
-    txt.innerHTML = isSafari
-      ? "<b>安裝成 App</b>點下方 <b>分享</b> → 選「加入主畫面」"
-      : "<b>安裝成 App</b>請改用 <b>Safari</b> 開啟本頁，再點分享 →「加入主畫面」";
-    btn.style.display="none";
-    setTimeout(()=>bar.classList.add("show"),1500);
-  }
+  const isSafari=/Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Line|FBAN|FBAV|Instagram/.test(ua);
+  const isInApp=/Line|FBAN|FBAV|Instagram/i.test(ua);
+
+  openBtn.onclick = async ()=>{
+    if(deferred){
+      deferred.prompt();
+      await deferred.userChoice;
+      deferred=null;
+      return;
+    }
+    if(isIOS){
+      body.innerHTML = isSafari
+        ? `<ol class="inst-steps"><li>點 Safari 瀏覽器最下方的 <b>「分享」</b> 圖示（方框＋向上箭頭）。</li><li>往下滑找到並點選 <b>「加入主畫面」</b>。</li><li>點右上角 <b>「新增」</b>，桌面就會出現專屬圖示，沒網路也能秒開！</li></ol>`
+        : `<ol class="inst-steps"><li>目前似乎是在 ${isInApp?"LINE / App 內建瀏覽器":"非 Safari 瀏覽器"} 開啟。</li><li>請點右上角或右下角選單，選擇 <b>「在 Safari 開啟」</b>。</li><li>接著在 Safari 點下方 <b>「分享」→「加入主畫面」</b> 即可完成安裝。</li></ol>`;
+    } else {
+      body.innerHTML = `<ol class="inst-steps"><li>在手機或電腦 Chrome／Edge 點右上角 <b>「⋮」選單</b>。</li><li>選擇 <b>「安裝應用程式」</b> 或 <b>「加到主畫面」</b>。</li></ol><div class="inst-note">安裝後可與一般 App 一樣從桌面秒開，並支援離線查看優惠券條碼。</div>`;
+    }
+    modal.classList.add("open");
+  };
+  closeBtn.onclick=()=>modal.classList.remove("open");
+  modal.addEventListener("click", e=>{ if(e.target===modal) modal.classList.remove("open"); });
 })();
 
 const pdfM=document.getElementById("pdfModal"), pdfF=document.getElementById("pdfFrame"), pdfExt=document.getElementById("pdfExt");
