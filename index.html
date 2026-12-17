@@ -2198,37 +2198,32 @@ document.addEventListener("click", e=>{
   document.addEventListener("visibilitychange", sync);
 })();
 
-// 2. Serene Light-Adaptive Snowfall & Snow-Piles
+// 2. Serene Light-Adaptive Snowfall (continuous gentle drift, no accumulation)
 (function(){
   if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = document.getElementById("snowCanvas");
   if(!cv) return;
   const ctx = cv.getContext("2d");
   let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const BIN = 4;
-  let ground = [], ledges = [], flakes = [];
+  let flakes = [];
 
-  /* Subtle atmospheric light palettes reflected on snowflakes & snow-piles */
+  /* Subtle atmospheric light palettes reflected on snowflakes */
   const SNOW_PALETTES = {
     day: {
       colors: ["255,255,255", "242,250,255", "255,255,255"],
-      glow: null, glowBlur: 0, coreDot: null,
-      pileLedge: "rgba(255,255,255,0.88)", pileGround: "rgba(255,255,255,0.92)"
+      glow: null, glowBlur: 0, coreDot: null
     },
     dawn: {
       colors: ["255,244,240", "255,228,212", "252,238,248"],
-      glow: "rgba(255,196,174,0.42)", glowBlur: 3.5, coreDot: "rgba(255,248,238,0.85)",
-      pileLedge: "rgba(255,244,240,0.86)", pileGround: "rgba(255,242,236,0.90)"
+      glow: "rgba(255,196,174,0.42)", glowBlur: 3.5, coreDot: "rgba(255,248,238,0.85)"
     },
     dusk: {
       colors: ["255,230,196", "255,208,176", "255,240,220"],
-      glow: "rgba(255,168,104,0.52)", glowBlur: 4.5, coreDot: "rgba(255,236,196,0.9)",
-      pileLedge: "rgba(255,232,210,0.82)", pileGround: "rgba(255,228,204,0.86)"
+      glow: "rgba(255,168,104,0.52)", glowBlur: 4.5, coreDot: "rgba(255,236,196,0.9)"
     },
     night: {
       colors: ["214,236,255", "178,216,255", "242,248,255"],
-      glow: "rgba(148,210,255,0.68)", glowBlur: 5.5, coreDot: "rgba(244,250,255,0.96)",
-      pileLedge: "rgba(196,222,254,0.72)", pileGround: "rgba(186,214,250,0.78)"
+      glow: "rgba(148,210,255,0.68)", glowBlur: 5.5, coreDot: "rgba(244,250,255,0.96)"
     }
   };
   let curPal = SNOW_PALETTES[document.documentElement.dataset.sky] || SNOW_PALETTES.day;
@@ -2236,24 +2231,10 @@ document.addEventListener("click", e=>{
     curPal = SNOW_PALETTES[document.documentElement.dataset.sky] || SNOW_PALETTES.day;
   });
 
-  function scanLedges(){
-    const els = document.querySelectorAll(".card, .search, #q");
-    const next = [];
-    for(const el of els){
-      const r = el.getBoundingClientRect();
-      if(r.width < 60 || r.top < 8 || r.top > H - 40) continue;
-      const cols = Math.max(4, Math.ceil(r.width / BIN));
-      next.push({ x: r.left, y: r.top, w: r.width, h: new Float32Array(cols) });
-    }
-    ledges = next;
-  }
-
   function resize(){
     W = window.innerWidth; H = window.innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ground = new Float32Array(Math.ceil(W / BIN) + 2);
-    scanLedges();
   }
 
   function makeFlake(randomY){
@@ -2273,13 +2254,6 @@ document.addEventListener("click", e=>{
       detailed: r > 6.2,
       tintIdx: Math.floor(Math.random() * 3)
     };
-  }
-
-  function deposit(arr, idx, amt, maxH){
-    if(idx < 0 || idx >= arr.length) return;
-    arr[idx] = Math.min(maxH, arr[idx] + amt);
-    if(idx > 0) arr[idx - 1] = Math.min(maxH, arr[idx - 1] + amt * 0.55);
-    if(idx < arr.length - 1) arr[idx + 1] = Math.min(maxH, arr[idx + 1] + amt * 0.55);
   }
 
   function drawSnowflake(f, alpha){
@@ -2325,31 +2299,7 @@ document.addEventListener("click", e=>{
   resize();
   const COUNT = Math.min(56, Math.max(32, Math.floor(W / 12)));
   for(let i = 0; i < COUNT; i++) flakes.push(makeFlake(true));
-
-  let scrollT;
-  window.addEventListener("scroll", () => {
-    clearTimeout(scrollT);
-    scrollT = setTimeout(scanLedges, 120);
-  }, { passive: true });
   window.addEventListener("resize", resize);
-  const obs = new MutationObserver(() => { clearTimeout(scrollT); scrollT = setTimeout(scanLedges, 180); });
-  const listEl = document.getElementById("list");
-  if(listEl) obs.observe(listEl, { childList: true });
-
-  function drawPile(x0, yBase, arr, invert){
-    let hasSnow = false;
-    for(let i = 0; i < arr.length; i++){ if(arr[i] > 0.35){ hasSnow = true; break; } }
-    if(!hasSnow) return;
-    ctx.beginPath();
-    ctx.moveTo(x0, yBase);
-    for(let i = 0; i < arr.length; i++){
-      ctx.lineTo(x0 + i * BIN, yBase - arr[i]);
-    }
-    ctx.lineTo(x0 + (arr.length - 1) * BIN, yBase);
-    ctx.closePath();
-    ctx.fillStyle = invert ? curPal.pileLedge : curPal.pileGround;
-    ctx.fill();
-  }
 
   let tick = 0;
   function loop(){
@@ -2357,9 +2307,6 @@ document.addEventListener("click", e=>{
     if(document.hidden || document.body.classList.contains("calm")) return;
     tick += 0.007;
     ctx.clearRect(0, 0, W, H);
-
-    for(const l of ledges) drawPile(l.x, l.y + 1, l.h, true);
-    drawPile(0, H, ground, false);
 
     for(let i = 0; i < flakes.length; i++){
       const f = flakes[i];
@@ -2369,34 +2316,10 @@ document.addEventListener("click", e=>{
       f.twinklePhase += f.twinkleSpeed;
       if(f.x < -14) f.x = W + 14;
       if(f.x > W + 14) f.x = -14;
-
-      let landed = false;
-      for(const l of ledges){
-        if(f.x >= l.x + 6 && f.x <= l.x + l.w - 6){
-          const col = Math.floor((f.x - l.x) / BIN);
-          const surfY = l.y - (l.h[col] || 0);
-          if(f.y >= surfY - 1 && f.y <= l.y + 4 && Math.random() < 0.35){
-            deposit(l.h, col, f.r * 0.16, 7);
-            landed = true;
-            break;
-          }
-        }
-      }
-
-      if(!landed){
-        const gCol = Math.floor(f.x / BIN);
-        const gSurf = H - (ground[gCol] || 0);
-        if(f.y >= gSurf){
-          deposit(ground, gCol, f.r * 0.2, 26);
-          landed = true;
-        }
-      }
-
-      if(landed){
+      if(f.y > H + 16){
         flakes[i] = makeFlake(false);
         continue;
       }
-
       const alpha = Math.max(0.2, Math.min(1, f.baseAlpha + Math.sin(f.twinklePhase) * 0.28));
       drawSnowflake(f, alpha);
     }
