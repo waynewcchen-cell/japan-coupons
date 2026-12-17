@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
-<meta name="theme-color" content="#eef3f8">
+<meta name="theme-color" id="themeColorMeta" content="#d8e8f6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="日本優惠券">
@@ -45,15 +45,19 @@
   --r:16px;
 }
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
+html{background:var(--bg);scroll-behavior:smooth;transition:background-color .55s ease,color .45s ease}
 html,body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{background:transparent;position:relative;z-index:0;padding-bottom:calc(74px + env(safe-area-inset-bottom, 0px))}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:linear-gradient(180deg,#d8e8f6 0%,#e9f1f8 46%,#f6f3ee 82%,#faf7f2 100%)}
-#bgLayer{position:fixed;inset:0;z-index:-1;pointer-events:none;background:center bottom/cover no-repeat;background-image:url(img/generated-image2.jpg);opacity:1;transition:opacity .35s ease}
+body::before{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background:linear-gradient(180deg,#d8e8f6 0%,#e9f1f8 46%,#f6f3ee 82%,#faf7f2 100%);
+  transition:background .65s ease}
+#bgLayer{position:fixed;inset:0;z-index:-3;pointer-events:none;background:center bottom/cover no-repeat;background-image:url(img/generated-image2.jpg);opacity:1;transition:opacity .55s ease,filter .65s ease}
+#starCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .7s ease}
+#lightLayer{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .65s ease,background .65s ease}
 body.calm #bgLayer{opacity:.18}
-body.calm #snowCanvas{display:none}
+body.calm #snowCanvas,body.calm #starCanvas,body.calm #heroStars{display:none}
 body.calm .card{background:rgba(255,255,255,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-sky="night"] body.calm .card{background:rgba(18,29,52,.96)}
 button,a,select,input{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
@@ -61,15 +65,21 @@ button,a,select,input{touch-action:manipulation}
 .ico-svg{display:inline-block;flex:none;vertical-align:-2px}
 
 /* Hero */
-.hero{position:relative;height:146px;background:#8aa0b8 url(img/bg-ski.jpg) center 38%/cover no-repeat;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,40,0) 0%,rgba(16,26,40,.14) 58%,rgba(18,22,30,.64) 100%)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:linear-gradient(180deg,transparent,rgba(237,242,247,.94))}
-.hero .wrap{position:relative;z-index:1;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:20px}
+.hero{position:relative;height:146px;background:#8aa0b8;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:#8aa0b8 url(img/bg-ski.jpg) center 38%/cover no-repeat;transition:filter .65s ease,transform .65s ease}
+.hero-sky{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .65s ease,background .65s ease}
+#heroStars{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity .7s ease}
+.hero::before{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(16,26,40,0) 0%,rgba(16,26,40,.14) 58%,rgba(18,22,30,.64) 100%);transition:background .65s ease}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;z-index:4;background:linear-gradient(180deg,transparent,rgba(237,242,247,.94));transition:background .65s ease}
+.hero .wrap{position:relative;z-index:5;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:20px}
 .hero-left{display:flex;flex-direction:column;gap:5px}
 h1{font-size:24px;font-weight:900;margin:0;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .trip-pill{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:999px}
-.hero-right{display:flex;align-items:center;gap:6px}
+.hero-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 .sub{font-size:12px;font-weight:700;color:#fff;background:rgba(22,28,38,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.sky-btn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:700;color:#fff;background:rgba(20,30,48,.46);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25);border:1px solid rgba(255,255,255,.36);padding:4px 11px;min-height:28px;border-radius:999px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:background .2s,border-color .2s,transform .12s,box-shadow .2s}
+.sky-btn:active{transform:scale(.95)}
+.sky-btn .sky-dot{font-size:10px;opacity:.82;font-weight:600;padding-left:4px;border-left:1px solid rgba(255,255,255,.32)}
 
 /* Sticky Header & Filters */
 header{position:sticky;top:0;z-index:6;background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 12px rgba(24,36,54,.05);padding:8px 0 6px}
@@ -312,10 +322,13 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
 
 /* Mobile portrait primary */
 @media (max-width: 640px){
-  .hero{height:110px}
-  .hero .wrap{padding-bottom:15px}
+  .hero{height:116px}
+  .hero .wrap{padding-bottom:14px}
   h1{font-size:20px}
   .trip-pill{font-size:11px;padding:2px 8px}
+  .hero-right{flex-direction:column;align-items:flex-end;gap:4px}
+  .sky-btn{font-size:11.5px;padding:3px 9px;min-height:26px}
+  .sub{font-size:11px;padding:3px 8px}
   header{padding:6px 0 5px}
   .search-row{gap:6px;margin-bottom:6px}
   .search input{font-size:15px;padding:8px 36px 8px 34px}
@@ -360,19 +373,404 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
   .card:hover .thumb img{transform:scale(1.03)}
 }
 #snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
+
+/* =====================================================================
+   4-PHASE ATMOSPHERIC LIGHTING SYSTEM (dawn / day / dusk / night)
+   Light touches sky, hero banner, Pooh background, 3D crystal cards & snow
+   ===================================================================== */
+
+/* 1. DAWN (清晨・晨曦微光 05:00-07:59) */
+html[data-sky="dawn"]{
+  --bg:#f2e7e5;
+  --glass:rgba(255,248,246,.84);
+}
+html[data-sky="dawn"] body::before{
+  background:linear-gradient(180deg,#7c8eb8 0%,#b89ebe 22%,#e7bec3 50%,#f8dccb 78%,#fcf1e8 100%);
+}
+html[data-sky="dawn"] #bgLayer{
+  opacity:.96;
+  filter:brightness(1.02) contrast(1.04) saturate(1.09) sepia(.08) hue-rotate(-6deg);
+}
+html[data-sky="dawn"] #starCanvas,
+html[data-sky="dawn"] #heroStars{opacity:.42}
+html[data-sky="dawn"] #lightLayer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 86% 56% at 86% 6%,rgba(255,196,164,.36) 0%,rgba(246,162,178,.16) 44%,transparent 74%),
+    linear-gradient(180deg,rgba(116,120,174,.18) 0%,transparent 48%,rgba(255,216,198,.14) 100%);
+}
+html[data-sky="dawn"] .hero-bg{
+  filter:brightness(1.01) contrast(1.05) saturate(1.13) sepia(.12) hue-rotate(-9deg);
+}
+html[data-sky="dawn"] .hero-sky{
+  opacity:1;
+  background:
+    radial-gradient(circle at 86% 24%,rgba(255,222,190,.54) 0%,rgba(255,182,166,.22) 28%,transparent 54%),
+    linear-gradient(180deg,rgba(104,108,164,.42) 0%,rgba(222,154,162,.26) 46%,transparent 86%);
+}
+html[data-sky="dawn"] .hero::after{
+  background:linear-gradient(180deg,transparent,rgba(245,228,225,.82));
+}
+html[data-sky="dawn"] .card{
+  background:linear-gradient(155deg,rgba(255,250,248,.85) 0%,rgba(254,246,244,.75) 54%,rgba(248,242,250,.80) 100%);
+  border-color:rgba(255,244,240,.92);
+  border-right-color:rgba(196,164,178,.36);
+  border-bottom-color:rgba(178,148,166,.44);
+  box-shadow:inset 0 1.5px 1px rgba(255,248,244,.98),inset 1px 0 0 rgba(255,234,224,.82),inset 0 -2px 6px rgba(176,128,150,.14),0 10px 24px -6px rgba(84,48,72,.17),0 3px 8px -2px rgba(84,48,72,.09);
+}
+html[data-sky="dawn"] .card::before{
+  background:linear-gradient(132deg,rgba(255,232,220,.54) 0%,rgba(255,216,222,.16) 30%,rgba(255,255,255,0) 54%);
+}
+html[data-sky="dawn"] section h2{
+  background:linear-gradient(150deg,rgba(255,250,248,.92),rgba(252,240,242,.82));
+  border-color:rgba(255,244,240,.9);
+}
+html[data-sky="dawn"] .chips-wrap::after{
+  background:linear-gradient(90deg,transparent,rgba(255,248,246,.96));
+}
+
+/* 2. DUSK (黃昏・日落餘暉 16:30-18:29) */
+html[data-sky="dusk"]{
+  --bg:#e8cfc0;
+  --glass:rgba(255,246,238,.84);
+}
+html[data-sky="dusk"] body::before{
+  background:linear-gradient(180deg,#39416c 0%,#78557c 22%,#c97a72 52%,#eba270 78%,#f5d3a4 100%);
+}
+html[data-sky="dusk"] #bgLayer{
+  opacity:.94;
+  filter:brightness(.88) contrast(1.10) saturate(1.22) sepia(.22) hue-rotate(-11deg);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.64) 0%,rgba(0,0,0,.92) 34%,#000 62%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.64) 0%,rgba(0,0,0,.92) 34%,#000 62%);
+}
+html[data-sky="dusk"] #lightLayer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 92% 58% at 16% 12%,rgba(255,156,78,.42) 0%,rgba(235,104,88,.20) 44%,transparent 74%),
+    linear-gradient(180deg,rgba(48,38,88,.34) 0%,rgba(196,98,84,.10) 46%,rgba(36,24,52,.18) 100%);
+}
+html[data-sky="dusk"] .hero-bg{
+  filter:brightness(.86) contrast(1.14) saturate(1.28) sepia(.28) hue-rotate(-14deg);
+}
+html[data-sky="dusk"] .hero-sky{
+  opacity:1;
+  background:
+    radial-gradient(circle at 18% 28%,rgba(255,184,102,.56) 0%,rgba(244,122,86,.26) 30%,transparent 56%),
+    linear-gradient(180deg,rgba(44,40,86,.56) 0%,rgba(198,96,86,.28) 52%,rgba(248,166,86,.16) 85%,transparent 100%);
+}
+html[data-sky="dusk"] .hero::after{
+  background:linear-gradient(180deg,transparent,rgba(226,174,146,.58));
+}
+html[data-sky="dusk"] .card{
+  background:linear-gradient(155deg,rgba(255,249,240,.84) 0%,rgba(254,243,230,.75) 54%,rgba(248,236,232,.80) 100%);
+  border-color:rgba(255,234,202,.90);
+  border-right-color:rgba(194,144,122,.42);
+  border-bottom-color:rgba(164,112,102,.48);
+  box-shadow:inset 0 1.5px 1px rgba(255,244,224,.96),inset 1px 0 0 rgba(255,226,188,.84),inset 0 -2px 8px rgba(188,108,76,.16),0 12px 26px -6px rgba(66,30,54,.24),0 3px 8px -2px rgba(66,30,54,.12);
+}
+html[data-sky="dusk"] .card::before{
+  background:linear-gradient(132deg,rgba(255,216,160,.48) 0%,rgba(255,176,132,.14) 30%,rgba(255,255,255,0) 54%);
+}
+html[data-sky="dusk"] section h2{
+  background:linear-gradient(150deg,rgba(255,248,238,.92),rgba(252,235,220,.82));
+  border-color:rgba(255,232,200,.9);
+}
+html[data-sky="dusk"] .chips-wrap::after{
+  background:linear-gradient(90deg,transparent,rgba(255,246,238,.96));
+}
+html[data-sky="dusk"] .sky-btn{
+  background:rgba(82,36,52,.52);
+  border-color:rgba(255,212,158,.48);
+}
+
+/* 3. STARRY NIGHT (星空・夜間暗模式 18:30-04:59) */
+html[data-sky="night"]{
+  color-scheme:dark;
+  --bg:#081022;
+  --surface:rgba(16,27,50,.90);
+  --surface-solid:#101c34;
+  --glass:rgba(10,18,36,.84);
+  --ink:#f2f6ff;
+  --ink-2:#cdd9ee;
+  --muted:#95aacb;
+  --line:rgba(168,204,255,.15);
+  --line-strong:rgba(168,204,255,.26);
+  --red:#ff7b7b; --red-soft:rgba(255,107,107,.17);
+  --green:#4ade80; --green-soft:rgba(74,222,128,.16);
+  --amber:#fbbf24; --amber-soft:rgba(251,191,36,.17);
+  --blue:#7dd3fc; --blue-soft:rgba(125,211,252,.17);
+  --gold:#fcd34d; --gold-soft:rgba(252,211,77,.19);
+  --grey-soft:rgba(148,176,220,.16);
+  --c-dept:#fda4af; --c-dept-bg:rgba(244,63,94,.20);
+  --c-duty:#93c5fd; --c-duty-bg:rgba(59,130,246,.22);
+  --c-elec:#67e8f9; --c-elec-bg:rgba(6,182,212,.20);
+  --c-drug:#6ee7b7; --c-drug-bg:rgba(16,185,129,.20);
+  --c-fash:#fdba74; --c-fash-bg:rgba(249,115,22,.20);
+  --c-sprt:#7dd3fc; --c-sprt-bg:rgba(14,165,233,.20);
+  --c-food:#fbbf24; --c-food-bg:rgba(245,158,11,.20);
+  --c-onln:#c7d2fe; --c-onln-bg:rgba(99,102,241,.22);
+  --shadow:0 4px 16px rgba(2,6,18,.48);
+  --shadow-lg:0 14px 32px rgba(2,6,18,.65);
+}
+html[data-sky="night"] body::before{
+  background:linear-gradient(180deg,#040814 0%,#0a152e 34%,#122244 68%,#1a2e54 100%);
+}
+html[data-sky="night"] #bgLayer{
+  opacity:.84;
+  filter:brightness(.48) contrast(1.20) saturate(.80) hue-rotate(14deg);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.64) 36%,rgba(0,0,0,.96) 66%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.64) 36%,rgba(0,0,0,.96) 66%);
+}
+html[data-sky="night"] #starCanvas,
+html[data-sky="night"] #heroStars{opacity:1}
+html[data-sky="night"] #lightLayer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 74% 52% at 84% 8%,rgba(164,214,255,.26) 0%,rgba(88,142,224,.10) 46%,transparent 74%),
+    linear-gradient(180deg,rgba(5,12,28,.54) 0%,rgba(10,20,46,.18) 50%,rgba(5,11,26,.34) 100%);
+}
+html[data-sky="night"] .hero{background:#060d1f}
+html[data-sky="night"] .hero-bg{
+  filter:brightness(.44) contrast(1.24) saturate(.74) hue-rotate(16deg);
+}
+html[data-sky="night"] .hero-sky{
+  opacity:1;
+  background:
+    radial-gradient(circle at 86% 24%,rgba(196,228,255,.32) 0%,rgba(116,168,242,.12) 24%,transparent 48%),
+    linear-gradient(180deg,rgba(4,10,26,.82) 0%,rgba(9,20,46,.52) 48%,rgba(10,20,44,.16) 86%,transparent 100%);
+}
+html[data-sky="night"] .hero::before{
+  background:linear-gradient(180deg,rgba(4,9,22,.16) 0%,rgba(6,13,30,.28) 56%,rgba(6,12,26,.78) 100%);
+}
+html[data-sky="night"] .hero::after{
+  background:linear-gradient(180deg,transparent,rgba(8,16,34,.92));
+}
+html[data-sky="night"] .trip-pill{
+  background:rgba(14,28,56,.58);
+  border-color:rgba(176,214,255,.35);
+}
+html[data-sky="night"] .sky-btn{
+  background:rgba(16,32,64,.68);
+  border-color:rgba(176,216,255,.45);
+  color:#e6f2ff;
+  box-shadow:0 0 14px rgba(125,211,252,.22),0 2px 10px rgba(0,0,0,.34);
+}
+html[data-sky="night"] header{
+  box-shadow:inset 0 1px 0 rgba(186,218,255,.16),0 4px 18px rgba(2,6,18,.44);
+}
+html[data-sky="night"] .search input{
+  background:rgba(14,24,46,.92);
+  color:var(--ink);
+  border-color:rgba(168,204,255,.26);
+}
+html[data-sky="night"] .search input::placeholder{color:#8198be}
+html[data-sky="night"] .search input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(125,211,252,.22);
+}
+html[data-sky="night"] .gps-btn{
+  border-color:rgba(125,211,252,.32);
+  background:rgba(30,64,114,.42);
+  color:#bae6fd;
+}
+html[data-sky="night"] .gps-btn.on{
+  background:#38bdf8;
+  color:#061224;
+  border-color:#38bdf8;
+  box-shadow:0 3px 14px rgba(56,189,248,.34);
+}
+html[data-sky="night"] .chips-wrap::after{
+  background:linear-gradient(90deg,transparent,rgba(10,18,36,.96));
+}
+html[data-sky="night"] .chip{
+  background:rgba(18,30,56,.86);
+  color:var(--ink);
+  border-color:rgba(168,204,255,.22);
+}
+html[data-sky="night"] .chip[aria-pressed="true"]{
+  background:#e2eeff;
+  color:#081226;
+  border-color:#e2eeff;
+  box-shadow:0 2px 10px rgba(168,208,255,.28);
+}
+html[data-sky="night"] .chip[aria-pressed="true"] .dot{background:#081226 !important}
+html[data-sky="night"] .chip.fav[aria-pressed="true"]{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#141008;
+}
+html[data-sky="night"] .chip.spot{
+  background:rgba(24,46,84,.72);
+  border-color:rgba(125,211,252,.25);
+  color:#bae6fd;
+}
+html[data-sky="night"] .chip.spot[aria-pressed="true"]{
+  background:#38bdf8;
+  border-color:#38bdf8;
+  color:#061224;
+  box-shadow:0 2px 10px rgba(56,189,248,.32);
+}
+html[data-sky="night"] .chip-sep{background:rgba(168,204,255,.22)}
+html[data-sky="night"] .card-tip-banner{
+  background:linear-gradient(135deg,rgba(24,52,96,.92) 0%,rgba(34,74,132,.88) 100%);
+  border-color:rgba(156,204,255,.32);
+  box-shadow:0 6px 20px rgba(2,8,24,.46);
+}
+html[data-sky="night"] .count{
+  background:rgba(16,28,52,.82);
+  border-color:rgba(168,204,255,.22);
+}
+html[data-sky="night"] .view-seg{
+  background:rgba(16,28,52,.88);
+  border-color:rgba(168,204,255,.24);
+}
+html[data-sky="night"] .view-seg button[aria-pressed="true"]{
+  background:#e2eeff;
+  color:#081226;
+}
+html[data-sky="night"] section h2{
+  background:linear-gradient(150deg,rgba(22,38,68,.88),rgba(14,25,48,.82));
+  border-color:rgba(176,214,255,.28);
+  box-shadow:inset 0 1px 0 rgba(210,234,255,.26),0 6px 16px rgba(2,6,18,.42);
+}
+html[data-sky="night"] section h2 .h-ico{
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.2);
+}
+
+/* Obsidian-Sapphire 3D Crystal Cards */
+html[data-sky="night"] .card{
+  background:linear-gradient(155deg,rgba(24,39,70,.84) 0%,rgba(15,26,50,.77) 54%,rgba(20,35,66,.82) 100%);
+  border:1px solid rgba(176,214,255,.28);
+  border-right-color:rgba(116,158,220,.16);
+  border-bottom-color:rgba(98,140,206,.24);
+  box-shadow:inset 0 1.5px 1px rgba(206,232,255,.32),inset 1px 0 0 rgba(186,220,255,.22),inset 0 -2px 8px rgba(72,132,226,.16),0 12px 28px -6px rgba(2,6,18,.68),0 4px 10px -2px rgba(2,6,18,.44);
+}
+html[data-sky="night"] .card::before{
+  background:linear-gradient(132deg,rgba(196,226,255,.19) 0%,rgba(168,208,255,.06) 28%,rgba(255,255,255,0) 54%);
+}
+html[data-sky="night"] .card.isfav{
+  border-color:rgba(252,211,77,.72);
+  box-shadow:inset 0 1.5px 1px rgba(255,244,200,.42),0 0 0 1.5px rgba(252,211,77,.35),0 14px 28px -6px rgba(245,185,40,.22),0 4px 10px -2px rgba(2,6,18,.44);
+}
+html[data-sky="night"] .card .thumb{
+  background:rgba(10,18,34,.85);
+  border-bottom-color:rgba(168,204,255,.2);
+}
+html[data-sky="night"] .card .cover{
+  background:rgba(12,22,42,.8);
+  border-bottom-color:rgba(168,204,255,.2);
+}
+html[data-sky="night"] .card .cover img.cover-art{
+  opacity:.84;
+  filter:brightness(.82) contrast(1.08) saturate(.96);
+}
+html[data-sky="night"] .card .cover::after{
+  background:linear-gradient(90deg,rgba(13,22,42,.90) 0%,rgba(13,22,42,.52) 52%,rgba(13,22,42,.08) 100%);
+}
+html[data-sky="night"] .card .cover .cov-badge{
+  background:rgba(14,24,46,.84);
+  color:var(--ink);
+  border-color:rgba(176,214,255,.32);
+  box-shadow:inset 0 1px 0 rgba(210,234,255,.2),0 2px 8px rgba(0,0,0,.32);
+}
+html[data-sky="night"] .star{
+  background:linear-gradient(145deg,rgba(28,45,80,.92),rgba(15,26,50,.84));
+  border-color:rgba(176,214,255,.36);
+  color:#9db4d8;
+  box-shadow:inset 0 1px 1px rgba(210,234,255,.24),0 3px 12px rgba(0,0,0,.42);
+}
+html[data-sky="night"] .star.on{
+  color:#fde047;
+  background:linear-gradient(145deg,rgba(62,48,16,.94),rgba(42,32,12,.88));
+  border-color:rgba(252,211,77,.72);
+  box-shadow:inset 0 1px 1px rgba(255,244,196,.35),0 0 12px rgba(252,211,77,.32);
+}
+html[data-sky="night"] .b-near{background:#38bdf8;color:#061224}
+html[data-sky="night"] .b-used{background:#22c55e;color:#04160b}
+html[data-sky="night"] .deal-hl{border-color:rgba(255,123,123,.28)}
+html[data-sky="night"] .tip{background:rgba(34,197,94,.16);color:#a7f3d0}
+html[data-sky="night"] .warn{background:rgba(248,113,113,.16);color:#fecaca}
+html[data-sky="night"] details.deadbox{background:rgba(16,27,50,.86)}
+html[data-sky="night"] footer{
+  background:linear-gradient(155deg,rgba(20,33,60,.88),rgba(13,22,44,.82));
+  border-color:rgba(176,214,255,.24);
+  box-shadow:inset 0 1.5px 1px rgba(206,232,255,.2),0 12px 28px -8px rgba(2,6,18,.6);
+}
+html[data-sky="night"] .settings select{
+  background:#11203d;
+  color:var(--ink);
+  border-color:rgba(168,204,255,.28);
+}
+html[data-sky="night"] .disc{
+  background:rgba(248,113,113,.14);
+  color:#fecaca;
+  border-color:rgba(248,113,113,.24);
+}
+html[data-sky="night"] .bnav{
+  background:rgba(12,22,42,.90);
+  border-color:rgba(176,214,255,.28);
+  box-shadow:0 10px 30px rgba(2,6,18,.64),0 0 0 1px rgba(176,214,255,.12);
+}
+html[data-sky="night"] .bnav button.on{background:#e2eeff;color:#081226}
+html[data-sky="night"] .bnav button.on-blue{background:#38bdf8;color:#061224}
+html[data-sky="night"] .bnav button.on-gold{background:var(--gold);color:#141008}
+html[data-sky="night"] #toTop{
+  background:rgba(16,28,52,.92);
+  border-color:rgba(176,214,255,.32);
+  color:var(--ink);
+}
+/* Dark Viewer & Calculator (Barcodes stay pure white for scanners!) */
+html[data-sky="night"] .viewer{background:#091122}
+html[data-sky="night"] .vbar{background:rgba(12,22,42,.96)}
+html[data-sky="night"] .vbar button{background:#152442;color:var(--ink);border-color:rgba(168,204,255,.25)}
+html[data-sky="night"] .vbar button.vicon{color:#9ab0d4}
+html[data-sky="night"] .vmeta{background:#111d36;border-color:rgba(168,204,255,.2)}
+html[data-sky="night"] .vmeta-cover::after{
+  background:linear-gradient(90deg,rgba(17,29,54,.94) 0%,rgba(17,29,54,.58) 58%,rgba(17,29,54,.08) 100%);
+}
+html[data-sky="night"] .vmeta-cover-cat{background:rgba(12,22,42,.90)}
+html[data-sky="night"] .code-pill{background:#162746;border-color:rgba(168,204,255,.32)}
+html[data-sky="night"] .code-pill button{background:#e2eeff;color:#081226}
+html[data-sky="night"] .vimgs img{background:#fff;padding:6px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+html[data-sky="night"] .vhint{background:#0d172c}
+html[data-sky="night"] #zoomBox,html[data-sky="night"] #zoomBar{background:#fff;color:#1f1b18}
+html[data-sky="night"] #zoomBar b{color:#1f1b18}
+html[data-sky="night"] #zoomBar button{background:#1f1b18;color:#fff}
+html[data-sky="night"] .sheet{background:#111e38;border-color:rgba(168,204,255,.24)}
+html[data-sky="night"] .calc-in,html[data-sky="night"] .calc-presets button,html[data-sky="night"] .calc-rates input{
+  background:#0b1529;color:var(--ink);border-color:rgba(168,204,255,.26);
+}
+html[data-sky="night"] .calc-presets button.on{background:#ef4444;color:#fff;border-color:#ef4444}
+html[data-sky="night"] .calc-card{background:#172748}
+html[data-sky="night"] .toast,html[data-sky="night"] .updbar,html[data-sky="night"] .install{
+  background:#e6f0ff;color:#081226;
+}
+html[data-sky="night"] #installClose{color:#4b5e80}
+@media (min-width:900px){
+  html[data-sky="night"] .card:hover{
+    border-color:rgba(196,228,255,.52);
+    box-shadow:inset 0 1.5px 1px rgba(220,240,255,.45),inset 1px 0 0 rgba(196,226,255,.32),inset 0 -2px 10px rgba(96,165,250,.22),0 20px 38px -8px rgba(2,6,18,.78),0 6px 16px -4px rgba(56,189,248,.16);
+  }
+}
 </style>
 </head>
 <body>
 <div id="bgLayer" aria-hidden="true"></div>
+<canvas id="starCanvas" aria-hidden="true"></canvas>
+<div id="lightLayer" aria-hidden="true"></div>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
 <div class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-sky" aria-hidden="true"></div>
+  <canvas id="heroStars" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-left">
       <span class="trip-pill" id="tripLabel"></span>
       <h1>日本優惠券夾</h1>
     </div>
     <div class="hero-right">
+      <button type="button" class="sky-btn" id="skyBtn" aria-label="切換天色與光線模式"></button>
       <div class="sub" id="today"></div>
     </div>
   </div>
@@ -428,6 +826,15 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
 
   <footer>
     <div class="settings-grid">
+      <div class="settings">天色光線：
+        <select id="skyMode">
+          <option value="auto">自動依當地時間（清晨/晴天/黃昏/星空）</option>
+          <option value="dawn">清晨（晨曦微光）</option>
+          <option value="day">晴天（明亮雪景）</option>
+          <option value="dusk">黃昏（日落餘暉）</option>
+          <option value="night">星空（夜間暗模式）</option>
+        </select>
+      </div>
       <div class="settings">背景主題：
         <select id="bgTheme">
           <option value="random">隨機切換</option>
@@ -604,7 +1011,11 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
     elec: ico(`<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>`, 13),
     drug: ico(`<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/>`, 13),
     fash: ico(`<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>`, 13),
-    bldg: ico(`<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>`, 13)
+    bldg: ico(`<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>`, 13),
+    dawn: ico(`<path d="M12 2v3M4.93 10.93l2.12 2.12M2 18h20M19.07 10.93l-2.12 2.12M16 18a4 4 0 0 0-8 0"/><path d="m8 6 4-4 4 4" opacity=".85"/>`, 14),
+    day: ico(`<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>`, 14),
+    dusk: ico(`<path d="M12 10V4M4.93 10.93l1.41 1.41M2 18h20M19.07 10.93l-1.41 1.41M16 18a4 4 0 0 0-8 0"/><path d="m16 6-4 4-4-4" opacity=".85"/>`, 14),
+    night: ico(`<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M19 3v3M17.5 4.5h3M15 8v2M14 9h2" stroke-width="1.8"/>`, 14)
   };
 
   const CATS = ["全部","百貨","免稅店","電器","藥妝","服飾","運動・戶外","美食・景點","其他・線上"];
@@ -693,9 +1104,79 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
     document.body.classList.toggle("calm", calmMode);
     calmBtn.setAttribute("aria-pressed", calmMode);
     calmTxt.textContent = calmMode ? "雪花動態：關（省電）" : "雪花動態：開";
+    window.dispatchEvent(new Event("sky-change"));
   }
   paintCalm();
   calmBtn.onclick=()=>{ calmMode=!calmMode; store.set("calmMode",calmMode); paintCalm(); showToast(calmMode?"已切換為純淨省電模式":"已開啟冬季雪花動態"); };
+
+  /* 4-Phase Atmospheric Sky & Lighting Mode (auto local time + manual override) */
+  const SKY_META = {
+    dawn:  {label:"清晨", desc:"清晨・晨曦微光", icon:I.dawn,  theme:"#b89ebe"},
+    day:   {label:"晴天", desc:"晴天・明亮雪景", icon:I.day,   theme:"#d8e8f6"},
+    dusk:  {label:"黃昏", desc:"黃昏・日落餘暉", icon:I.dusk,  theme:"#78557c"},
+    night: {label:"星空", desc:"星空・夜間暗模式", icon:I.night, theme:"#081022"}
+  };
+  const SKY_ORDER = ["day","dusk","night","dawn"];
+  const skyBtn = document.getElementById("skyBtn"), skySel = document.getElementById("skyMode");
+  const themeMeta = document.getElementById("themeColorMeta");
+  let skyMode = store.get("skyMode", "auto");
+  if(!["auto","dawn","day","dusk","night"].includes(skyMode)) skyMode = "auto";
+
+  function resolveAutoSky(){
+    const now = new Date();
+    const hm = now.getHours() + now.getMinutes() / 60;
+    if(hm >= 5 && hm < 8) return "dawn";
+    if(hm >= 8 && hm < 16.5) return "day";
+    if(hm >= 16.5 && hm < 18.5) return "dusk";
+    return "night";
+  }
+
+  let activeSky = "day";
+  function applySky(showMsg){
+    activeSky = (skyMode === "auto") ? resolveAutoSky() : skyMode;
+    document.documentElement.dataset.sky = activeSky;
+    const m = SKY_META[activeSky] || SKY_META.day;
+    if(themeMeta) themeMeta.setAttribute("content", m.theme);
+    if(skyBtn){
+      skyBtn.innerHTML = m.icon + `<span>${m.label}</span>` + (skyMode==="auto" ? `<span class="sky-dot">自動</span>` : "");
+      skyBtn.title = skyMode==="auto" ? `自動依當地時間（目前：${m.desc}），點擊可切換預覽` : `手動模式：${m.desc}，點擊可切換`;
+    }
+    if(skySel) skySel.value = skyMode;
+    window.dispatchEvent(new CustomEvent("sky-change", {detail:{sky:activeSky, mode:skyMode}}));
+    if(showMsg){
+      showToast(skyMode==="auto" ? `已切換：自動依當地時間（目前 ${m.label}）` : `已切換：${m.desc}`);
+    }
+  }
+  applySky(false);
+
+  if(skyBtn){
+    skyBtn.onclick = ()=>{
+      if(skyMode === "auto"){
+        // Immediately step to the next distinct phase so first tap always shows a visible shift
+        const idx = SKY_ORDER.indexOf(activeSky);
+        skyMode = SKY_ORDER[(idx + 1) % SKY_ORDER.length];
+      } else {
+        const autoNow = resolveAutoSky();
+        const idx = SKY_ORDER.indexOf(skyMode);
+        const next = SKY_ORDER[(idx + 1) % SKY_ORDER.length];
+        // Complete the loop smoothly by returning to auto when reaching the current time's phase
+        skyMode = (next === autoNow) ? "auto" : next;
+      }
+      store.set("skyMode", skyMode);
+      applySky(true);
+    };
+  }
+  if(skySel){
+    skySel.onchange = ()=>{
+      skyMode = skySel.value;
+      store.set("skyMode", skyMode);
+      applySky(true);
+    };
+  }
+  setInterval(()=>{ if(skyMode==="auto" && resolveAutoSky()!==activeSky) applySky(false); }, 300000);
+  document.addEventListener("visibilitychange", ()=>{
+    if(!document.hidden && skyMode==="auto" && resolveAutoSky()!==activeSky) applySky(false);
+  });
 
   /* View Mode (Card vs Compact List) */
   const vGrid=document.getElementById("vGrid"), vList=document.getElementById("vList");
@@ -1318,6 +1799,216 @@ document.addEventListener("click", e=>{
 </script>
 
 <script>
+// 1. Starry Sky & Crescent Moon Renderer (active in Starry Night & faint pre-dawn twilight)
+(function(){
+  const mainCv = document.getElementById("starCanvas");
+  const heroCv = document.getElementById("heroStars");
+  if(!mainCv && !heroCv) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const mCtx = mainCv ? mainCv.getContext("2d") : null;
+  const hCtx = heroCv ? heroCv.getContext("2d") : null;
+
+  const COLORS = [
+    [255,255,255],
+    [206,232,255],
+    [186,216,255],
+    [255,244,218]
+  ];
+  let mW=0, mH=0, hW=0, hH=0;
+  let mainStars=[], heroStars=[], meteor=null, meteorCd=240;
+  let rafId=null, activeSky=document.documentElement.dataset.sky||"day";
+
+  function buildStars(count, w, h, maxYRatio){
+    const arr=[];
+    for(let i=0;i<count;i++){
+      const bright = i < Math.ceil(count * 0.14);
+      arr.push({
+        x: Math.random() * w,
+        y: Math.pow(Math.random(), 1.25) * h * maxYRatio,
+        r: bright ? (1.2 + Math.random() * 1.1) : (0.55 + Math.random() * 0.95),
+        c: COLORS[Math.floor(Math.random() * COLORS.length)],
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.012 + Math.random() * 0.024,
+        baseA: bright ? (0.68 + Math.random() * 0.28) : (0.34 + Math.random() * 0.44),
+        cross: bright
+      });
+    }
+    return arr;
+  }
+
+  function resize(){
+    if(mainCv && mCtx){
+      mW = window.innerWidth; mH = window.innerHeight;
+      mainCv.width = mW * dpr; mainCv.height = mH * dpr;
+      mCtx.setTransform(dpr,0,0,dpr,0,0);
+      mainStars = buildStars(Math.min(110, Math.max(68, Math.floor(mW / 10))), mW, mH, 0.72);
+    }
+    if(heroCv && hCtx){
+      const rect = heroCv.parentElement.getBoundingClientRect();
+      hW = Math.max(300, Math.round(rect.width));
+      hH = Math.max(80, Math.round(rect.height));
+      heroCv.width = hW * dpr; heroCv.height = hH * dpr;
+      hCtx.setTransform(dpr,0,0,dpr,0,0);
+      heroStars = buildStars(44, hW, hH, 0.64);
+    }
+    drawFrame(true);
+  }
+
+  function drawMoon(ctx, x, y, r, isHero){
+    ctx.save();
+    const glow = ctx.createRadialGradient(x, y, r*0.3, x, y, r*4.6);
+    glow.addColorStop(0, isHero ? "rgba(224,242,255,0.44)" : "rgba(196,228,255,0.22)");
+    glow.addColorStop(0.45, isHero ? "rgba(148,196,255,0.14)" : "rgba(128,178,248,0.07)");
+    glow.addColorStop(1, "rgba(128,178,248,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(x, y, r*4.6, 0, Math.PI*2);
+    ctx.fill();
+
+    // Crisp luminous crescent moon with zero halo cutout
+    ctx.translate(x, y);
+    ctx.rotate(-0.32);
+    ctx.beginPath();
+    ctx.arc(0, 0, r, -Math.PI * 0.48, Math.PI * 0.48, true);
+    ctx.quadraticCurveTo(-r * 0.24, 0, Math.cos(-Math.PI * 0.48) * r, Math.sin(-Math.PI * 0.48) * r);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(248,252,255,0.96)";
+    ctx.shadowColor = "rgba(210,236,255,0.75)";
+    ctx.shadowBlur = isHero ? 8 : 10;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawStarField(ctx, stars, w, h, isDawn, isHero){
+    ctx.clearRect(0, 0, w, h);
+    if(!isDawn && !isHero){
+      // Soft diagonal Milky Way stardust band
+      ctx.save();
+      ctx.translate(w*0.52, h*0.24);
+      ctx.rotate(-0.24);
+      const mw = ctx.createRadialGradient(0, 0, 10, 0, 0, Math.max(w, h)*0.48);
+      mw.addColorStop(0, "rgba(150,194,255,0.11)");
+      mw.addColorStop(0.5, "rgba(122,162,238,0.045)");
+      mw.addColorStop(1, "rgba(122,162,238,0)");
+      ctx.scale(1.6, 0.42);
+      ctx.fillStyle = mw;
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(w, h)*0.48, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const limit = isDawn ? Math.floor(stars.length * 0.28) : stars.length;
+    for(let i=0;i<limit;i++){
+      const s = stars[i];
+      if(!reduced) s.phase += s.speed;
+      const tw = 0.65 + 0.35 * Math.sin(s.phase);
+      const fadeY = 1 - Math.max(0, (s.y / (h * (isHero ? 0.68 : 0.76)) - 0.55) / 0.45);
+      const a = Math.max(0, Math.min(1, s.baseA * tw * fadeY * (isDawn ? 0.72 : 1)));
+      if(a < 0.04) continue;
+      const [cr,cg,cb] = s.c;
+      ctx.fillStyle = `rgba(${cr},${cg},${cb},${a.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fill();
+      if(s.cross && a > 0.45){
+        const sp = s.r * 3.4;
+        ctx.strokeStyle = `rgba(${cr},${cg},${cb},${(a*0.55).toFixed(2)})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(s.x - sp, s.y); ctx.lineTo(s.x + sp, s.y);
+        ctx.moveTo(s.x, s.y - sp); ctx.lineTo(s.x, s.y + sp);
+        ctx.stroke();
+      }
+    }
+
+    // Crescent moon in Starry Night
+    if(!isDawn){
+      if(isHero) drawMoon(ctx, w * 0.87, Math.max(24, h * 0.27), Math.min(13, Math.max(9, h * 0.095)), true);
+      else drawMoon(ctx, w * 0.86, Math.min(220, h * 0.16), 16, false);
+    }
+
+    // Occasional gentle slow shooting star on main night sky
+    if(!isDawn && !isHero && !reduced){
+      if(!meteor){
+        meteorCd--;
+        if(meteorCd <= 0){
+          meteor = {
+            x: w * (0.28 + Math.random() * 0.56),
+            y: h * (0.04 + Math.random() * 0.18),
+            vx: -4.2 - Math.random() * 2.4,
+            vy: 1.5 + Math.random() * 1.1,
+            life: 0,
+            maxLife: 38 + Math.floor(Math.random() * 18)
+          };
+          meteorCd = 480 + Math.floor(Math.random() * 480);
+        }
+      } else {
+        meteor.x += meteor.vx;
+        meteor.y += meteor.vy;
+        meteor.life++;
+        const p = meteor.life / meteor.maxLife;
+        const ma = Math.sin(p * Math.PI) * 0.88;
+        const tx = meteor.x - meteor.vx * 11;
+        const ty = meteor.y - meteor.vy * 11;
+        const g = ctx.createLinearGradient(meteor.x, meteor.y, tx, ty);
+        g.addColorStop(0, `rgba(236,246,255,${ma.toFixed(2)})`);
+        g.addColorStop(0.35, `rgba(176,218,255,${(ma*0.48).toFixed(2)})`);
+        g.addColorStop(1, "rgba(176,218,255,0)");
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(meteor.x, meteor.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        if(meteor.life >= meteor.maxLife) meteor = null;
+      }
+    }
+  }
+
+  function drawFrame(force){
+    const isNight = activeSky === "night";
+    const isDawn = activeSky === "dawn";
+    if(!isNight && !isDawn){
+      if(force){
+        if(mCtx) mCtx.clearRect(0,0,mW,mH);
+        if(hCtx) hCtx.clearRect(0,0,hW,hH);
+      }
+      return;
+    }
+    if(mCtx) drawStarField(mCtx, mainStars, mW, mH, isDawn, false);
+    if(hCtx) drawStarField(hCtx, heroStars, hW, hH, isDawn, true);
+  }
+
+  function tick(){
+    rafId = null;
+    if(document.hidden || document.body.classList.contains("calm")) return;
+    if(activeSky !== "night" && activeSky !== "dawn") return;
+    drawFrame(false);
+    if(!reduced) rafId = requestAnimationFrame(tick);
+  }
+
+  function sync(){
+    activeSky = document.documentElement.dataset.sky || "day";
+    if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+    if((activeSky === "night" || activeSky === "dawn") && !document.body.classList.contains("calm")){
+      drawFrame(true);
+      if(!reduced && !document.hidden) rafId = requestAnimationFrame(tick);
+    } else {
+      drawFrame(true);
+    }
+  }
+
+  resize();
+  sync();
+  window.addEventListener("resize", resize);
+  window.addEventListener("sky-change", sync);
+  document.addEventListener("visibilitychange", sync);
+})();
+
+// 2. Serene Light-Adaptive Snowfall & Snow-Piles
 (function(){
   if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = document.getElementById("snowCanvas");
@@ -1326,6 +2017,34 @@ document.addEventListener("click", e=>{
   let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
   const BIN = 4;
   let ground = [], ledges = [], flakes = [];
+
+  /* Subtle atmospheric light palettes reflected on snowflakes & snow-piles */
+  const SNOW_PALETTES = {
+    day: {
+      colors: ["255,255,255", "242,250,255", "255,255,255"],
+      glow: null, glowBlur: 0, coreDot: null,
+      pileLedge: "rgba(255,255,255,0.88)", pileGround: "rgba(255,255,255,0.92)"
+    },
+    dawn: {
+      colors: ["255,244,240", "255,228,212", "252,238,248"],
+      glow: "rgba(255,196,174,0.42)", glowBlur: 3.5, coreDot: "rgba(255,248,238,0.85)",
+      pileLedge: "rgba(255,244,240,0.86)", pileGround: "rgba(255,242,236,0.90)"
+    },
+    dusk: {
+      colors: ["255,230,196", "255,208,176", "255,240,220"],
+      glow: "rgba(255,168,104,0.52)", glowBlur: 4.5, coreDot: "rgba(255,236,196,0.9)",
+      pileLedge: "rgba(255,232,210,0.82)", pileGround: "rgba(255,228,204,0.86)"
+    },
+    night: {
+      colors: ["214,236,255", "178,216,255", "242,248,255"],
+      glow: "rgba(148,210,255,0.68)", glowBlur: 5.5, coreDot: "rgba(244,250,255,0.96)",
+      pileLedge: "rgba(196,222,254,0.72)", pileGround: "rgba(186,214,250,0.78)"
+    }
+  };
+  let curPal = SNOW_PALETTES[document.documentElement.dataset.sky] || SNOW_PALETTES.day;
+  window.addEventListener("sky-change", () => {
+    curPal = SNOW_PALETTES[document.documentElement.dataset.sky] || SNOW_PALETTES.day;
+  });
 
   function scanLedges(){
     const els = document.querySelectorAll(".card, .search, #q");
@@ -1361,7 +2080,8 @@ document.addEventListener("click", e=>{
       twinklePhase: Math.random() * Math.PI * 2,
       twinkleSpeed: 0.015 + Math.random() * 0.02,
       baseAlpha: 0.52 + Math.random() * 0.36,
-      detailed: r > 6.2
+      detailed: r > 6.2,
+      tintIdx: Math.floor(Math.random() * 3)
     };
   }
 
@@ -1373,10 +2093,16 @@ document.addEventListener("click", e=>{
   }
 
   function drawSnowflake(f, alpha){
+    const pal = curPal;
+    const rgb = pal.colors[f.tintIdx] || pal.colors[0];
     ctx.save();
     ctx.translate(f.x, f.y);
     ctx.rotate(f.rot);
-    ctx.strokeStyle = "rgba(255,255,255," + alpha.toFixed(2) + ")";
+    if(f.detailed && pal.glow){
+      ctx.shadowColor = pal.glow;
+      ctx.shadowBlur = pal.glowBlur;
+    }
+    ctx.strokeStyle = "rgba(" + rgb + "," + alpha.toFixed(2) + ")";
     ctx.lineCap = "round";
     ctx.lineWidth = f.detailed ? 1.25 : 1.0;
     const r = f.r;
@@ -1396,6 +2122,13 @@ document.addEventListener("click", e=>{
       }
     }
     ctx.stroke();
+    if(f.detailed && pal.coreDot && alpha > 0.55){
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = pal.coreDot;
+      ctx.beginPath();
+      ctx.arc(0, 0, 1.15, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
   }
 
@@ -1424,7 +2157,7 @@ document.addEventListener("click", e=>{
     }
     ctx.lineTo(x0 + (arr.length - 1) * BIN, yBase);
     ctx.closePath();
-    ctx.fillStyle = invert ? "rgba(255,255,255,0.88)" : "rgba(255,255,255,0.92)";
+    ctx.fillStyle = invert ? curPal.pileLedge : curPal.pileGround;
     ctx.fill();
   }
 
