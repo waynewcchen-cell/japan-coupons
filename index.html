@@ -171,18 +171,18 @@ section h2 .n{color:var(--blue);background:var(--blue-soft);font-weight:700;font
 .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .card .thumb .pill-tag{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;background:rgba(18,26,38,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .card .thumb .count2{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(18,26,38,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
-.card .cover{position:relative;width:100%;height:104px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.72);background:rgba(247,244,239,.6);display:flex;align-items:center;gap:11px;padding:10px 46px 10px 12px}
-.card .cover img.cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:.9}
-.card .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.46) 52%,rgba(255,255,255,.04) 100%);pointer-events:none}
-.brand-tile{position:relative;z-index:2;width:54px;height:54px;flex:none;border-radius:14px;background:#fff;padding:5px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.95);box-shadow:0 4px 12px rgba(20,34,58,.15),0 1px 3px rgba(0,0,0,.08);overflow:hidden}
-.brand-tile img{width:100%;height:100%;object-fit:contain;display:block}
-.brand-sign{position:relative;z-index:2;width:54px;height:54px;flex:none;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px 4px;font-weight:900;line-height:1.08;letter-spacing:.02em;border:1.5px solid rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(20,34,58,.18);overflow:hidden;user-select:none}
-.brand-sign .bs-main{font-size:14px;word-break:keep-all}
-.brand-sign .bs-main.sm{font-size:11px;letter-spacing:0}
-.brand-sign .bs-sub{font-size:8px;font-weight:700;opacity:.88;margin-top:2px;letter-spacing:.04em;white-space:nowrap}
-.card .cover .cov-meta{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px;align-items:flex-start;min-width:0}
-.card .cover .cov-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(24,46,78,.1)}
-.card .cover .cov-cat{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:1.5px 8px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card .cover{position:relative;width:100%;height:146px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.58);display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 48px 26px 16px;user-select:none}
+.card .cover::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 90% at 24% 18%,rgba(255,255,255,.28) 0%,rgba(255,255,255,.04) 55%,transparent 80%),linear-gradient(135deg,rgba(255,255,255,.22) 0%,transparent 48%,rgba(0,0,0,.08) 100%)}
+.card .cover.is-sign{flex-direction:column;gap:4px;text-align:center;padding:16px 46px 26px 18px}
+.card .cover.is-sign::after{content:"";position:absolute;inset:9px;border-radius:10px;border:1px solid rgba(255,255,255,.26);pointer-events:none}
+.cov-logo{position:relative;z-index:2;width:74px;height:74px;flex:none;border-radius:18px;background:#fff;padding:7px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,23,42,.18),0 1px 4px rgba(0,0,0,.1);overflow:hidden}
+.cov-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.cov-txt{position:relative;z-index:2;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cov-title{font-size:21px;font-weight:900;line-height:1.15;letter-spacing:.03em;text-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card .cover.is-sign .cov-title{font-size:28px;letter-spacing:.08em;text-shadow:0 2px 10px rgba(0,0,0,.24)}
+.card .cover.is-sign .cov-title.sm{font-size:22px;letter-spacing:.04em}
+.cov-sub{font-size:11.5px;font-weight:800;letter-spacing:.08em;opacity:.84;line-height:1.2}
+.card .cover .pill-tag{position:absolute;left:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;background:rgba(18,26,38,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:10.5px;font-weight:700;padding:2.5px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.16)}
 
 .star{position:absolute;top:7px;right:7px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.92);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(238,246,255,.78));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1.5px 1px #fff,0 3px 10px rgba(24,48,80,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#988f85;padding:0;transition:transform .14s,color .14s,box-shadow .14s}
 .star:active{transform:scale(.88)}
@@ -213,10 +213,12 @@ dd{margin:0;white-space:pre-line;color:var(--ink-2)}
 /* Compact List View */
 .grid.list-mode{grid-template-columns:1fr;gap:8px}
 .grid.list-mode .card{flex-direction:row;align-items:center;padding:10px 48px 10px 12px;gap:12px;border-radius:14px}
-.grid.list-mode .card .thumb,.grid.list-mode .card .cover{width:64px;height:64px;flex:none;border-radius:12px;border:1px solid var(--line);padding:0;justify-content:center;gap:0}
-.grid.list-mode .card .cover img.cover-art{opacity:.18}
-.grid.list-mode .card .cover .brand-tile,.grid.list-mode .card .cover .brand-sign{width:54px;height:54px;border-radius:11px;box-shadow:none}
-.grid.list-mode .card .thumb .pill-tag,.grid.list-mode .card .thumb .count2,.grid.list-mode .card .cover .cov-meta,.grid.list-mode .card .cover::after{display:none}
+.grid.list-mode .card .thumb,.grid.list-mode .card .cover{width:64px;height:64px;flex:none;border-radius:12px;border:1px solid var(--line);padding:4px;justify-content:center;gap:0}
+.grid.list-mode .card .cover .cov-logo{width:50px;height:50px;border-radius:10px;padding:4px;box-shadow:none}
+.grid.list-mode .card .cover.has-logo .cov-txt,.grid.list-mode .card .cover .cov-sub,.grid.list-mode .card .cover .pill-tag,.grid.list-mode .card .cover.is-sign::after{display:none}
+.grid.list-mode .card .cover.is-sign .cov-title{font-size:13.5px;letter-spacing:0;text-align:center}
+.grid.list-mode .card .cover.is-sign .cov-title.sm{font-size:11px}
+.grid.list-mode .card .thumb .pill-tag,.grid.list-mode .card .thumb .count2{display:none}
 .grid.list-mode .card .body{padding:0;gap:3px;min-width:0}
 .grid.list-mode .card .row1{flex-direction:row;align-items:center;gap:6px}
 .grid.list-mode .card .name{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -264,13 +266,13 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
 .vbar button.vused.on{background:var(--green-soft);border-color:var(--green);color:var(--green)}
 .vscroll{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px}
 .vmeta{max-width:680px;margin:0 auto 14px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.vmeta-cover{position:relative;height:112px;overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px;padding:12px 16px}
-.vmeta-cover img.cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
-.vmeta-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,253,250,.92) 0%,rgba(255,253,250,.52) 58%,rgba(255,253,250,0) 100%)}
-.vmeta-cover .brand-tile,.vmeta-cover .brand-sign{width:58px;height:58px;border-radius:15px}
-.vmeta-cover-in{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;min-width:0}
-.vmeta-cover-cat{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;align-self:flex-start;background:rgba(255,255,255,.94);border:1px solid var(--line)}
-.vmeta-cover-title{font-size:19px;font-weight:900;color:var(--ink);line-height:1.25}
+.vmeta-cover{position:relative;min-height:118px;overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:14px 18px}
+.vmeta-cover::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 90% at 22% 16%,rgba(255,255,255,.26) 0%,transparent 75%)}
+.vmeta-cover .cov-logo{width:66px;height:66px;border-radius:16px;padding:6px}
+.vmeta-cover-in{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;min-width:0}
+.vmeta-cover-cat{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;align-self:flex-start;background:rgba(15,23,42,.56);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vmeta-cover-title{font-size:20px;font-weight:900;line-height:1.22}
+.vmeta-cover-sub{font-size:11.5px;font-weight:700;letter-spacing:.08em;opacity:.85}
 .vmeta-body{padding:14px 16px;display:flex;flex-direction:column;gap:9px}
 .vmeta .vdeal{color:var(--red);font-weight:900;font-size:19px;line-height:1.3}
 .vactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -356,14 +358,15 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
   .card{border-radius:14px}
   .card .thumb{height:98px}
   .card .thumb .pill-tag,.card .thumb .count2{font-size:10px;padding:2px 6px;bottom:5px}
-  .card .cover{height:76px;padding:7px 40px 7px 9px;gap:8px}
-  .card .cover .brand-tile,.card .cover .brand-sign{width:44px;height:44px;border-radius:11px}
-  .card .cover .brand-tile{padding:4px}
-  .card .cover .brand-sign .bs-main{font-size:12px}
-  .card .cover .brand-sign .bs-main.sm{font-size:9.5px}
-  .card .cover .brand-sign .bs-sub{font-size:7px}
-  .card .cover .cov-badge{font-size:10px;padding:2px 6px}
-  .card .cover .cov-cat{display:none}
+  .card .cover{height:98px;padding:10px 36px 22px 10px;gap:8px}
+  .card .cover.is-sign{padding:10px 34px 22px 10px;gap:2px}
+  .card .cover.is-sign::after{inset:6px;border-radius:8px}
+  .cov-logo{width:48px;height:48px;border-radius:12px;padding:4px}
+  .cov-title{font-size:14px;letter-spacing:.01em}
+  .card .cover.is-sign .cov-title{font-size:19px;letter-spacing:.04em}
+  .card .cover.is-sign .cov-title.sm{font-size:15px;letter-spacing:.02em}
+  .cov-sub{font-size:9px;letter-spacing:.04em}
+  .card .cover .pill-tag{font-size:9.5px;padding:2px 6px;bottom:5px;left:6px}
   .star{top:5px;right:5px;width:34px;height:34px}
   .body{padding:9px 10px 10px;gap:4px}
   .row1{flex-direction:column;gap:4px}
@@ -759,30 +762,12 @@ html[data-sky="night"] .card .thumb{
   border-bottom-color:rgba(168,204,255,.2);
 }
 html[data-sky="night"] .card .cover{
-  background:rgba(12,22,42,.8);
-  border-bottom-color:rgba(168,204,255,.2);
+  border-bottom-color:rgba(168,214,236,.32);
+  filter:brightness(.94) contrast(1.04);
 }
-html[data-sky="night"] .card .cover img.cover-art{
-  opacity:.84;
-  filter:brightness(.82) contrast(1.08) saturate(.96);
-}
-html[data-sky="night"] .card .cover::after{
-  background:linear-gradient(90deg,rgba(13,22,42,.90) 0%,rgba(13,22,42,.52) 52%,rgba(13,22,42,.08) 100%);
-}
-html[data-sky="night"] .card .cover .cov-badge{
-  background:rgba(14,24,46,.84);
-  color:var(--ink);
-  border-color:rgba(176,214,255,.32);
-  box-shadow:inset 0 1px 0 rgba(210,234,255,.2),0 2px 8px rgba(0,0,0,.32);
-}
-html[data-sky="night"] .brand-tile{
+html[data-sky="night"] .cov-logo{
   background:#fff;
-  border-color:rgba(206,232,255,.65);
-  box-shadow:0 4px 16px rgba(0,0,0,.46),0 0 0 1px rgba(176,214,255,.22);
-}
-html[data-sky="night"] .brand-sign{
-  border-color:rgba(210,234,255,.42);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 16px rgba(0,0,0,.48);
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
 }
 html[data-sky="night"] .star{
   background:linear-gradient(145deg,rgba(28,45,80,.92),rgba(15,26,50,.84));
@@ -836,10 +821,7 @@ html[data-sky="night"] .vbar{background:rgba(12,22,42,.96)}
 html[data-sky="night"] .vbar button{background:#152442;color:var(--ink);border-color:rgba(168,204,255,.25)}
 html[data-sky="night"] .vbar button.vicon{color:#9ab0d4}
 html[data-sky="night"] .vmeta{background:#111d36;border-color:rgba(184,228,244,.32)}
-html[data-sky="night"] .vmeta-cover::after{
-  background:linear-gradient(90deg,rgba(17,29,54,.94) 0%,rgba(17,29,54,.58) 58%,rgba(17,29,54,.08) 100%);
-}
-html[data-sky="night"] .vmeta-cover-cat{background:rgba(12,22,42,.90)}
+html[data-sky="night"] .vmeta-cover{filter:brightness(.94) contrast(1.04)}
 html[data-sky="night"] .vmeta .code-pill{background:rgba(255,255,255,.72);border-color:rgba(14,54,84,.30);color:#0b1f33}
 html[data-sky="night"] .vmeta .code-pill code{color:#0b1f33}
 html[data-sky="night"] .vmeta .code-pill button{background:#0b1f33;color:#fff}
@@ -1538,94 +1520,135 @@ html[data-sky="night"] #installClose{color:#4b5e80}
   }
   function catMeta(c){ return CAT_META[c.cat] || CAT_META["其他・線上"]; }
 
-  /* Verified Local Official Brand Logos (41 PNGs in img/logos/, 190KB total, offline-ready) */
+  /* Verified Local Official Brand Logos -> Full-Bleed Storefront Signboard Banners */
   const BRAND_LOGO = {
-    takashimaya:"takashimaya.png", mitsui:"mitsui.png", "tiat-haneda":"tiat-haneda.png",
-    aeon:"aeon_mall.png", aeon_mall:"aeon_mall.png", wamazing:"wamazing.png",
-    donki:"donki.png", joshin:"joshin.png", fukutaro:"fukutaro.png",
-    daikoku:"daikoku.png", sanrio:"sanrio.png", "kkday-linshibi":"kkday-linshibi.png",
-    bounce:"bounce.png", miyoko:"miyoko.png", bankenya:"bankenya.png",
-    hankyu:"hankyu.png", meitetsu:"meitetsu.png", nambaparks:"nambaparks.png",
-    premium_outlets:"premium_outlets.png", kix_df:"kix_df.png", fasola:"fasola.png",
-    tokyu_dept:"tokyu_dept.png", tomods:"tomods.png", papasu:"papasu.png",
-    tokyo_tower:"tokyo_tower.png", sapporo_select:"sapporo_select.png", rokkasen:"rokkasen.png",
-    seijo_laqua:"seijo_laqua.png", spa_laqua:"spa_laqua.png", ozio_sundrug:"ozio_sundrug.png",
-    ysroad:"ysroad.png", madarao_wamazing:"madarao_wamazing.png", tangram_wamazing:"tangram_wamazing.png",
-    matsuya_ginza:"matsuya_ginza.png", oioi_0101:"oioi_0101.png", parco_jp:"parco_jp.png",
-    abcmart_jp:"abcmart_jp.png", taxfree_2026_guide:"taxfree_2026_guide.png", seiyu_sunshine:"seiyu_sunshine.png",
-    yabaton_ginza:"yabaton_ginza.png", ginza_shabutsu:"ginza_shabutsu.png", keisei_skyliner:"keisei_skyliner.png"
+    tokyu_dept:       ["tokyu_dept.png",       "東急百貨店",   "TOKYU DEPT.",     "linear-gradient(135deg,#f7f9fc,#e3e9f2)", "#182232"],
+    matsuya_ginza:    ["matsuya_ginza.png",    "松屋銀座",     "MATSUYA GINZA",   "linear-gradient(135deg,#faf8f4,#ebe4d8)", "#1e1b18"],
+    takashimaya:      ["takashimaya.png",      "高島屋",       "TAKASHIMAYA",     "linear-gradient(135deg,#fdf4f6,#f5dce2)", "#8e1526"],
+    oioi_0101:        ["oioi_0101.png",        "丸井百貨",     "0101 OIOI",       "linear-gradient(135deg,#4f5a53,#333c36)", "#ffffff"],
+    parco_jp:         ["parco_jp.png",         "PARCO",       "パルコ",           "linear-gradient(135deg,#f8f9fb,#e4e8f0)", "#151922"],
+    mitsui:           ["mitsui.png",           "三井 Outlet",  "LaLaport",        "linear-gradient(135deg,#eaf2fb,#d2e4f8)", "#113a6e"],
+    hankyu:           ["hankyu.png",           "阪急・阪神",   "HANKYU HANSHIN",  "linear-gradient(135deg,#ede8f8,#d8cef0)", "#482e78"],
+    meitetsu:         ["meitetsu.png",         "名鐵百貨",     "MEITETSU",        "linear-gradient(135deg,#e8f5f3,#cdeae4)", "#0b524a"],
+    nambaparks:       ["nambaparks.png",       "難波 PARKS",   "NAMBA CITY",      "linear-gradient(135deg,#0277bd,#014f86)", "#ffffff"],
+    premium_outlets:  ["premium_outlets.png",  "PREMIUM",     "OUTLETS JAPAN",   "linear-gradient(135deg,#f4f6f9,#dfe5ee)", "#1c2838"],
+    aeon:             ["aeon_mall.png",        "永旺 AEON",    "AEON RETAIL",     "linear-gradient(135deg,#b50072,#860053)", "#ffffff"],
+    aeon_mall:        ["aeon_mall.png",        "AEON MALL",   "永旺夢樂城",       "linear-gradient(135deg,#b50072,#860053)", "#ffffff"],
+    donki:            ["donki.png",            "唐吉訶德",     "DON QUIJOTE",     "linear-gradient(135deg,#ffd900,#f5b800)", "#0e225c"],
+    wamazing:         ["wamazing.png",         "完美行免稅",   "WAmazing",        "linear-gradient(135deg,#e31b6d,#b01053)", "#ffffff"],
+    fasola:           ["fasola.png",           "Fa-So-La",    "NARITA DUTY FREE","linear-gradient(135deg,#fff0f2,#ffdce2)", "#b81d38"],
+    "tiat-haneda":    ["tiat-haneda.png",      "羽田免稅店",   "TIAT DUTY FREE",  "linear-gradient(135deg,#15284c,#0c1a36)", "#ffffff"],
+    kix_df:           ["kix_df.png",           "KIX 免稅店",   "KANSAI AIRPORT",  "linear-gradient(135deg,#0c4a7a,#082f52)", "#ffffff"],
+    joshin:           ["joshin.png",           "上新電機",     "Joshin",          "linear-gradient(135deg,#e60012,#b3000d)", "#ffffff"],
+    daikoku:          ["daikoku.png",          "大國藥妝",     "DAIKOKU DRUG",    "linear-gradient(135deg,#002496,#001660)", "#ffffff"],
+    fukutaro:         ["fukutaro.png",         "福太郎藥妝",   "FUKUTARO",        "linear-gradient(135deg,#e6f0fc,#cce0f8)", "#0e3a78"],
+    tomods:           ["tomods.png",           "Tomod's",     "トモズ藥妝",       "linear-gradient(135deg,#173f47,#0e2930)", "#ffffff"],
+    papasu:           ["papasu.png",           "Drug PAPASU", "マツキヨ系藥妝",   "linear-gradient(135deg,#fef9e6,#f9ecc0)", "#1c2430"],
+    ozio_sundrug:     ["ozio_sundrug.png",     "OZIO 蜂王乳",  "SUNDRUG 限定",     "linear-gradient(135deg,#e5587a,#c2385b)", "#ffffff"],
+    abcmart_jp:       ["abcmart_jp.png",       "ABC-MART",    "GRAND STAGE",     "linear-gradient(135deg,#f8d408,#e5bc00)", "#b50c12"],
+    ysroad:           ["ysroad.png",           "Y's Road",    "單車專門店",       "linear-gradient(135deg,#003796,#002266)", "#ffffff"],
+    sanrio:           ["sanrio.png",           "三麗鷗",       "SANRIO SHOP",     "linear-gradient(135deg,#fff0f4,#ffd8e2)", "#be123c"],
+    tokyo_tower:      ["tokyo_tower.png",      "東京鐵塔",     "TOKYO TOWER",     "linear-gradient(135deg,#ebf4fc,#d2e6f9)", "#b91c1c"],
+    sapporo_select:   ["sapporo_select.png",   "札幌電視塔",   "SAPPORO SELECT",  "linear-gradient(135deg,#ebf6f2,#d0ece2)", "#0f5132"],
+    seijo_laqua:      ["seijo_laqua.png",      "成城石井",     "SUPERMARKET",     "linear-gradient(135deg,#9c1546,#6e0c30)", "#ffffff"],
+    seiyu_sunshine:   ["seiyu_sunshine.png",   "西友超市",     "SEIYU SUNSHINE",  "linear-gradient(135deg,#dc1420,#a60b14)", "#ffffff"],
+    spa_laqua:        ["spa_laqua.png",        "Spa LaQua",   "TOKYO DOME CITY", "linear-gradient(135deg,#f0f6fc,#dceaf8)", "#143054"],
+    rokkasen:         ["rokkasen.png",         "燒肉亭 六歌仙","ROKKASEN",        "linear-gradient(135deg,#2e1416,#19090a)", "#fde6c4"],
+    yabaton_ginza:    ["yabaton_ginza.png",    "矢場とん",     "名古屋味噌豬排",   "linear-gradient(135deg,#c8161d,#940d12)", "#fff7d6"],
+    ginza_shabutsu:   ["ginza_shabutsu.png",   "銀座 しゃぶ通","GINZA SHABU-TSU", "linear-gradient(135deg,#d6dfe8,#bac7d6)", "#132030"],
+    madarao_wamazing: ["madarao_wamazing.png", "斑尾高原",     "MADARAO SKI",     "linear-gradient(135deg,#e4f2fc,#c4e2f8)", "#0d4478"],
+    tangram_wamazing: ["tangram_wamazing.png", "Tangram 斑尾", "TOKYU RESORT",    "linear-gradient(135deg,#1b3b7a,#0f2450)", "#ffffff"],
+    keisei_skyliner:  ["keisei_skyliner.png",  "Skyliner",    "京成電鐵特快",     "linear-gradient(135deg,#122d6e,#0b1c48)", "#ffffff"],
+    "kkday-linshibi": ["kkday-linshibi.png",   "KKday",       "林氏璧讀者碼",     "linear-gradient(135deg,#26b9c8,#158fa0)", "#ffffff"],
+    bounce:           ["bounce.png",           "Bounce",      "行李寄放",         "linear-gradient(135deg,#3b4ce2,#2633b8)", "#ffffff"],
+    miyoko:           ["miyoko.png",           "美黛子包車",   "MIYOKO JAPAN",    "linear-gradient(135deg,#fcebf0,#f6d2de)", "#881337"],
+    bankenya:         ["bankenya.png",         "萬軒屋",       "BANKENYA",        "linear-gradient(135deg,#27272a,#141416)", "#f4f4f5"],
+    taxfree_2026_guide:["taxfree_2026_guide.png","2026 退稅新制","Visit Japan Web","linear-gradient(135deg,#eaf2fd,#cfe2fb)", "#103b82"]
   };
 
-  /* Bespoke Japanese Storefront Signboards / Noren Emblems for specialty stores & guides */
+  /* Bespoke Full-Bleed Japanese Storefront Signboards / Noren Banners */
   const BRAND_SIGN = {
-    mistore:             ["三越", "ISETAN", "linear-gradient(145deg,#8f1d2c,#5e101c)", "#fce7c8"],
-    laox:                ["LAOX", "樂購仕", "linear-gradient(145deg,#c9182b,#8a0f1d)", "#ffffff"],
-    jins:                ["JINS", "EYEWEAR", "linear-gradient(145deg,#18181b,#323238)", "#ffffff"],
-    golf5:               ["GOLF5", "ALPEN", "linear-gradient(145deg,#14532d,#1e7a44)", "#fde047"],
-    mega_sports:         ["MEGA", "SPORTS", "linear-gradient(145deg,#1e3a8a,#2563eb)", "#ffffff"],
+    mistore:             ["三越伊勢丹", "MITSUKOSHI ISETAN", "linear-gradient(145deg,#8f1d2c,#5a0f1a)", "#fce7c8"],
+    laox:                ["LAOX", "樂購仕免稅店", "linear-gradient(145deg,#c9182b,#8a0f1d)", "#ffffff"],
+    jins:                ["JINS", "EYEWEAR JAPAN", "linear-gradient(145deg,#18181b,#2e2e36)", "#ffffff"],
+    golf5:               ["GOLF5", "ALPEN GROUP", "linear-gradient(145deg,#14532d,#1e7a44)", "#fde047"],
+    mega_sports:         ["MEGA SPORTS", "AEON MALL", "linear-gradient(145deg,#1e3a8a,#2563eb)", "#ffffff"],
     "nippon-rentacar":   ["NIPPON", "RENT-A-CAR", "linear-gradient(145deg,#dc2626,#991b1b)", "#ffffff"],
-    jr_rentacar:         ["JR租車", "EKIREN", "linear-gradient(145deg,#15803d,#166534)", "#ffffff"],
-    jdf_ginza:           ["JDF", "GINZA", "linear-gradient(145deg,#1e293b,#334155)", "#fde68a"],
-    fuk_df:              ["FUK", "DUTY FREE", "linear-gradient(145deg,#0369a1,#0c4a6e)", "#ffffff"],
-    soradonki_cts:       ["SORA", "DONKI", "linear-gradient(145deg,#facc15,#eab308)", "#1e3a8a"],
-    okinawa_dfs:         ["DFS", "OKINAWA", "linear-gradient(145deg,#991b1b,#450a0a)", "#fde68a"],
-    karuizawa_psp:       ["輕井澤", "PRINCE", "linear-gradient(145deg,#1e4d3b,#143528)", "#f3e8c8"],
-    card_perks_2027:     ["CUBE", "台灣信用卡", "linear-gradient(145deg,#0f3d7a,#1e5aa8)", "#fde68a"],
-    card_perks_sg_amex:  ["YouTrip", "SG / AMEX", "linear-gradient(145deg,#4c1d95,#0d9488)", "#ffffff"],
-    "handmade-ikebukuro":["HAND", "MADE", "linear-gradient(145deg,#be4b5c,#9d3646)", "#fff5f7"],
-    maruya_ginza:        ["丸屋", "MARUYA", "linear-gradient(145deg,#451a03,#78350f)", "#fde68a"],
-    matsunami_asakusa:   ["松浪", "人形町", "linear-gradient(145deg,#1e3a5f,#10233d)", "#f8fafc"],
-    tamatebako_shibuya:  ["玉手箱", "SHIBUYA", "linear-gradient(145deg,#9a3412,#7c2d12)", "#fef3c7"],
-    sunanoya_shinosaka:  ["壽司", "SUNANOYA", "linear-gradient(145deg,#1e293b,#0f172a)", "#f8fafc"],
-    gyubei_souan:        ["牛兵衛", "草庵", "linear-gradient(145deg,#7f1d1d,#450a0a)", "#fde68a"],
-    fujiyama_tokyo:      ["FUJI", "YAMA", "linear-gradient(145deg,#1d4ed8,#1e3a8a)", "#ffffff"],
-    uesugi_ginza:        ["上杉", "米澤牛", "linear-gradient(145deg,#292524,#1c1917)", "#f5c56b"],
-    ginza_shikai:        ["四海", "GINZA", "linear-gradient(145deg,#0f4c81,#0a3154)", "#e0f2fe"],
-    asakusa_kotaro:      ["孝太郎", "淺草和牛", "linear-gradient(145deg,#7c2d12,#431407)", "#ffedd5"],
-    isshin_tansuke_meguro:["たん助", "牛舌專門", "linear-gradient(145deg,#991b1b,#7f1d1d)", "#fef08a"],
-    yakiniku_oboro_kichijoji:["燒肉朧", "OBORO", "linear-gradient(145deg,#312e81,#1e1b4b)", "#e0e7ff"],
-    sumibi_takumi:       ["たくみ", "石垣牛", "linear-gradient(145deg,#571c1c,#2c0d0d)", "#fcd34d"],
-    hanasato_roppongi:   ["花鄉", "六本木", "linear-gradient(145deg,#831843,#500724)", "#fce7f3"],
-    kuroshiro_takadanobaba:["くろしろ", "角煮丼", "linear-gradient(145deg,#18181b,#27272a)", "#f4f4f5"],
-    shinjukutei_ramen:   ["新宿亭", "和牛拉麵", "linear-gradient(145deg,#b91c1c,#7f1d1d)", "#fef9c3"],
-    ginza_happo_shinjuku:["八芳", "海鮮Buffet", "linear-gradient(145deg,#0f766e,#115e59)", "#ccfbf1"],
-    shingari_asakusa:    ["玄蕎麥", "SHINGARI", "linear-gradient(145deg,#3f3f46,#18181b)", "#f5e6c8"],
-    ushihachi_ueno:      ["牛八極", "USHIHACHI", "linear-gradient(145deg,#1c1917,#44403c)", "#fbbf24"],
-    kaiou_shibuya:       ["海王", "KAIOU", "linear-gradient(145deg,#0c4a6e,#082f49)", "#7dd3fc"],
-    tk_taverna_amico:    ["AMICO", "狸小路", "linear-gradient(145deg,#9a3412,#7c2d12)", "#ffedd5"],
-    tk_curry_shop_s:     ["エス", "湯咖哩", "linear-gradient(145deg,#b45309,#78350f)", "#fef3c7"],
-    tk_yakiniku_fam:     ["FAM", "札幌燒肉", "linear-gradient(145deg,#991b1b,#450a0a)", "#fee2e2"],
-    tk_dip_merry:        ["Dip&", "Merry", "linear-gradient(145deg,#be185d,#831843)", "#fce7f3"],
-    tk_meer_lounge:      ["MEER", "LOUNGE", "linear-gradient(145deg,#0e7490,#155e75)", "#cffafe"],
-    tk_lounge_valor:     ["VALOR", "札幌", "linear-gradient(145deg,#4c1d95,#2e1065)", "#ede9fe"],
-    tk_shichifukujin:    ["七福神", "魚串居酒屋", "linear-gradient(145deg,#b91c1c,#7f1d1d)", "#fef3c7"],
-    tk_gariya:           ["がりや", "北海魚串", "linear-gradient(145deg,#1e3a8a,#172554)", "#dbeafe"],
-    tk_kakikukeko:       ["牡蠣", "薄野", "linear-gradient(145deg,#115e59,#134e4a)", "#ccfbf1"],
-    tk_sushitatsu:       ["鮨竜", "狸小路", "linear-gradient(145deg,#1f2937,#111827)", "#fde68a"],
-    tk_irorian:          ["いろり", "海鮮居酒屋", "linear-gradient(145deg,#7c2d12,#431407)", "#ffedd5"],
-    tk_juppou:           ["十方", "夷第", "linear-gradient(145deg,#365314,#1a2e05)", "#ecfccb"]
+    jr_rentacar:         ["JR 租車", "JR RENT-A-CAR", "linear-gradient(145deg,#15803d,#166534)", "#ffffff"],
+    jdf_ginza:           ["JDF GINZA", "JAPAN DUTY FREE", "linear-gradient(145deg,#1e293b,#334155)", "#fde68a"],
+    fuk_df:              ["FUK 免稅", "FUKUOKA AIRPORT", "linear-gradient(145deg,#0369a1,#0c4a6e)", "#ffffff"],
+    soradonki_cts:       ["SORADONKI", "新千歲機場店", "linear-gradient(145deg,#facc15,#eab308)", "#142a66"],
+    okinawa_dfs:         ["DFS", "OKINAWA GALLERIA", "linear-gradient(145deg,#991b1b,#450a0a)", "#fde68a"],
+    karuizawa_psp:       ["輕井澤王子", "PRINCE SHOPPING PLAZA", "linear-gradient(145deg,#1e4d3b,#143528)", "#f3e8c8"],
+    card_perks_2027:     ["CUBE・台新", "台灣旅日信用卡總表", "linear-gradient(145deg,#0f3d7a,#1e5aa8)", "#fde68a"],
+    card_perks_sg_amex:  ["YouTrip・AE", "新加坡刷卡總表", "linear-gradient(145deg,#4c1d95,#0d9488)", "#ffffff"],
+    "handmade-ikebukuro":["HANDMADE", "GARDENS 池袋", "linear-gradient(145deg,#be4b5c,#9d3646)", "#fff5f7"],
+    maruya_ginza:        ["丸屋本店", "MARUYA 銀座鰻魚飯", "linear-gradient(145deg,#451a03,#78350f)", "#fde68a"],
+    matsunami_asakusa:   ["松浪", "人形町 70 年大阪燒", "linear-gradient(145deg,#1e3a5f,#10233d)", "#f8fafc"],
+    tamatebako_shibuya:  ["玉手箱", "澀谷海鮮濱燒 BBQ", "linear-gradient(145deg,#9a3412,#7c2d12)", "#fef3c7"],
+    sunanoya_shinosaka:  ["Sunanoya", "新大阪壽司居酒屋", "linear-gradient(145deg,#1e293b,#0f172a)", "#f8fafc"],
+    gyubei_souan:        ["牛兵衛 草庵", "GYUBEI SOUAN", "linear-gradient(145deg,#7f1d1d,#450a0a)", "#fde68a"],
+    fujiyama_tokyo:      ["FUJIYAMA", "TOKYO 新宿壽司螃蟹", "linear-gradient(145deg,#1d4ed8,#1e3a8a)", "#ffffff"],
+    uesugi_ginza:        ["米澤牛 上杉", "GINZA HONTEN", "linear-gradient(145deg,#292524,#1c1917)", "#f5c56b"],
+    ginza_shikai:        ["銀座四海", "帝王蟹＆和牛 BUFFET", "linear-gradient(145deg,#0f4c81,#0a3154)", "#e0f2fe"],
+    asakusa_kotaro:      ["淺草 孝太郎", "和牛壽喜燒", "linear-gradient(145deg,#7c2d12,#431407)", "#ffedd5"],
+    isshin_tansuke_meguro:["一心たん助", "目黑牛舌吃到飽", "linear-gradient(145deg,#991b1b,#7f1d1d)", "#fef08a"],
+    yakiniku_oboro_kichijoji:["燒肉 朧", "OBORO 吉祥寺", "linear-gradient(145deg,#312e81,#1e1b4b)", "#e0e7ff"],
+    sumibi_takumi:       ["炭火 たくみ", "東京石垣牛燒肉", "linear-gradient(145deg,#571c1c,#2c0d0d)", "#fcd34d"],
+    hanasato_roppongi:   ["花鄉 六本木", "日本料理・鐵板燒", "linear-gradient(145deg,#831843,#500724)", "#fce7f3"],
+    kuroshiro_takadanobaba:["くろしろ", "高田馬場 角煮丼屋", "linear-gradient(145deg,#18181b,#27272a)", "#f4f4f5"],
+    shinjukutei_ramen:   ["新宿亭", "A5 和牛拉麵", "linear-gradient(145deg,#b91c1c,#7f1d1d)", "#fef9c3"],
+    ginza_happo_shinjuku:["銀座八芳", "新宿海鮮自助餐", "linear-gradient(145deg,#0f766e,#115e59)", "#ccfbf1"],
+    shingari_asakusa:    ["玄蕎麥", "SHINGARI 淺草本店", "linear-gradient(145deg,#3f3f46,#18181b)", "#f5e6c8"],
+    ushihachi_ueno:      ["USHIHACHI 極", "上野和牛燒肉", "linear-gradient(145deg,#1c1917,#44403c)", "#fbbf24"],
+    kaiou_shibuya:       ["海王 KAIOU", "澀谷壽司天婦羅", "linear-gradient(145deg,#0c4a6e,#082f49)", "#7dd3fc"],
+    tk_taverna_amico:    ["AMICO", "札幌狸小路義式", "linear-gradient(145deg,#9a3412,#7c2d12)", "#ffedd5"],
+    tk_curry_shop_s:     ["CURRY エス", "札幌狸小路湯咖哩", "linear-gradient(145deg,#b45309,#78350f)", "#fef3c7"],
+    tk_yakiniku_fam:     ["焼肉 FAM", "札幌大通燒肉", "linear-gradient(145deg,#991b1b,#450a0a)", "#fee2e2"],
+    tk_dip_merry:        ["Dip & Merry", "札幌狸小路", "linear-gradient(145deg,#be185d,#831843)", "#fce7f3"],
+    tk_meer_lounge:      ["MEER LOUNGE", "札幌狸小路", "linear-gradient(145deg,#0e7490,#155e75)", "#cffafe"],
+    tk_lounge_valor:     ["Lounge Valor", "札幌狸小路", "linear-gradient(145deg,#4c1d95,#2e1065)", "#ede9fe"],
+    tk_shichifukujin:    ["七福神商店", "札幌魚串居酒屋", "linear-gradient(145deg,#b91c1c,#7f1d1d)", "#fef3c7"],
+    tk_gariya:           ["北海 がりや", "元祖北海魚串", "linear-gradient(145deg,#1e3a8a,#172554)", "#dbeafe"],
+    tk_kakikukeko:       ["牡蠣喰家来", "札幌薄野", "linear-gradient(145deg,#115e59,#134e4a)", "#ccfbf1"],
+    tk_sushitatsu:       ["鮨竜", "札幌狸小路壽司", "linear-gradient(145deg,#1f2937,#111827)", "#fde68a"],
+    tk_irorian:          ["いろりあん", "北海道海鮮居酒屋", "linear-gradient(145deg,#7c2d12,#431407)", "#ffedd5"],
+    tk_juppou:           ["十方夷第", "札幌居酒屋", "linear-gradient(145deg,#365314,#1a2e05)", "#ecfccb"]
   };
 
-  function brandBadge(c){
-    const logo = BRAND_LOGO[c.id];
-    if(logo) return `<div class="brand-tile"><img loading="lazy" decoding="async" src="img/logos/${logo}" alt="${esc(c.name)} LOGO"></div>`;
+  function getBrandVisual(c){
+    const lg = BRAND_LOGO[c.id];
+    if(lg) return {type:"logo", file:lg[0], title:lg[1], sub:lg[2], bg:lg[3], fg:lg[4]};
     const sg = BRAND_SIGN[c.id];
-    if(sg){
-      const [m, sub, bg, fg] = sg;
-      const sm = m.length >= 4 ? " sm" : "";
-      return `<div class="brand-sign" style="background:${bg};color:${fg}" aria-hidden="true"><span class="bs-main${sm}">${esc(m)}</span>${sub?`<span class="bs-sub">${esc(sub)}</span>`:""}</div>`;
-    }
-    const short = String(c.name||"").replace(/[（(].*$/,"").trim().slice(0,3);
+    if(sg) return {type:"sign", title:sg[0], sub:sg[1], bg:sg[2], fg:sg[3]};
+    const short = String(c.name||"").replace(/[（(].*$/,"").trim().slice(0,5);
     const cm = catMeta(c);
-    return `<div class="brand-sign" style="background:${cm.color};color:#fff" aria-hidden="true"><span class="bs-main">${esc(short)}</span></div>`;
+    return {type:"sign", title:short, sub:c.cat, bg:`linear-gradient(145deg,${cm.color},#1f2937)`, fg:"#fff"};
+  }
+
+  function brandCover(c){
+    const b = getBrandVisual(c);
+    const tag = `<span class="pill-tag">${c.link?I.globe+" 電子券":I.note+" 備忘卡"}</span>`;
+    if(b.type === "logo"){
+      return `<div class="cover has-logo" style="background:${b.bg};color:${b.fg}">
+        <div class="cov-logo"><img loading="lazy" decoding="async" src="img/logos/${b.file}" alt="${esc(c.name)} LOGO"></div>
+        <div class="cov-txt"><div class="cov-title">${esc(b.title)}</div><div class="cov-sub">${esc(b.sub)}</div></div>
+        ${tag}
+      </div>`;
+    }
+    const sm = b.title.length >= 6 ? " sm" : "";
+    return `<div class="cover is-sign" style="background:${b.bg};color:${b.fg}">
+      <div class="cov-txt"><div class="cov-title${sm}">${esc(b.title)}</div>${b.sub?`<div class="cov-sub">${esc(b.sub)}</div>`:""}</div>
+      ${tag}
+    </div>`;
   }
 
   function card(c, isNearMatch){
-    const s=c._s, isFav=favs.has(c.id), isUsed=useds.has(c.id), cm=catMeta(c);
+    const s=c._s, isFav=favs.has(c.id), isUsed=useds.has(c.id);
     const hl=extractHighlight(c.deal);
     const thumb = c.img.length
       ? `<div class="thumb"><img loading="lazy" decoding="async" src="img/${c.img[0]}" alt="${esc(c.name)} 優惠券"><span class="pill-tag">${I.qr} 離線券面</span>${c.img.length>1?`<span class="count2">${c.img.length} 頁</span>`:""}</div>`
-      : `<div class="cover"><img class="cover-art" loading="lazy" decoding="async" src="img/${cm.cover}" alt="">${brandBadge(c)}<div class="cov-meta"><span class="cov-badge">${c.link?I.globe+" 電子券":I.note+" 備忘卡"}</span><span class="cov-cat" style="background:${cm.bg};color:${cm.color}">${cm.icon} ${esc(c.cat)}</span></div></div>`;
+      : brandCover(c);
     return `<article tabindex="0" role="button" class="card ${s.k==="dead"?"dead":""} ${isFav?"isfav":""} ${isUsed?"isused":""}" data-id="${c.id}">
       <button class="star ${isFav?"on":""}" type="button" data-star="${c.id}" aria-label="${isFav?"取消最愛":"加入最愛"}">${isFav?I.starF:I.starO}</button>
       ${thumb}<div class="body">
@@ -1778,7 +1801,7 @@ html[data-sky="night"] #installClose{color:#4b5e80}
   /* Offline Download */
   const dl=document.getElementById("dlAll"), dm=document.getElementById("dlMsg");
   dl.onclick=async()=>{
-    const files=[...new Set([...C.flatMap(c=>c.img), ...Object.values(CAT_META).map(m=>m.cover), "mask-hero-land.png", "mask-hero-skiers.png", ...Object.values(BG_MASKS), ...Object.values(BRAND_LOGO).map(f=>"logos/"+f)])]; let n=0; dl.disabled=true;
+    const files=[...new Set([...C.flatMap(c=>c.img), ...Object.values(CAT_META).map(m=>m.cover), "mask-hero-land.png", "mask-hero-skiers.png", ...Object.values(BG_MASKS), ...Object.values(BRAND_LOGO).map(arr=>"logos/"+arr[0])])]; let n=0; dl.disabled=true;
     for(const f of files){
       try{ await fetch("img/"+f); }catch(e){}
       dm.textContent=" "+( ++n )+" / "+files.length;
@@ -1817,8 +1840,9 @@ html[data-sky="night"] #installClose{color:#4b5e80}
     document.getElementById("vtitle").textContent=c.name;
     const code=extractCode(c), hasImg=c.img.length>0, cm=catMeta(c);
     const linkLabel=c.link&&/\.pdf($|\?)/i.test(c.link)?"開啟內建 PDF 券面":(c.id==="donki"?"開啟唐吉訶德電子券":"開啟官方優惠券頁面");
+    const bv = !hasImg ? getBrandVisual(c) : null;
     const topBanner = !hasImg
-      ? `<div class="vmeta-cover"><img class="cover-art" src="img/${cm.cover}" alt="">${brandBadge(c)}<div class="vmeta-cover-in"><span class="vmeta-cover-cat" style="color:${cm.color}">${cm.icon} ${esc(c.cat)}｜${esc(AREA[c.area]||"")}</span><div class="vmeta-cover-title">${esc(c.name)}</div></div></div>`
+      ? `<div class="vmeta-cover" style="background:${bv.bg};color:${bv.fg}">${bv.type==="logo"?`<div class="cov-logo"><img src="img/logos/${bv.file}" alt="${esc(c.name)} LOGO"></div>`:""}<div class="vmeta-cover-in"><span class="vmeta-cover-cat">${cm.icon} ${esc(c.cat)}｜${esc(AREA[c.area]||"")}</span><div class="vmeta-cover-title">${esc(c.name)}</div>${bv.sub?`<div class="vmeta-cover-sub">${esc(bv.sub)}</div>`:""}</div></div>`
       : "";
     const actions = (c.link || hasImg)
       ? `<div class="vactions">${c.link?`<a class="vbtn ${!hasImg?"full":""}" href="${c.link}" target="_blank" rel="noopener">${linkLabel} ${I.ext}</a>`:""}${hasImg?`<button type="button" class="vbtn sec" id="vZoomBtn">${I.zoom} 放大掃碼模式</button>`:""}</div>`
