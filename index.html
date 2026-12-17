@@ -716,18 +716,39 @@ html[data-sky="night"] section h2 .h-ico{
   box-shadow:inset 0 1px 1px rgba(255,255,255,.2);
 }
 
-/* Obsidian-Sapphire 3D Crystal Cards (clearer glass so background subjects stay sharp) */
+/* Moonlit Glacier Ice-Teal 3D Crystal Cards in Starry Night (high-contrast pale blue-green lower body) */
 html[data-sky="night"] .card{
-  background:linear-gradient(155deg,rgba(22,36,66,.82) 0%,rgba(14,24,48,.75) 54%,rgba(18,32,62,.80) 100%);
+  background:linear-gradient(155deg,rgba(24,42,74,.84) 0%,rgba(16,30,56,.78) 54%,rgba(20,38,68,.82) 100%);
   backdrop-filter:blur(6px) saturate(1.25);
   -webkit-backdrop-filter:blur(6px) saturate(1.25);
-  border:1px solid rgba(176,214,255,.28);
-  border-right-color:rgba(116,158,220,.16);
-  border-bottom-color:rgba(98,140,206,.24);
-  box-shadow:inset 0 1.5px 1px rgba(206,232,255,.32),inset 1px 0 0 rgba(186,220,255,.22),inset 0 -2px 8px rgba(72,132,226,.16),0 12px 28px -6px rgba(2,6,18,.68),0 4px 10px -2px rgba(2,6,18,.44);
+  border:1px solid rgba(192,235,248,.48);
+  border-right-color:rgba(136,198,224,.30);
+  border-bottom-color:rgba(122,188,218,.38);
+  box-shadow:inset 0 1.5px 1px rgba(232,248,255,.52),inset 1px 0 0 rgba(208,240,252,.34),inset 0 -2px 8px rgba(72,170,210,.18),0 12px 28px -6px rgba(2,6,18,.68),0 4px 10px -2px rgba(2,6,18,.44);
 }
+html[data-sky="night"] .card .body,
+html[data-sky="night"] .vmeta-body{
+  --ink:#0b1f33;
+  --ink-2:#1d3a54;
+  --muted:#3e5c76;
+  --red:#b91c24; --red-soft:rgba(196,43,43,.13);
+  --green:#0f5d3e; --green-soft:rgba(16,130,84,.15);
+  --amber:#8a4b00; --amber-soft:rgba(196,118,0,.16);
+  --blue:#0e4c7a; --blue-soft:rgba(14,76,122,.13);
+  --grey-soft:rgba(15,42,66,.10);
+  --line:rgba(14,54,84,.14);
+  --line-strong:rgba(14,54,84,.24);
+  background:linear-gradient(165deg,rgba(226,246,249,.93) 0%,rgba(212,240,245,.90) 56%,rgba(200,235,242,.92) 100%);
+  color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+html[data-sky="night"] .grid.list-mode .card{
+  background:linear-gradient(160deg,rgba(226,246,249,.94) 0%,rgba(204,236,243,.91) 100%);
+}
+html[data-sky="night"] .grid.list-mode .card .body{background:transparent;box-shadow:none}
+html[data-sky="night"] body.calm .card .body{background:#dcf2f6}
 html[data-sky="night"] .card::before{
-  background:linear-gradient(132deg,rgba(196,226,255,.19) 0%,rgba(168,208,255,.06) 28%,rgba(255,255,255,0) 54%);
+  background:linear-gradient(132deg,rgba(214,244,255,.26) 0%,rgba(178,224,246,.08) 28%,rgba(255,255,255,0) 54%);
 }
 html[data-sky="night"] .card.isfav{
   border-color:rgba(252,211,77,.72);
@@ -775,11 +796,11 @@ html[data-sky="night"] .star.on{
   border-color:rgba(252,211,77,.72);
   box-shadow:inset 0 1px 1px rgba(255,244,196,.35),0 0 12px rgba(252,211,77,.32);
 }
-html[data-sky="night"] .b-near{background:#38bdf8;color:#061224}
-html[data-sky="night"] .b-used{background:#22c55e;color:#04160b}
-html[data-sky="night"] .deal-hl{border-color:rgba(255,123,123,.28)}
-html[data-sky="night"] .tip{background:rgba(34,197,94,.16);color:#a7f3d0}
-html[data-sky="night"] .warn{background:rgba(248,113,113,.16);color:#fecaca}
+html[data-sky="night"] .b-near{background:#0e5a94;color:#fff}
+html[data-sky="night"] .b-used{background:#136f4a;color:#fff}
+html[data-sky="night"] .deal-hl{border-color:rgba(185,28,36,.24)}
+html[data-sky="night"] .tip{background:rgba(16,130,84,.14);color:#0e4a31}
+html[data-sky="night"] .warn{background:rgba(196,43,43,.13);color:#8c171e}
 html[data-sky="night"] details.deadbox{background:rgba(16,27,50,.86)}
 html[data-sky="night"] footer{
   background:linear-gradient(155deg,rgba(20,33,60,.88),rgba(13,22,44,.82));
@@ -814,13 +835,15 @@ html[data-sky="night"] .viewer{background:#091122}
 html[data-sky="night"] .vbar{background:rgba(12,22,42,.96)}
 html[data-sky="night"] .vbar button{background:#152442;color:var(--ink);border-color:rgba(168,204,255,.25)}
 html[data-sky="night"] .vbar button.vicon{color:#9ab0d4}
-html[data-sky="night"] .vmeta{background:#111d36;border-color:rgba(168,204,255,.2)}
+html[data-sky="night"] .vmeta{background:#111d36;border-color:rgba(184,228,244,.32)}
 html[data-sky="night"] .vmeta-cover::after{
   background:linear-gradient(90deg,rgba(17,29,54,.94) 0%,rgba(17,29,54,.58) 58%,rgba(17,29,54,.08) 100%);
 }
 html[data-sky="night"] .vmeta-cover-cat{background:rgba(12,22,42,.90)}
-html[data-sky="night"] .code-pill{background:#162746;border-color:rgba(168,204,255,.32)}
-html[data-sky="night"] .code-pill button{background:#e2eeff;color:#081226}
+html[data-sky="night"] .vmeta .code-pill{background:rgba(255,255,255,.72);border-color:rgba(14,54,84,.30);color:#0b1f33}
+html[data-sky="night"] .vmeta .code-pill code{color:#0b1f33}
+html[data-sky="night"] .vmeta .code-pill button{background:#0b1f33;color:#fff}
+html[data-sky="night"] .vmeta .vbtn.sec{background:rgba(14,76,122,.14);color:#0e4c7a;border-color:rgba(14,76,122,.28)}
 html[data-sky="night"] .vimgs img{background:#fff;padding:6px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 html[data-sky="night"] .vhint{background:#0d172c}
 html[data-sky="night"] #zoomBox,html[data-sky="night"] #zoomBar{background:#fff;color:#1f1b18}
