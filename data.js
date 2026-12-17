@@ -1,6 +1,6 @@
 // 優惠券資料。end = 有效期限最後一天（YYYY-MM-DD）；null 表示券面未標示期限。
 // area: tokyo（東京有店）、airport（機場）、nationwide（全國連鎖）、other（東京以外）
-window.TRIP = { start: "2026-12-30", end: "2027-01-10", label: "12/30–1/10 日本行", updated:"2026/12/17" };
+window.TRIP = { start: "2026-12-30", end: "2027-01-08", label: "12/30–1/8 日本行", updated:"2026/12/17" };
 // 有放標誌圖的券 id 清單；檔案放在 img/logo/<id>.png
 window.LOGOS = [];
 
@@ -39,7 +39,7 @@ window.COUPONS = [
   { id:"aeon", cat:"免稅店", name:"永旺 AEON", deal:"免稅 10% ＋ 5% OFF", end:"2027-02-28", area:"nationwide",
     stores:"全日本 AEON 超市、AEON Style 與指定免稅商場", cond:"需符合免稅條件", how:"手機開啟電子優惠券畫面於結帳前出示", combo:"不可併用", img:[], tip:"採買超市零食、日用品很好用", link:"https://en.aeonmall.global/mall/makuharinewcity/coupons/5" },
   { id:"wamazing", cat:"免稅店", name:"完美行 WAmazing 線上免稅", deal:"免稅 ＋ 7% OFF（最高折 ¥10,000）", end:"2026-12-31", area:"airport",
-    stores:"線上訂購，羽田／成田機場及指定車站自動取貨機領取", cond:"折扣前滿 ¥22,000（無名額上限）；特價品、家電與部分商品除外", how:"結帳輸入官方折扣碼 444JJA（需於取貨日前先預約）", combo:"不可併用", link:"https://tw.wamazing.com/kaimono/st/coupon-list", img:[], tip:"12/31 前下單享 7% OFF，可選 1/10 回程機場取貨免扛行李" },
+    stores:"線上訂購，羽田／成田機場及指定車站自動取貨機領取", cond:"折扣前滿 ¥22,000（無名額上限）；特價品、家電與部分商品除外", how:"結帳輸入官方折扣碼 444JJA（需於取貨日前先預約）", combo:"不可併用", link:"https://tw.wamazing.com/kaimono/st/coupon-list", img:[], tip:"12/31 前下單享 7% OFF，可選 1/8 回程成田 T1 取貨免扛行李" },
   { id:"handmade-ikebukuro", cat:"美食・景點", name:"HANDMADE GARDENS 池袋", deal:"DIY 手作課程 8 折 ＋ 購物 95 折", end:null, area:"tokyo",
     stores:"東京池袋（LikeJapan 合作店）", cond:"依 LikeJapan 活動頁規定", how:"點選連結開啟 LikeJapan 頁面出示", combo:"不可併用", link:"https://app.likejapan.com/zh-hk/coupon/handmade-gardens", img:[], tip:"就在池袋住處周邊，適合親子室內行程備案" },
   { id:"donki", cat:"免稅店", name:"唐吉訶德（電子券）", deal:"免稅 + 5% OFF；未稅滿 ¥30,000 為 7%", end:null, area:"nationwide",
@@ -199,6 +199,7 @@ window.COUPONS = [
   { id:"ozio_sundrug", cat:"藥妝", name:"OZIO 蜂王乳凝露（Sundrug 限定）", deal:"10% OFF（可併用 Sundrug 免稅券）", end:"2026-12-31", area:"nationwide", stores:"日本全國 Sundrug 尚都樂客免稅門市", cond:"指定蜂王乳凝露／EX／A 醇緊緻精華／QQ 潤白凝露系列", how:"免稅結帳時出示條碼，可與 Sundrug 免稅優惠券併用", combo:"可併用免稅＋Sundrug 券", img:[] },
   { id:"ysroad", cat:"運動・戶外", name:"Y's Road 日本連鎖腳踏車店", deal:"免稅 10% ＋ 5% OFF", end:"2027-07-31", area:"nationwide", stores:"新宿本館／車衣館／越野館、新橋、池袋、橫濱、名古屋等分店", cond:"限免稅購物旅客", how:"結帳前出示條碼與護照", combo:"可併用免稅", img:[] },
   { id:"madarao_wamazing", cat:"美食・景點", name:"斑尾高原滑雪場・完美行纜車票", deal:"早鳥雪票 NT$1,476 起（手機取票）", end:"2027-03-28", area:"other", stores:"長野縣斑尾高原滑雪場（2026–27 全山 1 日券原價 ¥9,000）", cond:"限線上預購，依完美行商品頁規範為準", how:"線上預訂後當日出示手機兌換券取票，免排隊購票", combo:"", link:"https://tw.wamazing.com/snow/resorts/madarao/items", img:[], tip:"💳 中信LINE Pay卡訂完美行滑雪滿額最高現折¥800" },
+  { id:"tangram_wamazing", cat:"美食・景點", name:"Tangram 斑尾東急滑雪場・完美行纜車票", deal:"線上優惠雪票／斑尾全山共通券（手機取票）", end:"2027-03-28", area:"other", stores:"長野信濃町・妙高樽本交界（與斑尾高原山頂互通，緊鄰 1/3–1/8 住宿 Japan Snowsports）", cond:"限線上預購，依完美行商品頁規範為準", how:"線上預訂後當日出示手機兌換券取票，免排隊購票", combo:"", link:"https://tw.wamazing.com/snow/resorts/tangram/items", img:[], tip:"可選購與斑尾高原互通的全山共通券；💳 中信LINE Pay卡訂完美行滑雪滿額最高現折¥800" },
   { id:"card_perks_2027", cat:"其他・線上", name:"台灣信用卡優惠備忘（國泰 CUBE／台新黑狗／中國信託／富邦好市多）", deal:"最高 3.3%～10.2% 回饋與滿額現折", end:"2027-12-31", area:"nationwide", stores:"日本全國實體門市、免稅店、三井 Outlet", cond:"【國泰世華 CUBE 卡】\n• 切「趣旅行」：日本實體、交通卡、指定飯店最高 3.3% 無上限\n• 12/31 前 CUBE JCB 切「JCB 冬日遊」：實體 3.5%、機場免稅 4%、EDION 領券最高 10.2%（上限 400 點）\n\n【台新黑狗／Richart 卡】\n• 切「玩旅刷」：海外消費最高 3.3%（至 2027/12/31）\n• 12/31 前 Mastercard 加碼：Bic 滿 ¥3 萬回饋 ¥2 千、松本清滿 ¥2 萬回饋 ¥2 千、唐吉滿 ¥1 萬回饋 ¥1 千\n\n【中國信託】\n• 12/31 前 uniopen 卡：海外實體最高 11%（免登錄，月上限 $500／刷約 $6,250 封頂）\n• LINE Pay 卡：海外 2.8% 無上限（週二登錄最高 5%）；完美行滑雪滿額折 ¥800\n• 無印 JCB 卡：12/31 前免手續費＋4.5%；全中信卡三井 Outlet（至 2027/6/30）贈 ¥500 券＋折價本\n\n【富邦 Costco 好市多卡】\n• 海外一般 1% 好多金（日本 Costco 賣場 2%）\n• 鈦商／世界卡先至 Mastercard 海外回饋官網登錄，刷 Bic／EDION／唐吉／松本清／Suica 加值享加碼", how:"出發與消費當日務必在 CUBE App／Richart Life App 確認已切換正確權益方案", combo:"皆可與店家免稅及優惠券疊加", img:[], cond2027:"【國泰世華 CUBE 卡（2027/1/1～6/30）】\n• ⚠️ 12月「JCB冬日遊」已結束，請務必在 CUBE App 切回「趣旅行」\n• 切「趣旅行」：日本實體、交通卡、指定飯店最高 3.3% 無上限\n• CUBE JCB 指定門市 10% 現金回饋（至 2027/3/31，累積上限 ¥20,000）\n\n【台新黑狗／Richart 卡（2027 全年）】\n• 切「玩旅刷」：海外消費、Suica/ICOCA/PASMO 最高 3.3%（至 2027/12/31）\n• 2027/1/1～3/31 赴日用台新 Pay+ 綁 Richart 卡：新戶最高 19% 優惠＋10% 回饋\n• 成田／羽田 ANA DUTY FREE SHOP（至 2027/3/31）：刷台新卡＋優惠券現折 5%\n\n【中國信託（2027）】\n• 三井 Outlet（至 2027/6/30）：贈 ¥500 購物餐飲券＋最高 10% 折價本\n• uniopen／LINE Pay 卡 2027 新一季回饋請依中信最新公告為準\n\n【富邦 Costco 好市多卡】\n• 海外一般 1% 好多金（日本 Costco 賣場 2%）；鈦商／世界卡可查 Mastercard 海外回饋官網" },
   { id:"card_perks_sg_amex", cat:"其他・線上", name:"新加坡信用卡＆YouTrip／AE 優惠（UOB／DBS／HSBC／OCBC／Citi／YouTrip／Amex）", deal:"最高 6% 現金回饋／5 mpd／三井 ¥500 券／AE 贈品", end:"2027-07-31", area:"nationwide", stores:"日本全國實體門市、大丸松坂屋、Bic Camera、Cocokara Fine、三井 Outlet", cond:"【OCBC 365（2026/11 起升級）】\n• 月滿 S$800，海外餐飲／超市／陸上交通／加油一律 6%（月上限 S$160，扣 3.25% 費淨賺 2.75%）\n\n【YouTrip & YouTrip Perks】\n• 結帳選 JPY 一律 0% 外幣費＋批發匯率，一般購物首選\n• 開 App「Perks」領唐吉訶德（至 2027/10/1 免稅＋最高 7%）、三井 Outlet（查最新效期）及 Klook／Trip.com／Agoda／Booking 導購最高 5%～12% 回饋\n\n【HSBC 新加坡】\n• Live+ 卡：海外餐飲／購物／娛樂 5%（新戶最高 8%）\n• Revolution 卡：感應／線上旅遊購物 4 mpd（月上限 S$1,000）\n• TravelOne：外幣 2.4 mpd＋4 次貴賓室\n• HSBC Visa 三井 Outlet／DiverCity（至 2027/11/30）贈 10% 折價本＋休足時間；HSBC Mastercard Bic／東急（至 2027/3/31）最高 7%／5% OFF\n\n【UOB／DBS／Maybank／Mastercard】\n• UOB One（至 2027/1/31 需登錄）：外幣餐飲購物滿 S$2,000 最高 6%（上限 S$120）\n• UOB PRVI Miles（至 12/31）：海外實體滿 S$1,500 享 5 mpd（上限 S$4,000）\n• Maybank Horizon（至 2027/1/31）：日本外幣 3.2 mpd\n• DBS Takashimaya Amex（至 12/31）：日圓滿 S$1,000 享 5%（上限 S$150）；DBS Visa 三井 Outlet（至 2027/7/31）滿 ¥5,000 贈 ¥500 券＋折價本\n• Mastercard（需登錄 mtr.mastercardservices.com）：大丸、Bic、Cocokara Fine 滿 ¥2 萬回饋\n\n【American Express（AE 卡）】\n• Explore Japan（至 2027/1/31）：東京合作店單筆滿 ¥5,000 換原創贈品＋Bic Camera 專屬券\n\n【不建議日本主刷】\n• Citi Cash Back+（1.6%）與 DBS yuu（0.5%）因收 3.25% 外幣費，建議改刷 YouTrip／OCBC 365／HSBC Live+", how:"UOB One 與 Mastercard 務必消費前先上網登錄；AE 卡先於 Amex App 啟用 Amex Offers（日本與 JCB 合作，大多數實體店皆可刷 AE）", combo:"可與店家免稅及優惠券疊加", link:"https://www.americanexpress.com/en-sg/business/merchant/explore-japan-with-amex/", img:[], cond2027:"【OCBC 365（持續有效）】\n• 月滿 S$800，海外餐飲／超市／陸上交通／加油一律 6%（月上限 S$160，扣 3.25% 費淨賺 2.75%）\n\n【YouTrip & YouTrip Perks（持續有效）】\n• 結帳選 JPY 一律 0% 外幣費＋批發匯率，一般購物首選\n• 開 App「Perks」領唐吉訶德（至 2027/10/1 免稅＋最高 7%）、三井 Outlet（查最新效期）及 Klook／Trip.com／Agoda／Booking 導購回饋\n\n【HSBC 新加坡（持續有效）】\n• Live+ 卡：海外餐飲／購物／娛樂 5%（新戶最高 8%）\n• Revolution 卡：感應／線上旅遊購物 4 mpd（月上限 S$1,000）；TravelOne：外幣 2.4 mpd\n• HSBC Visa 三井 Outlet／DiverCity（至 2027/11/30）贈 10% 折價本＋休足時間；HSBC Mastercard Bic／東急（至 2027/3/31）最高 7%／5% OFF\n\n【UOB／DBS／Maybank／AE 卡（至 2027/1/31）】\n• UOB One（至 2027/1/31 需登錄）：外幣餐飲購物滿 S$2,000 最高 6%（上限 S$120）\n• Maybank Horizon（至 2027/1/31）：日本外幣 3.2 mpd\n• DBS Visa 三井 Outlet（至 2027/7/31）：滿 ¥5,000 贈 ¥500 券＋折價本\n• AE 卡 Explore Japan（至 2027/1/31）：東京合作店單筆滿 ¥5,000 換原創贈品＋Bic 專屬券" }
   ,{ id:"matsuya_ginza", cat:"百貨", name:"松屋銀座 Matsuya Ginza", deal:"免稅 + 95 折", end:"2027-02-28", area:"tokyo", stores:"松屋銀座（東京銀座）",
@@ -219,12 +220,12 @@ window.COUPONS = [
   ,{ id:"seiyu_sunshine", cat:"美食・景點", name:"西友超市 Sunshine 店（池袋）", deal:"滿額現折 500 日圓", end:"2027-03-31", area:"tokyo", stores:"西友超市 Sunshine 店（東京池袋）",
     cond:"透過樂吃購東京版優惠券專區領取，結帳出示即享 500 日圓折扣（就在池袋太陽城旁，買零食、飲料、水果超方便）。",
     tip:"建議與晚上 19:30～21:00 超市熟食半額時段搭配。", link:"https://tokyo.letsgojp.com/coupon/887146/", img:[] }
-  ,{ id:"maruya_ginza", cat:"美食・景點", name:"MARUYA 本店 銀座 GLASSE（名古屋鰻魚飯）", deal:"免費贈送氣泡酒", end:"2027-03-31", area:"tokyo", stores:"MARUYA 本店 銀座 GLASSE（東京銀座）",
-    cond:"名古屋名店鰻魚三吃（ひつまぶし）；透過樂吃購東京版優惠券專區領取，點餐出示即贈送氣泡酒。",
-    tip:"熱門時段建議提早到場或先預約。", link:"https://tokyo.letsgojp.com/", img:[] }
-  ,{ id:"matsunami_asakusa", cat:"美食・景點", name:"松浪（淺草鐵板燒老店）", deal:"免費贈送冰淇淋一杯", end:"2027-03-31", area:"tokyo", stores:"松浪（東京淺草）",
-    cond:"淺草人氣鐵板燒／文字燒老店；透過樂吃購東京版優惠券專區領取，結帳或點餐出示即贈送冰淇淋一杯。",
-    tip:"逛完淺草寺、雷門順路用餐很適合。", link:"https://tokyo.letsgojp.com/", img:[] }
+  ,{ id:"maruya_ginza", cat:"美食・景點", name:"MARUYA 本店 銀座 GLASSE（名古屋鰻魚飯）", deal:"免費贈送氣泡酒（可換無酒精飲品）", end:"2027-04-17", area:"tokyo", stores:"MARUYA 本店 銀座 GLASSE（東京銀座）",
+    cond:"名古屋名店鰻魚三吃（ひつまぶし）；點餐或結帳出示樂吃購優惠券畫面贈氣泡酒一杯（可改換無酒精飲料）。",
+    tip:"熱門時段建議提早到場或先預約；帶小朋友也可換無酒精飲料。", link:"https://tokyo.letsgojp.com/coupon/847936/", img:[] }
+  ,{ id:"matsunami_asakusa", cat:"美食・景點", name:"松浪（人形町 70 年大阪燒老店）", deal:"點午間套餐免費贈送霜淇淋 1 份", end:"2027-08-01", area:"tokyo", stores:"松浪（東京人形町，創業 1951 年）",
+    cond:"人形町傳承三代大阪燒老店（招牌蛤蜊松浪燒）；點購午間套餐時出示樂吃購優惠券畫面，免費招待霜淇淋 1 份。",
+    tip:"距離東京車站／日本橋搭地鐵幾分鐘即達（非淺草）。", link:"https://tokyo.letsgojp.com/coupon/888228/", img:[] }
   ,{ id:"tamatebako_shibuya", cat:"美食・景點", name:"海鮮自助餐＆濱燒 BBQ 玉手箱（澀谷）", deal:"線上預付最高現折 5,500 日圓", end:"2027-05-31", area:"tokyo", stores:"海鮮自助餐＆濱燒 BBQ 玉手箱（東京澀谷）",
     cond:"透過 Gurunavi 外語版線上預付預約（預約至 2027/3/31、入店至 2027/5/31），每月前 100 組限定享最高現折 5,500 日圓優惠券。",
     tip:"須於預約時先完成線上信用卡預付。", link:"https://www.japaholic.com/tw/article/detail/943811", img:[] }
