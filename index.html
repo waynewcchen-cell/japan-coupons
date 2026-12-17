@@ -403,29 +403,6 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
   .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.98);box-shadow:inset 0 2px 1px #fff,inset 2px 0 1px rgba(255,255,255,.88),0 7px 0 rgba(176,198,224,.84),1px 8px 0 rgba(152,178,210,.55),0 20px 36px -6px rgba(24,52,92,.26)}
   .card:hover .thumb img{transform:scale(1.03)}
 }
-@media (min-width:769px) and (min-aspect-ratio:1/1){
-  #bgLayer{
-    background-size:auto 88vh;
-    background-position:center bottom;
-    -webkit-mask-image:radial-gradient(ellipse 25vh 52vh at 50% 72%,#000 32%,transparent 94%);
-    mask-image:radial-gradient(ellipse 25vh 52vh at 50% 72%,#000 32%,transparent 94%);
-  }
-  #bgSubject{
-    opacity:1;
-    background-size:auto 88vh;
-    background-position:center bottom;
-    -webkit-mask-size:auto 88vh;
-    -webkit-mask-position:center bottom;
-    mask-size:auto 88vh;
-    mask-position:center bottom;
-  }
-  html[data-sky="dawn"] #bgLayer,
-  html[data-sky="dusk"] #bgLayer,
-  html[data-sky="night"] #bgLayer{
-    -webkit-mask-image:radial-gradient(ellipse 24vh 46vh at 50% 76%,#000 26%,transparent 92%);
-    mask-image:radial-gradient(ellipse 24vh 46vh at 50% 76%,#000 26%,transparent 92%);
-  }
-}
 #snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
 /* =====================================================================
@@ -894,6 +871,29 @@ html[data-sky="night"] #installClose{color:#4b5e80}
   html[data-sky="night"] .card:hover{
     border-color:rgba(212,242,255,.72);
     box-shadow:inset 0 2px 1px rgba(232,248,255,.65),inset 2px 0 1px rgba(208,240,252,.42),0 7px 0 rgba(96,164,198,.82),1px 8px 0 rgba(48,108,148,.62),0 20px 38px -6px rgba(2,6,18,.82);
+  }
+}
+@media (min-width:769px) and (min-aspect-ratio:1/1){
+  #bgLayer{
+    background-size:auto 88vh;
+    background-position:center bottom;
+    -webkit-mask-image:radial-gradient(ellipse 25vh 52vh at 50% 72%,#000 32%,transparent 94%);
+    mask-image:radial-gradient(ellipse 25vh 52vh at 50% 72%,#000 32%,transparent 94%);
+  }
+  #bgSubject{
+    opacity:1;
+    background-size:auto 88vh;
+    background-position:center bottom;
+    -webkit-mask-size:auto 88vh;
+    -webkit-mask-position:center bottom;
+    mask-size:auto 88vh;
+    mask-position:center bottom;
+  }
+  html[data-sky="dawn"] #bgLayer,
+  html[data-sky="dusk"] #bgLayer,
+  html[data-sky="night"] #bgLayer{
+    -webkit-mask-image:radial-gradient(ellipse 24vh 46vh at 50% 76%,#000 26%,transparent 92%);
+    mask-image:radial-gradient(ellipse 24vh 46vh at 50% 76%,#000 26%,transparent 92%);
   }
 }
 </style>
