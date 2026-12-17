@@ -550,15 +550,20 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
   }
 
   function makeFlake(randomY){
-    const r = 2.4 + Math.random() * 4.2;
+    const r = 3.5 + Math.random() * 6.5;
     return {
       x: Math.random() * W,
-      y: randomY ? Math.random() * H : -10 - Math.random() * 40,
+      y: randomY ? Math.random() * H : -14 - Math.random() * 45,
       r,
-      vy: 0.55 + (r / 6.6) * 1.15,
-      vx: (Math.random() - 0.5) * 0.45,
+      vy: 0.45 + (r / 10) * 0.95,
+      vx: (Math.random() - 0.5) * 0.4,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.55 + Math.random() * 0.4
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.032,
+      twinklePhase: Math.random() * Math.PI * 2,
+      twinkleSpeed: 0.035 + Math.random() * 0.045,
+      baseAlpha: 0.55 + Math.random() * 0.35,
+      detailed: r > 6.2
     };
   }
 
@@ -569,8 +574,35 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     if(idx < arr.length - 1) arr[idx + 1] = Math.min(maxH, arr[idx + 1] + amt * 0.55);
   }
 
+  function drawSnowflake(f, alpha){
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.rot);
+    ctx.strokeStyle = "rgba(255,255,255," + alpha.toFixed(2) + ")";
+    ctx.lineCap = "round";
+    ctx.lineWidth = f.detailed ? 1.25 : 1.0;
+    const r = f.r;
+    ctx.beginPath();
+    for(let a = 0; a < 6; a++){
+      const ang = (a * Math.PI) / 3;
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(ca * r, sa * r);
+      if(f.detailed){
+        const b1 = r * 0.58, bl = r * 0.3;
+        const bx = ca * b1, by = sa * b1;
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(ang + 0.65) * bl, by + Math.sin(ang + 0.65) * bl);
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(ang - 0.65) * bl, by + Math.sin(ang - 0.65) * bl);
+      }
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
   resize();
-  const COUNT = Math.min(75, Math.max(42, Math.floor(W / 8)));
+  const COUNT = Math.min(62, Math.max(36, Math.floor(W / 10)));
   for(let i = 0; i < COUNT; i++) flakes.push(makeFlake(true));
 
   let scrollT;
@@ -590,9 +622,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     ctx.beginPath();
     ctx.moveTo(x0, yBase);
     for(let i = 0; i < arr.length; i++){
-      const px = x0 + i * BIN;
-      const py = yBase - arr[i];
-      ctx.lineTo(px, py);
+      ctx.lineTo(x0 + i * BIN, yBase - arr[i]);
     }
     ctx.lineTo(x0 + (arr.length - 1) * BIN, yBase);
     ctx.closePath();
@@ -607,39 +637,36 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     tick += 0.015;
     ctx.clearRect(0, 0, W, H);
 
-    // Draw accumulated snow on cards/search ledges
     for(const l of ledges) drawPile(l.x, l.y + 1, l.h, true);
-    // Draw accumulated snow on ground
     drawPile(0, H, ground, false);
 
-    // Update & draw snowflakes
     for(let i = 0; i < flakes.length; i++){
       const f = flakes[i];
       f.y += f.vy;
-      f.x += f.vx + Math.sin(tick + f.phase) * 0.38;
-      if(f.x < -10) f.x = W + 10;
-      if(f.x > W + 10) f.x = -10;
+      f.x += f.vx + Math.sin(tick + f.phase) * 0.42;
+      f.rot += f.rotSpeed;
+      f.twinklePhase += f.twinkleSpeed;
+      if(f.x < -14) f.x = W + 14;
+      if(f.x > W + 14) f.x = -14;
 
-      // Check landing on card/object top ledges
       let landed = false;
       for(const l of ledges){
         if(f.x >= l.x + 6 && f.x <= l.x + l.w - 6){
           const col = Math.floor((f.x - l.x) / BIN);
           const surfY = l.y - (l.h[col] || 0);
           if(f.y >= surfY - 1 && f.y <= l.y + 4 && Math.random() < 0.35){
-            deposit(l.h, col, f.r * 0.22, 7);
+            deposit(l.h, col, f.r * 0.16, 7);
             landed = true;
             break;
           }
         }
       }
 
-      // Check landing on ground
       if(!landed){
         const gCol = Math.floor(f.x / BIN);
         const gSurf = H - (ground[gCol] || 0);
         if(f.y >= gSurf){
-          deposit(ground, gCol, f.r * 0.28, 26);
+          deposit(ground, gCol, f.r * 0.2, 26);
           landed = true;
         }
       }
@@ -649,10 +676,8 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
         continue;
       }
 
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255," + f.alpha.toFixed(2) + ")";
-      ctx.fill();
+      const alpha = Math.max(0.2, Math.min(1, f.baseAlpha + Math.sin(f.twinklePhase) * 0.28));
+      drawSnowflake(f, alpha);
     }
   }
   requestAnimationFrame(loop);
