@@ -1,6 +1,6 @@
 // 優惠券資料。end = 有效期限最後一天（YYYY-MM-DD）；null 表示券面未標示期限。
 // area: tokyo（東京有店）、airport（機場）、nationwide（全國連鎖）、other（東京以外）
-window.TRIP = { start: "2026-12-30", end: "2027-01-10", label: "12/30–1/10 日本行", updated:"2026/12/15" };
+window.TRIP = { start: "2026-12-30", end: "2027-01-10", label: "12/30–1/10 日本行", updated:"2026/12/17" };
 // 有放標誌圖的券 id 清單；檔案放在 img/logo/<id>.png
 window.LOGOS = [];
 
@@ -48,7 +48,7 @@ window.COUPONS = [
 
   // ===== 電器 =====
   { id:"bic", cat:"電器", name:"Bic Camera", deal:"家電 7%、藥妝日用品 5%、清酒 3%（免稅另計）", end:"2027-04-30", area:"tokyo",
-    stores:"日本全國 Bic Camera（池袋本店、池袋西口店等）", cond:"折扣後免稅金額仍需滿 ¥5,000（未稅）", how:"結帳出示兩個條碼", combo:"Salonia 券可併用", img:["bic.jpg"], tip:"池袋站周邊共 6 館（含東口本店、西口店、Outlet）；免退稅手續費，Salonia 指定品可再折 5%；12/31前刷台新Mastercard滿¥30,000回饋¥2,000；國泰CUBE切趣旅行3.3%｜新加坡Mastercard(需登錄)享回饋；AE卡Explore Japan滿額可換專屬券", link:"https://www.biccamera.co.jp/taxfree/", tip2027:"池袋站周邊共 6 館（含東口本店、西口店、Outlet）；免退稅手續費，Salonia 指定品可再折 5%；國泰CUBE切趣旅行3.3%｜新加坡Mastercard(需登錄)享回饋；AE卡Explore Japan滿額可換專屬券" },
+    stores:"日本全國 Bic Camera（池袋本店、池袋西口店等）", cond:"折扣後免稅金額仍需滿 ¥5,000（未稅）", how:"結帳出示兩個條碼", combo:"", img:["bic.jpg"], tip:"池袋站周邊共 6 館（含東口本店、西口店、Outlet）；免退稅手續費；12/31前刷台新Mastercard滿¥30,000回饋¥2,000；國泰CUBE切趣旅行3.3%｜新加坡Mastercard(需登錄)享回饋；AE卡Explore Japan滿額可換專屬券", link:"https://www.biccamera.co.jp/taxfree/", tip2027:"池袋站周邊共 6 館（含東口本店、西口店、Outlet）；免退稅手續費；國泰CUBE切趣旅行3.3%｜新加坡Mastercard(需登錄)享回饋；AE卡Explore Japan滿額可換專屬券" },
   { id:"kojima", cat:"電器", name:"KOJIMA × Bic Camera", deal:"家電 7%、藥妝 5%、清酒 3%（免稅另計）", end:"2027-04-30", area:"nationwide",
     stores:"KOJIMA、Bic Camera 全國免稅門市", cond:"未稅滿 ¥5,000", how:"出示新版 Bic Camera / KOJIMA 通用條碼", combo:"不可併用", link:"https://livejapan.com/public/operation/coupon/biccamera/en.html", img:["kojima.jpg"], tip:"已更新為 2027/04/30 新版（與 Bic Camera 通用）" },
   { id:"yamada", cat:"電器", name:"山田電機 YAMADA", deal:"7% OFF（免稅另計）", end:"2027-03-31", area:"tokyo",
@@ -57,8 +57,8 @@ window.COUPONS = [
     stores:"新宿北村寫真機店、北村相機難波 CITY 店", cond:"限貼紅色標籤商品、限免稅", how:"結帳前出示條碼", combo:"不可併用", img:["kitamura.jpg"] },
   { id:"edion", cat:"電器", name:"EDION 愛電王", deal:"家電／相機／手錶 7% OFF；藥妝／食品 5% OFF", end:"2027-12-31", area:"tokyo",
     stores:"全日本 132 間愛電王免稅門市（含東京秋葉原、大阪難波、京都、福岡等）", cond:"未稅滿 ¥5,000（免稅另計）", how:"結帳前出示 LIVE JAPAN 優惠券與護照", combo:"不可併用", link:"https://www.edion.co.jp/zh-CHT/store", img:["edion.jpg"], tip:"採 Global Blue 退稅，每筆收定額 ¥210 手續費；12/31前國泰CUBE JCB切冬日遊+App領券最高10.2%(上限400點)", tip2027:"採 Global Blue 退稅，每筆收定額 ¥210 手續費；國泰CUBE切趣旅行3.3%" },
-  { id:"joshin", cat:"電器", name:"Joshin 上新電機", deal:"免稅 10% ＋ 最高 8% OFF", end:"2026-12-31", area:"other",
-    stores:"Joshin 免稅店（關西為主）", cond:"限免稅門市", how:"結帳出示新版條碼", combo:"不可併用", img:["joshin.jpg"], tip:"已更新效期至 2027/10/31" },
+  { id:"joshin", cat:"電器", name:"Joshin 上新電機", deal:"免稅 10% ＋ 最高 8% OFF", end:"2026-10-31", area:"other",
+    stores:"Joshin 免稅店（關西為主）", cond:"限免稅門市", how:"結帳出示新版條碼", combo:"不可併用", img:["joshin.jpg"], warn:"內建券面圖片效期僅至 2026/10/31，使用前請先改開 LIVE JAPAN 等最新效期電子券" },
 
   // ===== 藥妝 =====
   { id:"fukutaro", cat:"藥妝", name:"福太郎藥妝 Fukutaro", deal:"免稅 10% ＋ 最高 8% OFF", end:"2027-04-30", area:"tokyo",
@@ -108,7 +108,7 @@ window.COUPONS = [
 
   // ===== 運動・戶外 =====
   { id:"alpen", cat:"運動・戶外", name:"Alpen／Sports DEPO／Alpen Outdoors", deal:"95 折", end:"2027-12-31", area:"tokyo",
-    stores:"Alpen 全國免稅店（含 Alpen TOKYO 新宿）", cond:"含稅滿 ¥5,500", how:"結帳出示", combo:"", img:["alpen.jpg"], tip:"跨年前到期！建議 12/30–12/31 住池袋時先去新宿旗艦店補貨", link:"https://japantravel.navitime.com/en/area/jp/guide/NTCalpengroup030-en/" },
+    stores:"Alpen 全國免稅店（含 Alpen TOKYO 新宿）", cond:"含稅滿 ¥5,500", how:"結帳出示", combo:"", img:["alpen.jpg"], warn:"內建圖片印有 2026/12/31 效期；2027/1/1 起請點上方 NAVITIME 連結出示新版券面", tip:"建議 12/30–12/31 住池袋時先去新宿旗艦店補貨；跨年後改點連結領新版", link:"https://japantravel.navitime.com/en/area/jp/guide/NTCalpengroup030-en/" },
   { id:"victoria", cat:"運動・戶外", name:"Victoria／L-Breath／Super Sports XEBIO", deal:"95 折", end:"2027-03-31", area:"tokyo",
     stores:"Victoria、L-Breath、Super Sports Xebio 免稅門市（含御茶水本店、新宿店）", cond:"未稅滿 ¥5,000", how:"結帳出示", combo:"", img:["victoria.jpg"], tip:"滑雪用品可以來這裡看，跨年後仍可用", link:"https://matcha-jp.com/en/coupon/67" },
   { id:"snowpeak", cat:"運動・戶外", name:"Snow Peak", deal:"滿 ¥10,000 送贈品；滿 3 萬 5%；滿 5 萬 7%", end:"2027-03-31", area:"tokyo",
@@ -123,8 +123,8 @@ window.COUPONS = [
     stores:"Sanrio 池袋店、池袋 Sunshine City Alpa 店、新宿、上野、晴空塔、台場等", cond:"單筆未稅滿 ¥5,000；每日限用一次；特價品除外", how:"結帳前手機出示步步日本優惠券畫面", combo:"不可併用", link:"https://www.bubu-jp.com/archives/36015", img:[], tip:"池袋店與 Sunshine City 就在住處旁！" },
   { id:"takeya", cat:"美食・景點", name:"多慶屋（上野・御徒町）", deal:"最高 88 折", end:"2027-04-30", area:"tokyo",
     stores:"多慶屋御徒町本店", cond:"非日本發行 JCB 卡、未稅滿 ¥5,000 享 12%；其他付款滿 ¥5,000 享 5%、滿 ¥30,000 享 7%；最多折 ¥10,000", how:"結帳前出示", combo:"不可併用", img:["takeya.jpg"], link:"https://linshibi.com/?p=30709" },
-  { id:"ichibangai", cat:"美食・景點", name:"東京車站一番街", deal:"滿 ¥5,500 折 ¥500", end:"2027-03-31", area:"tokyo",
-    stores:"東京動漫人物街、東京禮物調色盤", cond:"單筆滿 ¥5,500；限外國旅客；限前 2,000 人", how:"結帳時用手機開電子券（需連網），可能要看護照", combo:"不可與電子支付併用", img:["ichibangai.jpg"], tip:"1/3 出發或 1/8 回到東京車站時順路" },
+  { id:"ichibangai", cat:"美食・景點", name:"東京車站一番街", deal:"滿 ¥5,500 折 ¥500（可併用免稅）", end:"2027-03-31", area:"tokyo",
+    stores:"JR 東京車站八重洲口地下 1 樓（東京動漫人物街、東京禮物調色盤、伴手禮區）", cond:"單筆滿 ¥5,500；限外國旅客；限前 2,000 人", how:"結帳時用手機開電子券（需連網），可能要看護照", combo:"可併用免稅；不可與電子支付併用", img:["ichibangai.jpg"], link:"https://www.bubu-jp.com/archives/53257", tip:"1/3 出發或 1/8 回到東京車站時順路" },
   { id:"negishi", cat:"美食・景點", name:"根岸牛舌 Negishi", deal:"每組送迷你牛舌一盤", end:"2027-04-30", area:"tokyo",
     stores:"日本全國根岸（LINKS 梅田、新宿高島屋、Deli Kitchen 除外）", cond:"每組客人一盤", how:"手機出示券面", combo:"", img:["negishi.jpg"], link:"https://linshibi.com/?p=42950" },
   { id:"agingbeef", cat:"美食・景點", name:"Aging Beef 熟成和牛燒肉", deal:"9 折", end:"2027-05-31", area:"tokyo",
@@ -199,7 +199,6 @@ window.COUPONS = [
   { id:"ozio_sundrug", cat:"藥妝", name:"OZIO 蜂王乳凝露（Sundrug 限定）", deal:"10% OFF（可併用 Sundrug 免稅券）", end:"2026-12-31", area:"nationwide", stores:"日本全國 Sundrug 尚都樂客免稅門市", cond:"指定蜂王乳凝露／EX／A 醇緊緻精華／QQ 潤白凝露系列", how:"免稅結帳時出示條碼，可與 Sundrug 免稅優惠券併用", combo:"可併用免稅＋Sundrug 券", img:[] },
   { id:"ysroad", cat:"運動・戶外", name:"Y's Road 日本連鎖腳踏車店", deal:"免稅 10% ＋ 5% OFF", end:"2027-07-31", area:"nationwide", stores:"新宿本館／車衣館／越野館、新橋、池袋、橫濱、名古屋等分店", cond:"限免稅購物旅客", how:"結帳前出示條碼與護照", combo:"可併用免稅", img:[] },
   { id:"madarao_wamazing", cat:"美食・景點", name:"斑尾高原滑雪場・完美行纜車票", deal:"早鳥雪票 NT$1,476 起（手機取票）", end:"2027-03-28", area:"other", stores:"長野縣斑尾高原滑雪場（2026–27 全山 1 日券原價 ¥9,000）", cond:"限線上預購，依完美行商品頁規範為準", how:"線上預訂後當日出示手機兌換券取票，免排隊購票", combo:"", link:"https://tw.wamazing.com/snow/resorts/madarao/items", img:[], tip:"💳 中信LINE Pay卡訂完美行滑雪滿額最高現折¥800" },
-  { id:"tokyo_ichibangai", cat:"百貨", name:"東京站一番街", deal:"滿 ¥5,500 折 ¥500（可併用免稅）", end:"2027-03-31", area:"tokyo", stores:"JR 東京車站八重洲口地下 1 樓（東京動漫人物街、伴手禮區）", cond:"單筆消費滿 ¥5,500 即可折抵 ¥500，可與免稅併用", how:"結帳前出示優惠券與護照", combo:"可併用免稅", link:"https://www.bubu-jp.com/archives/53257", img:[] },
   { id:"card_perks_2027", cat:"其他・線上", name:"台灣信用卡優惠備忘（國泰 CUBE／台新黑狗／中國信託／富邦好市多）", deal:"最高 3.3%～10.2% 回饋與滿額現折", end:"2027-12-31", area:"nationwide", stores:"日本全國實體門市、免稅店、三井 Outlet", cond:"【國泰世華 CUBE 卡】\n• 切「趣旅行」：日本實體、交通卡、指定飯店最高 3.3% 無上限\n• 12/31 前 CUBE JCB 切「JCB 冬日遊」：實體 3.5%、機場免稅 4%、EDION 領券最高 10.2%（上限 400 點）\n\n【台新黑狗／Richart 卡】\n• 切「玩旅刷」：海外消費最高 3.3%（至 2027/12/31）\n• 12/31 前 Mastercard 加碼：Bic 滿 ¥3 萬回饋 ¥2 千、松本清滿 ¥2 萬回饋 ¥2 千、唐吉滿 ¥1 萬回饋 ¥1 千\n\n【中國信託】\n• 12/31 前 uniopen 卡：海外實體最高 11%（免登錄，月上限 $500／刷約 $6,250 封頂）\n• LINE Pay 卡：海外 2.8% 無上限（週二登錄最高 5%）；完美行滑雪滿額折 ¥800\n• 無印 JCB 卡：12/31 前免手續費＋4.5%；全中信卡三井 Outlet（至 2027/6/30）贈 ¥500 券＋折價本\n\n【富邦 Costco 好市多卡】\n• 海外一般 1% 好多金（日本 Costco 賣場 2%）\n• 鈦商／世界卡先至 Mastercard 海外回饋官網登錄，刷 Bic／EDION／唐吉／松本清／Suica 加值享加碼", how:"出發與消費當日務必在 CUBE App／Richart Life App 確認已切換正確權益方案", combo:"皆可與店家免稅及優惠券疊加", img:[], cond2027:"【國泰世華 CUBE 卡（2027/1/1～6/30）】\n• ⚠️ 12月「JCB冬日遊」已結束，請務必在 CUBE App 切回「趣旅行」\n• 切「趣旅行」：日本實體、交通卡、指定飯店最高 3.3% 無上限\n• CUBE JCB 指定門市 10% 現金回饋（至 2027/3/31，累積上限 ¥20,000）\n\n【台新黑狗／Richart 卡（2027 全年）】\n• 切「玩旅刷」：海外消費、Suica/ICOCA/PASMO 最高 3.3%（至 2027/12/31）\n• 2027/1/1～3/31 赴日用台新 Pay+ 綁 Richart 卡：新戶最高 19% 優惠＋10% 回饋\n• 成田／羽田 ANA DUTY FREE SHOP（至 2027/3/31）：刷台新卡＋優惠券現折 5%\n\n【中國信託（2027）】\n• 三井 Outlet（至 2027/6/30）：贈 ¥500 購物餐飲券＋最高 10% 折價本\n• uniopen／LINE Pay 卡 2027 新一季回饋請依中信最新公告為準\n\n【富邦 Costco 好市多卡】\n• 海外一般 1% 好多金（日本 Costco 賣場 2%）；鈦商／世界卡可查 Mastercard 海外回饋官網" },
   { id:"card_perks_sg_amex", cat:"其他・線上", name:"新加坡信用卡＆YouTrip／AE 優惠（UOB／DBS／HSBC／OCBC／Citi／YouTrip／Amex）", deal:"最高 6% 現金回饋／5 mpd／三井 ¥500 券／AE 贈品", end:"2027-07-31", area:"nationwide", stores:"日本全國實體門市、大丸松坂屋、Bic Camera、Cocokara Fine、三井 Outlet", cond:"【OCBC 365（2026/11 起升級）】\n• 月滿 S$800，海外餐飲／超市／陸上交通／加油一律 6%（月上限 S$160，扣 3.25% 費淨賺 2.75%）\n\n【YouTrip & YouTrip Perks】\n• 結帳選 JPY 一律 0% 外幣費＋批發匯率，一般購物首選\n• 開 App「Perks」領唐吉訶德（至 2027/10/1 免稅＋最高 7%）、三井 Outlet（查最新效期）及 Klook／Trip.com／Agoda／Booking 導購最高 5%～12% 回饋\n\n【HSBC 新加坡】\n• Live+ 卡：海外餐飲／購物／娛樂 5%（新戶最高 8%）\n• Revolution 卡：感應／線上旅遊購物 4 mpd（月上限 S$1,000）\n• TravelOne：外幣 2.4 mpd＋4 次貴賓室\n• HSBC Visa 三井 Outlet／DiverCity（至 2027/11/30）贈 10% 折價本＋休足時間；HSBC Mastercard Bic／東急（至 2027/3/31）最高 7%／5% OFF\n\n【UOB／DBS／Maybank／Mastercard】\n• UOB One（至 2027/1/31 需登錄）：外幣餐飲購物滿 S$2,000 最高 6%（上限 S$120）\n• UOB PRVI Miles（至 12/31）：海外實體滿 S$1,500 享 5 mpd（上限 S$4,000）\n• Maybank Horizon（至 2027/1/31）：日本外幣 3.2 mpd\n• DBS Takashimaya Amex（至 12/31）：日圓滿 S$1,000 享 5%（上限 S$150）；DBS Visa 三井 Outlet（至 2027/7/31）滿 ¥5,000 贈 ¥500 券＋折價本\n• Mastercard（需登錄 mtr.mastercardservices.com）：大丸、Bic、Cocokara Fine 滿 ¥2 萬回饋\n\n【American Express（AE 卡）】\n• Explore Japan（至 2027/1/31）：東京合作店單筆滿 ¥5,000 換原創贈品＋Bic Camera 專屬券\n\n【不建議日本主刷】\n• Citi Cash Back+（1.6%）與 DBS yuu（0.5%）因收 3.25% 外幣費，建議改刷 YouTrip／OCBC 365／HSBC Live+", how:"UOB One 與 Mastercard 務必消費前先上網登錄；AE 卡先於 Amex App 啟用 Amex Offers（日本與 JCB 合作，大多數實體店皆可刷 AE）", combo:"可與店家免稅及優惠券疊加", link:"https://www.americanexpress.com/en-sg/business/merchant/explore-japan-with-amex/", img:[], cond2027:"【OCBC 365（持續有效）】\n• 月滿 S$800，海外餐飲／超市／陸上交通／加油一律 6%（月上限 S$160，扣 3.25% 費淨賺 2.75%）\n\n【YouTrip & YouTrip Perks（持續有效）】\n• 結帳選 JPY 一律 0% 外幣費＋批發匯率，一般購物首選\n• 開 App「Perks」領唐吉訶德（至 2027/10/1 免稅＋最高 7%）、三井 Outlet（查最新效期）及 Klook／Trip.com／Agoda／Booking 導購回饋\n\n【HSBC 新加坡（持續有效）】\n• Live+ 卡：海外餐飲／購物／娛樂 5%（新戶最高 8%）\n• Revolution 卡：感應／線上旅遊購物 4 mpd（月上限 S$1,000）；TravelOne：外幣 2.4 mpd\n• HSBC Visa 三井 Outlet／DiverCity（至 2027/11/30）贈 10% 折價本＋休足時間；HSBC Mastercard Bic／東急（至 2027/3/31）最高 7%／5% OFF\n\n【UOB／DBS／Maybank／AE 卡（至 2027/1/31）】\n• UOB One（至 2027/1/31 需登錄）：外幣餐飲購物滿 S$2,000 最高 6%（上限 S$120）\n• Maybank Horizon（至 2027/1/31）：日本外幣 3.2 mpd\n• DBS Visa 三井 Outlet（至 2027/7/31）：滿 ¥5,000 贈 ¥500 券＋折價本\n• AE 卡 Explore Japan（至 2027/1/31）：東京合作店單筆滿 ¥5,000 換原創贈品＋Bic 專屬券" }
   ,{ id:"matsuya_ginza", cat:"百貨", name:"松屋銀座 Matsuya Ginza", deal:"免稅 + 95 折", end:"2027-02-28", area:"tokyo", stores:"松屋銀座（東京銀座）",

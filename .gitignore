@@ -1,0 +1,6 @@
+# Local-only scripts & workspace rules (kept out of public GitHub repo)
+*.local.*
+scripts/sync-to-nas.ps1
+.agents/rules/local-*.md
+.DS_Store
+Thumbs.db
