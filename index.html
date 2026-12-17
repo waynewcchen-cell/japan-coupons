@@ -677,7 +677,7 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
     if(cardObj) open(cardObj);
   };
 
-  let cat="全部", area="", spot="", q="", favOnly=false;
+  let cats=new Set(), areas=new Set(), spots=new Set(), q="", favOnly=false;
   let nearbyHub=null; // {hub, distKm, simulated}
   let favs = new Set(store.get("favs",[]));
   let useds = new Set(store.get("useds",[]));
@@ -718,14 +718,22 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
     const b=document.createElement("button"); b.className="chip"; b.dataset.cat=name;
     const m=CAT_META[name];
     b.innerHTML = m ? `<span class="dot" style="background:${m.color}"></span>${esc(name)}` : esc(name);
-    b.onclick=()=>{cat=name; render();}; chips.appendChild(b);
+    b.onclick=()=>{
+      if(name==="全部"){ cats.clear(); }
+      else {
+        cats.has(name)?cats.delete(name):cats.add(name);
+        if(cats.size===CATS.length-1) cats.clear();
+      }
+      render();
+    };
+    chips.appendChild(b);
   });
   const sep=document.createElement("span"); sep.className="chip-sep"; sep.setAttribute("aria-hidden","true"); chips.appendChild(sep);
   const AREAS=[["tokyo_nat","東京＋全國",I.pin],["airport","機場免稅",I.plane],["other","其他地區",I.bldg]];
   AREAS.forEach(([k,label,ic])=>{
     const b=document.createElement("button"); b.className="chip"; b.dataset.area=k;
     b.innerHTML=ic+esc(label);
-    b.onclick=()=>{area=(area===k)?"":k; nearbyHub=null; paintNearbyPanel(); render();}; chips.appendChild(b);
+    b.onclick=()=>{ areas.has(k)?areas.delete(k):areas.add(k); nearbyHub=null; paintNearbyPanel(); render(); }; chips.appendChild(b);
   });
 
   /* Chips Row 2: 7 Trip Spots with Crisp SVG Icons */
@@ -742,7 +750,7 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
   SPOTS.forEach(([k,label,ic])=>{
     const b=document.createElement("button"); b.className="chip spot"; b.dataset.spot=k;
     b.innerHTML=ic+esc(label);
-    b.onclick=()=>{spot=(spot===k)?"":k; nearbyHub=null; paintNearbyPanel(); render();}; spotsEl.appendChild(b);
+    b.onclick=()=>{ spots.has(k)?spots.delete(k):spots.add(k); nearbyHub=null; paintNearbyPanel(); render(); }; spotsEl.appendChild(b);
   });
 
   /* GPS Nearby Recommender */
@@ -782,7 +790,7 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
   function activateSim(id){
     const hub=GPS_HUBS.find(h=>h.id===id);
     if(!hub) return;
-    spot=""; area="";
+    spots.clear(); areas.clear();
     nearbyHub={hub, distKm:0.35, simulated:true};
     paintNearbyPanel();
     render();
@@ -803,7 +811,7 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
         if(dist<bestD){ bestD=dist; best=h; }
       }
       if(best && bestD <= best.r){
-        spot=""; area="";
+        spots.clear(); areas.clear();
         nearbyHub={hub:best, distKm:bestD, simulated:false};
         paintNearbyPanel();
         render();
@@ -868,7 +876,7 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
   });
   qClear.onclick=()=>{ qInput.value=""; q=""; qClear.classList.remove("show"); render(); qInput.focus(); };
   function resetAll(){
-    cat="全部"; area=""; spot=""; q=""; favOnly=false; nearbyHub=null;
+    cats.clear(); areas.clear(); spots.clear(); q=""; favOnly=false; nearbyHub=null;
     qInput.value=""; qClear.classList.remove("show");
     paintNearbyPanel(); render();
   }
@@ -950,9 +958,12 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
   };
 
   function render(){
-    chips.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.cat===cat));
-    chips.querySelectorAll("[data-area]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.area===area));
-    spotsEl.querySelectorAll("[data-spot]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.spot===spot));
+    chips.querySelectorAll("[data-cat]").forEach(b=>{
+      const isAll = b.dataset.cat==="全部";
+      b.setAttribute("aria-pressed", isAll ? cats.size===0 : cats.has(b.dataset.cat));
+    });
+    chips.querySelectorAll("[data-area]").forEach(b=>b.setAttribute("aria-pressed", areas.has(b.dataset.area)));
+    spotsEl.querySelectorAll("[data-spot]").forEach(b=>b.setAttribute("aria-pressed", spots.has(b.dataset.spot)));
     favChip.setAttribute("aria-pressed", favOnly);
     favChip.innerHTML = (favOnly?I.starF:I.starO) + (favs.size ? ` 我的最愛 (${favs.size})` : " 我的最愛");
 
@@ -961,15 +972,16 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
     document.getElementById("bnFav").classList.toggle("on-gold", favOnly);
     document.getElementById("bnFavTxt").textContent = favs.size ? `最愛 (${favs.size})` : "最愛";
 
-    const areaOk=c=>!area||(area==="tokyo_nat"?(c.area==="tokyo"||c.area==="nationwide"):c.area===area);
-    const spRule=spot?SPOTS.find(s=>s[0]===spot)[3]:null;
-    const spotOk=c=>!spRule||spRule.test(c.name+" "+c.stores+" "+c.id);
+    const matchOneArea=(c,a)=>a==="tokyo_nat"?(c.area==="tokyo"||c.area==="nationwide"):c.area===a;
+    const areaOk=c=>areas.size===0||[...areas].some(a=>matchOneArea(c,a));
+    const spRules=[...spots].map(k=>SPOTS.find(s=>s[0]===k)[3]);
+    const spotOk=c=>spRules.length===0||spRules.some(re=>re.test(c.name+" "+c.stores+" "+c.id));
     const nearRule=nearbyHub?nearbyHub.hub.re:null;
     const isNearDirect=c=>!!nearRule && nearRule.test(c.name+" "+c.stores+" "+c.id);
     const nearOk=c=>!nearRule || isNearDirect(c) || c.area==="nationwide";
 
-    const isFiltered = (cat!=="全部" || !!area || !!spot || !!q || favOnly || !!nearbyHub);
-    let items = C.filter(c=>(cat==="全部"||c.cat===cat) && areaOk(c) && spotOk(c) && nearOk(c) && (!favOnly||favs.has(c.id)) && match(c));
+    const isFiltered = (cats.size>0 || areas.size>0 || spots.size>0 || !!q || favOnly || !!nearbyHub);
+    let items = C.filter(c=>(cats.size===0||cats.has(c.cat)) && areaOk(c) && spotOk(c) && nearOk(c) && (!favOnly||favs.has(c.id)) && match(c));
     items.sort(byRank);
 
     let live=items, dead=[];
@@ -998,7 +1010,7 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
       const pinned = (!favOnly) ? live.filter(c=>favs.has(c.id)) : [];
       if(pinned.length) out += section("我的最愛", pinned, I.starF, "var(--gold-soft)", "var(--gold)", null);
       const rest = live.filter(c=>!pinned.includes(c));
-      const groups = cat==="全部" ? CATS.slice(1) : [cat];
+      const groups = cats.size ? CATS.slice(1).filter(g=>cats.has(g)) : CATS.slice(1);
       groups.forEach(g=>{
         const m=CAT_META[g];
         out += section(g, rest.filter(c=>c.cat===g), m.icon, m.bg, m.color, null);
