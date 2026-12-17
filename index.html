@@ -370,7 +370,7 @@ footer{margin:26px 0 20px;padding:18px;background:var(--surface);backdrop-filter
     <div class="search-row">
       <div class="search">
         <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="搜尋店名、地點，如 池袋、Bic、燒肉" autocomplete="off">
+        <input id="q" type="search" placeholder="搜尋店名、地點（如 池袋、Bic）" autocomplete="off">
         <button id="qClear" class="qclear" type="button" aria-label="清除搜尋">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -921,7 +921,7 @@ footer{margin:26px 0 20px;padding:18px;background:var(--surface);backdrop-filter
           <span class="badge b-${s.k}">${esc(s.t)}</span>
         </div>
       </div>
-      <div class="deal-box">${hl?`<span class="deal-hl">${esc(hl)}</span>`:""}<span class="deal">${esc(c.deal)}</span></div>
+      <div class="deal-box">${(hl && hl.toLowerCase()!==String(c.deal||"").trim().toLowerCase())?`<span class="deal-hl">${esc(hl)}</span>`:""}<span class="deal">${esc(c.deal)}</span></div>
       <dl>${detailRows(c)}</dl>
       ${c.warn?`<div class="warn">${esc(c.warn)}</div>`:""}
       ${c.tip?`<div class="tip">${esc(c.tip)}</div>`:""}
