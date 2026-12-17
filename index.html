@@ -55,7 +55,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-6;pointer-events:none;
 #bgLayer{position:fixed;inset:0;z-index:-4;pointer-events:none;background:center bottom/cover no-repeat;background-image:url(img/generated-image2.jpg);opacity:1;transition:opacity .55s ease,filter .65s ease}
 #lightLayer{position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:0;transition:opacity .65s ease,background .65s ease}
 #bgSubjectWrap{position:fixed;inset:0;z-index:-2;pointer-events:none;transition:filter .65s ease,opacity .55s ease}
-#bgSubject{position:absolute;inset:0;background:center bottom/cover no-repeat;background-image:url(img/generated-image2.jpg);-webkit-mask-image:url(img/mask-pooh-classic.png);-webkit-mask-position:center bottom;-webkit-mask-size:cover;-webkit-mask-repeat:no-repeat;mask-image:url(img/mask-pooh-classic.png);mask-position:center bottom;mask-size:cover;mask-repeat:no-repeat;opacity:0;transition:opacity .55s ease,filter .65s ease}
+#bgSubject{position:absolute;inset:0;background:center bottom/cover no-repeat;background-image:url(img/generated-image2.jpg);-webkit-mask-image:url(img/mask-pooh-classic.png?v=2);-webkit-mask-position:center bottom;-webkit-mask-size:cover;-webkit-mask-repeat:no-repeat;mask-image:url(img/mask-pooh-classic.png?v=2);mask-position:center bottom;mask-size:cover;mask-repeat:no-repeat;opacity:0;transition:opacity .55s ease,filter .65s ease}
 body.calm #bgLayer,body.calm #bgSubjectWrap{opacity:.18}
 body.calm #snowCanvas,body.calm #starCanvas,body.calm #heroStars{display:none}
 body.calm .card{background:rgba(255,255,255,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -66,17 +66,18 @@ button,a,select,input{touch-action:manipulation}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 .ico-svg{display:inline-block;flex:none;vertical-align:-2px}
 
-/* Hero — True 3-Plane Depth Compositing (Sky+Stars -> Mountains/Trees -> Foreground Skiers) */
+/* Hero — Smooth 4-Plane Depth Compositing (Sky+Stars -> Mountains -> Foreground Snow Slope -> Crisp Skiers) */
 .hero{position:relative;height:146px;background:#8aa0b8;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
 .hero-sky-base{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#c5dff4 0%,#e2eef9 100%);transition:background .65s ease}
 #heroStars{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s ease}
 .hero-bg{position:absolute;inset:0;z-index:2;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;transition:filter .65s ease,opacity .65s ease}
-.hero-sky{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .65s ease,background .65s ease}
-.hero-skiers-wrap{position:absolute;inset:0;z-index:4;pointer-events:none;transition:filter .65s ease}
-.hero-skiers{position:absolute;inset:0;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;-webkit-mask:url(img/mask-hero-skiers.png) center 38%/cover no-repeat;mask:url(img/mask-hero-skiers.png) center 38%/cover no-repeat;opacity:0;transition:opacity .55s ease,filter .65s ease}
-.hero::before{content:"";position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,rgba(16,26,40,0) 0%,rgba(16,26,40,.08) 62%,rgba(18,22,30,.52) 100%);transition:background .65s ease}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;z-index:6;background:linear-gradient(180deg,transparent,rgba(237,242,247,.94));transition:background .65s ease}
-.hero .wrap{position:relative;z-index:7;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:20px}
+.hero-slope{position:absolute;inset:0;z-index:3;pointer-events:none;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 52%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.92) 92%);mask-image:linear-gradient(180deg,transparent 0%,transparent 52%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.92) 92%);opacity:0;transition:opacity .65s ease,filter .65s ease}
+.hero-sky{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .65s ease,background .65s ease}
+.hero-skiers-wrap{position:absolute;inset:0;z-index:5;pointer-events:none;transition:filter .65s ease}
+.hero-skiers{position:absolute;inset:0;background:url(img/bg-ski.jpg) center 38%/cover no-repeat;-webkit-mask:url(img/mask-hero-skiers.png?v=2) center 38%/cover no-repeat;mask:url(img/mask-hero-skiers.png?v=2) center 38%/cover no-repeat;opacity:0;transition:opacity .55s ease,filter .65s ease}
+.hero::before{content:"";position:absolute;inset:0;z-index:6;background:linear-gradient(180deg,rgba(16,26,40,0) 0%,rgba(16,26,40,.08) 62%,rgba(18,22,30,.52) 100%);transition:background .65s ease}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;z-index:7;background:linear-gradient(180deg,transparent,rgba(237,242,247,.94));transition:background .65s ease}
+.hero .wrap{position:relative;z-index:8;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:20px}
 .hero-left{display:flex;flex-direction:column;gap:5px}
 h1{font-size:24px;font-weight:900;margin:0;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .trip-pill{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:999px}
@@ -171,18 +172,20 @@ section h2 .n{color:var(--blue);background:var(--blue-soft);font-weight:700;font
 .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .card .thumb .pill-tag{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;background:rgba(18,26,38,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .card .thumb .count2{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(18,26,38,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
-.card .cover{position:relative;width:100%;height:146px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.58);display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 48px 26px 16px;user-select:none}
-.card .cover::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 90% at 24% 18%,rgba(255,255,255,.28) 0%,rgba(255,255,255,.04) 55%,transparent 80%),linear-gradient(135deg,rgba(255,255,255,.22) 0%,transparent 48%,rgba(0,0,0,.08) 100%)}
-.card .cover.is-sign{flex-direction:column;gap:4px;text-align:center;padding:16px 46px 26px 18px}
-.card .cover.is-sign::after{content:"";position:absolute;inset:9px;border-radius:10px;border:1px solid rgba(255,255,255,.26);pointer-events:none}
-.cov-logo{position:relative;z-index:2;width:74px;height:74px;flex:none;border-radius:18px;background:#fff;padding:7px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,23,42,.18),0 1px 4px rgba(0,0,0,.1);overflow:hidden}
+.card .cover{position:relative;width:100%;height:146px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.58);display:flex;align-items:center;justify-content:flex-start;gap:16px;padding:0 48px 0 0;user-select:none}
+.card .cover::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 85% 90% at 24% 18%,rgba(255,255,255,.18) 0%,rgba(255,255,255,.03) 55%,transparent 80%),linear-gradient(135deg,rgba(255,255,255,.16) 0%,transparent 48%,rgba(0,0,0,.06) 100%)}
+.card .cover.is-sign{flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:14px 46px 24px 16px}
+.card .cover.is-sign::after{content:"";position:absolute;inset:8px;border-radius:10px;border:1px solid rgba(255,255,255,.24);pointer-events:none}
+.cov-logo{position:relative;z-index:1;width:146px;height:146px;flex:none;background:#fff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:2px 0 14px rgba(15,23,42,.12)}
 .cov-logo img{width:100%;height:100%;object-fit:contain;display:block}
-.cov-txt{position:relative;z-index:2;display:flex;flex-direction:column;gap:3px;min-width:0}
-.cov-title{font-size:21px;font-weight:900;line-height:1.15;letter-spacing:.03em;text-shadow:0 1px 2px rgba(0,0,0,.08)}
-.card .cover.is-sign .cov-title{font-size:28px;letter-spacing:.08em;text-shadow:0 2px 10px rgba(0,0,0,.24)}
-.card .cover.is-sign .cov-title.sm{font-size:22px;letter-spacing:.04em}
+.cov-txt{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 0 18px}
+.card .cover.is-sign .cov-txt{padding:0}
+.cov-title{font-size:22px;font-weight:900;line-height:1.15;letter-spacing:.03em;text-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card .cover.is-sign .cov-title{font-size:30px;letter-spacing:.08em;text-shadow:0 2px 10px rgba(0,0,0,.24)}
+.card .cover.is-sign .cov-title.sm{font-size:23px;letter-spacing:.04em}
 .cov-sub{font-size:11.5px;font-weight:800;letter-spacing:.08em;opacity:.84;line-height:1.2}
-.card .cover .pill-tag{position:absolute;left:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;background:rgba(18,26,38,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:10.5px;font-weight:700;padding:2.5px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.card .cover .pill-tag{position:absolute;right:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;background:rgba(18,26,38,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:10.5px;font-weight:700;padding:2.5px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.card .cover.is-sign .pill-tag{left:8px;right:auto}
 
 .star{position:absolute;top:7px;right:7px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.92);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(238,246,255,.78));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1.5px 1px #fff,0 3px 10px rgba(24,48,80,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#988f85;padding:0;transition:transform .14s,color .14s,box-shadow .14s}
 .star:active{transform:scale(.88)}
@@ -213,8 +216,8 @@ dd{margin:0;white-space:pre-line;color:var(--ink-2)}
 /* Compact List View */
 .grid.list-mode{grid-template-columns:1fr;gap:8px}
 .grid.list-mode .card{flex-direction:row;align-items:center;padding:10px 48px 10px 12px;gap:12px;border-radius:14px}
-.grid.list-mode .card .thumb,.grid.list-mode .card .cover{width:64px;height:64px;flex:none;border-radius:12px;border:1px solid var(--line);padding:4px;justify-content:center;gap:0}
-.grid.list-mode .card .cover .cov-logo{width:50px;height:50px;border-radius:10px;padding:4px;box-shadow:none}
+.grid.list-mode .card .thumb,.grid.list-mode .card .cover{width:64px;height:64px;flex:none;border-radius:12px;border:1px solid var(--line);padding:0;justify-content:center;gap:0}
+.grid.list-mode .card .cover .cov-logo{width:64px;height:64px;border-radius:0;padding:0;box-shadow:none}
 .grid.list-mode .card .cover.has-logo .cov-txt,.grid.list-mode .card .cover .cov-sub,.grid.list-mode .card .cover .pill-tag,.grid.list-mode .card .cover.is-sign::after{display:none}
 .grid.list-mode .card .cover.is-sign .cov-title{font-size:13.5px;letter-spacing:0;text-align:center}
 .grid.list-mode .card .cover.is-sign .cov-title.sm{font-size:11px}
@@ -266,10 +269,11 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
 .vbar button.vused.on{background:var(--green-soft);border-color:var(--green);color:var(--green)}
 .vscroll{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px}
 .vmeta{max-width:680px;margin:0 auto 14px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.vmeta-cover{position:relative;min-height:118px;overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:14px 18px}
-.vmeta-cover::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 90% at 22% 16%,rgba(255,255,255,.26) 0%,transparent 75%)}
-.vmeta-cover .cov-logo{width:66px;height:66px;border-radius:16px;padding:6px}
-.vmeta-cover-in{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;min-width:0}
+.vmeta-cover{position:relative;min-height:118px;overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px 0 0}
+.vmeta-cover.is-sign-v{padding:14px 18px}
+.vmeta-cover::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 80% 90% at 22% 16%,rgba(255,255,255,.18) 0%,transparent 75%)}
+.vmeta-cover .cov-logo{width:118px;height:118px;border-radius:0;padding:0;box-shadow:2px 0 12px rgba(0,0,0,.12)}
+.vmeta-cover-in{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 0}
 .vmeta-cover-cat{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;align-self:flex-start;background:rgba(15,23,42,.56);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .vmeta-cover-title{font-size:20px;font-weight:900;line-height:1.22}
 .vmeta-cover-sub{font-size:11.5px;font-weight:700;letter-spacing:.08em;opacity:.85}
@@ -358,15 +362,20 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
   .card{border-radius:14px}
   .card .thumb{height:98px}
   .card .thumb .pill-tag,.card .thumb .count2{font-size:10px;padding:2px 6px;bottom:5px}
-  .card .cover{height:98px;padding:10px 42px 22px 9px;gap:7px}
-  .card .cover.is-sign{padding:10px 40px 22px 10px;gap:2px}
-  .card .cover.is-sign::after{inset:6px;border-radius:8px}
-  .cov-logo{width:44px;height:44px;border-radius:11px;padding:4px}
+  .card .cover{height:100px;padding:0 38px 0 0;gap:7px}
+  .card .cover.is-sign{padding:8px 36px 20px 8px;gap:2px}
+  .card .cover.is-sign::after{display:none}
+  .cov-logo{width:92px;height:100px;border-radius:0;padding:0}
+  .cov-txt{padding:8px 0 22px}
   .cov-title{font-size:13px;letter-spacing:0;overflow-wrap:anywhere}
-  .card .cover.is-sign .cov-title{font-size:18px;letter-spacing:.04em}
-  .card .cover.is-sign .cov-title.sm{font-size:14.5px;letter-spacing:.02em}
-  .cov-sub{font-size:8.5px;letter-spacing:.03em;overflow-wrap:anywhere}
-  .card .cover .pill-tag{font-size:9.5px;padding:2px 6px;bottom:5px;left:6px}
+  .card .cover.is-sign .cov-title{font-size:20px;letter-spacing:.04em}
+  .card .cover.is-sign .cov-title.sm{font-size:15.5px;letter-spacing:.02em}
+  .cov-sub{font-size:8.5px;letter-spacing:.02em;overflow-wrap:anywhere}
+  .card .cover .pill-tag{font-size:9px;padding:1.5px 6px;bottom:4px;right:5px}
+  .card .cover.is-sign .pill-tag{left:6px;right:auto}
+  .vmeta-cover{min-height:94px;gap:11px;padding:0 14px 0 0}
+  .vmeta-cover.is-sign-v{padding:10px 14px}
+  .vmeta-cover .cov-logo{width:94px;height:94px}
   .star{top:5px;right:5px;width:34px;height:34px}
   .body{padding:9px 10px 10px;gap:4px}
   .row1{flex-direction:column;gap:4px}
@@ -420,11 +429,11 @@ html[data-sky="dawn"] #bgLayer{
   mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.84) 58%,#000 78%);
 }
 html[data-sky="dawn"] #bgSubjectWrap{
-  filter:drop-shadow(-3px -2px 8px rgba(255,204,178,.58));
+  filter:drop-shadow(-3px -2px 16px rgba(255,204,178,.28));
 }
 html[data-sky="dawn"] #bgSubject{
   opacity:1;
-  filter:brightness(1.02) contrast(1.05) saturate(1.06) sepia(.03);
+  filter:brightness(1.01) contrast(1.04) saturate(1.05) sepia(.03);
 }
 html[data-sky="dawn"] #starCanvas,
 html[data-sky="dawn"] #heroStars{opacity:.48}
@@ -442,16 +451,20 @@ html[data-sky="dawn"] .hero-bg{
   mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;
   filter:brightness(.92) contrast(1.06) saturate(1.12) sepia(.14) hue-rotate(-10deg);
 }
+html[data-sky="dawn"] .hero-slope{
+  opacity:1;
+  filter:brightness(.97) contrast(1.04) saturate(1.08) sepia(.07);
+}
 html[data-sky="dawn"] .hero-sky{
   opacity:1;
   background:radial-gradient(circle at 38% 24%,rgba(255,224,190,.42) 0%,rgba(255,178,166,.16) 32%,transparent 60%);
 }
 html[data-sky="dawn"] .hero-skiers-wrap{
-  filter:drop-shadow(-3px -1px 6px rgba(255,214,188,.62));
+  filter:drop-shadow(-3px -1px 14px rgba(255,214,188,.26));
 }
 html[data-sky="dawn"] .hero-skiers{
   opacity:1;
-  filter:brightness(1.03) contrast(1.06) saturate(1.08) sepia(.04);
+  filter:brightness(1.01) contrast(1.05) saturate(1.06) sepia(.04);
 }
 html[data-sky="dawn"] .hero::after{
   background:linear-gradient(180deg,transparent,rgba(245,228,225,.82));
@@ -489,11 +502,11 @@ html[data-sky="dusk"] #bgLayer{
   mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.14) 28%,rgba(0,0,0,.84) 56%,#000 78%);
 }
 html[data-sky="dusk"] #bgSubjectWrap{
-  filter:drop-shadow(-4px -2px 11px rgba(255,176,102,.68));
+  filter:drop-shadow(-4px -2px 18px rgba(255,176,102,.32));
 }
 html[data-sky="dusk"] #bgSubject{
   opacity:1;
-  filter:brightness(.98) contrast(1.08) saturate(1.10) sepia(.08);
+  filter:brightness(.96) contrast(1.07) saturate(1.08) sepia(.08);
 }
 html[data-sky="dusk"] #lightLayer{
   opacity:1;
@@ -509,16 +522,20 @@ html[data-sky="dusk"] .hero-bg{
   mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;
   filter:brightness(.76) contrast(1.14) saturate(1.28) sepia(.30) hue-rotate(-15deg);
 }
+html[data-sky="dusk"] .hero-slope{
+  opacity:1;
+  filter:brightness(.86) contrast(1.10) saturate(1.16) sepia(.16);
+}
 html[data-sky="dusk"] .hero-sky{
   opacity:1;
   background:radial-gradient(circle at 38% 28%,rgba(255,184,98,.48) 0%,rgba(244,122,86,.20) 32%,transparent 62%);
 }
 html[data-sky="dusk"] .hero-skiers-wrap{
-  filter:drop-shadow(-3px -1px 7px rgba(255,188,112,.72));
+  filter:drop-shadow(-3px -1px 16px rgba(255,188,112,.30));
 }
 html[data-sky="dusk"] .hero-skiers{
   opacity:1;
-  filter:brightness(.98) contrast(1.10) saturate(1.12) sepia(.09);
+  filter:brightness(.95) contrast(1.08) saturate(1.10) sepia(.08);
 }
 html[data-sky="dusk"] .hero::after{
   background:linear-gradient(180deg,transparent,rgba(226,174,146,.58));
@@ -579,28 +596,28 @@ html[data-sky="night"] body::before{
 }
 /* Background Plane: Upper watercolor sky replaced by starry night; lower snowfield gently moonlit */
 html[data-sky="night"] #bgLayer{
-  opacity:.82;
-  filter:brightness(.40) contrast(1.18) saturate(.76) hue-rotate(16deg);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 32%,rgba(0,0,0,.38) 56%,rgba(0,0,0,.88) 78%,#000 94%);
-  mask-image:linear-gradient(180deg,transparent 0%,transparent 32%,rgba(0,0,0,.38) 56%,rgba(0,0,0,.88) 78%,#000 94%);
+  opacity:.86;
+  filter:brightness(.48) contrast(1.14) saturate(.80) hue-rotate(14deg);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 34%,rgba(0,0,0,.32) 56%,rgba(0,0,0,.84) 76%,#000 92%);
+  mask-image:linear-gradient(180deg,transparent 0%,transparent 34%,rgba(0,0,0,.32) 56%,rgba(0,0,0,.84) 76%,#000 92%);
 }
-/* Foreground Subject Plane: Pooh, flags, reindeer, onsen, ramen stay CRISP, CLEAR & moonlit-rimmed! */
+/* Foreground Subject Plane: Pooh, flags, reindeer, onsen, ramen stay CRISP & softly blended (zero sticker glow!) */
 html[data-sky="night"] #bgSubjectWrap{
-  filter:drop-shadow(-3px -3px 12px rgba(164,216,255,.52)) drop-shadow(0 0 3px rgba(214,238,255,.32));
+  filter:drop-shadow(-4px -3px 20px rgba(140,196,255,.26));
 }
 html[data-sky="night"] #bgSubject{
   opacity:1;
-  filter:brightness(.92) contrast(1.10) saturate(1.03);
+  filter:brightness(.88) contrast(1.08) saturate(1.01);
 }
 html[data-sky="night"] #starCanvas,
 html[data-sky="night"] #heroStars{opacity:1}
 html[data-sky="night"] #lightLayer{
   opacity:1;
   background:
-    radial-gradient(ellipse 68% 48% at 38% 8%,rgba(164,214,255,.22) 0%,rgba(88,142,224,.09) 46%,transparent 74%),
-    linear-gradient(180deg,rgba(4,10,24,.32) 0%,transparent 52%,rgba(4,10,24,.26) 100%);
+    radial-gradient(ellipse 68% 48% at 38% 8%,rgba(164,214,255,.20) 0%,rgba(88,142,224,.08) 46%,transparent 74%),
+    linear-gradient(180deg,rgba(4,10,24,.30) 0%,transparent 52%,rgba(4,10,24,.24) 100%);
 }
-/* Hero 3-Plane Night Lighting: Starry Sky + Valley Moon -> Deep Moonlit Mountains -> Bright Crisp Skiers! */
+/* Hero 4-Plane Smooth Night Lighting: Starry Sky -> Deep Mountains (0.48) -> Moonlit Slope (0.64) -> Crisp Skiers (0.82) */
 html[data-sky="night"] .hero{background:#050b1c}
 html[data-sky="night"] .hero-sky-base{
   background:linear-gradient(180deg,#030714 0%,#081430 52%,#142852 100%);
@@ -608,18 +625,22 @@ html[data-sky="night"] .hero-sky-base{
 html[data-sky="night"] .hero-bg{
   -webkit-mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;
   mask:url(img/mask-hero-land.png) center 38%/cover no-repeat;
-  filter:brightness(.44) contrast(1.22) saturate(.74) hue-rotate(18deg);
+  filter:brightness(.48) contrast(1.18) saturate(.78) hue-rotate(16deg);
+}
+html[data-sky="night"] .hero-slope{
+  opacity:1;
+  filter:brightness(.64) contrast(1.12) saturate(.88) hue-rotate(10deg);
 }
 html[data-sky="night"] .hero-sky{
   opacity:1;
-  background:radial-gradient(circle at 38% 24%,rgba(196,228,255,.24) 0%,rgba(116,168,242,.09) 28%,transparent 56%);
+  background:radial-gradient(circle at 38% 24%,rgba(196,228,255,.22) 0%,rgba(116,168,242,.08) 28%,transparent 56%);
 }
 html[data-sky="night"] .hero-skiers-wrap{
-  filter:drop-shadow(-3px -2px 8px rgba(176,222,255,.64)) drop-shadow(0 0 2px rgba(226,244,255,.42));
+  filter:drop-shadow(-4px -2px 16px rgba(148,204,255,.22));
 }
 html[data-sky="night"] .hero-skiers{
   opacity:1;
-  filter:brightness(.88) contrast(1.14) saturate(.98);
+  filter:brightness(.82) contrast(1.12) saturate(.96);
 }
 html[data-sky="night"] .hero::before{
   background:linear-gradient(90deg,rgba(4,9,22,.48) 0%,rgba(4,9,22,.14) 44%,rgba(4,9,22,0) 70%),linear-gradient(180deg,transparent 0%,transparent 64%,rgba(6,12,26,.68) 100%);
@@ -860,6 +881,7 @@ html[data-sky="night"] #installClose{color:#4b5e80}
   <div class="hero-sky-base" aria-hidden="true"></div>
   <canvas id="heroStars" aria-hidden="true"></canvas>
   <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-slope" aria-hidden="true"></div>
   <div class="hero-sky" aria-hidden="true"></div>
   <div class="hero-skiers-wrap" aria-hidden="true"><div class="hero-skiers"></div></div>
   <div class="wrap">
@@ -1444,7 +1466,7 @@ html[data-sky="night"] #installClose{color:#4b5e80}
       const im=new Image();
       im.onload=()=>{
         const bgUrl=`url("${encodeURI(tryList[i])}")`;
-        const mUrl=`url("img/${i===2?"mask-pooh-classic.png":maskFile}")`;
+        const mUrl=`url("img/${i===2?"mask-pooh-classic.png":maskFile}?v=2")`;
         if(bgLayer) bgLayer.style.backgroundImage=bgUrl;
         if(bgSubject){
           bgSubject.style.backgroundImage=bgUrl;
@@ -1842,7 +1864,7 @@ html[data-sky="night"] #installClose{color:#4b5e80}
     const linkLabel=c.link&&/\.pdf($|\?)/i.test(c.link)?"開啟內建 PDF 券面":(c.id==="donki"?"開啟唐吉訶德電子券":"開啟官方優惠券頁面");
     const bv = !hasImg ? getBrandVisual(c) : null;
     const topBanner = !hasImg
-      ? `<div class="vmeta-cover" style="background:${bv.bg};color:${bv.fg}">${bv.type==="logo"?`<div class="cov-logo"><img src="img/logos/${bv.file}" alt="${esc(c.name)} LOGO"></div>`:""}<div class="vmeta-cover-in"><span class="vmeta-cover-cat">${cm.icon} ${esc(c.cat)}｜${esc(AREA[c.area]||"")}</span><div class="vmeta-cover-title">${esc(c.name)}</div>${bv.sub?`<div class="vmeta-cover-sub">${esc(bv.sub)}</div>`:""}</div></div>`
+      ? `<div class="vmeta-cover ${bv.type==="logo"?"":"is-sign-v"}" style="background:${bv.bg};color:${bv.fg}">${bv.type==="logo"?`<div class="cov-logo"><img src="img/logos/${bv.file}" alt="${esc(c.name)} LOGO"></div>`:""}<div class="vmeta-cover-in"><span class="vmeta-cover-cat">${cm.icon} ${esc(c.cat)}｜${esc(AREA[c.area]||"")}</span><div class="vmeta-cover-title">${esc(c.name)}</div>${bv.sub?`<div class="vmeta-cover-sub">${esc(bv.sub)}</div>`:""}</div></div>`
       : "";
     const actions = (c.link || hasImg)
       ? `<div class="vactions">${c.link?`<a class="vbtn ${!hasImg?"full":""}" href="${c.link}" target="_blank" rel="noopener">${linkLabel} ${I.ext}</a>`:""}${hasImg?`<button type="button" class="vbtn sec" id="vZoomBtn">${I.zoom} 放大掃碼模式</button>`:""}</div>`
