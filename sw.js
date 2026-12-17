@@ -1,10 +1,15 @@
-const SHELL = "japan-coupons-shell-v73";
+const SHELL = "japan-coupons-shell-v74";
 const IMG = "japan-coupons-img";
 const CORE = ["./", "./index.html", "./data.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(
-    caches.open(SHELL).then(c => Promise.allSettled(CORE.map(u => c.add(u))))
+    caches.open(SHELL).then(c => Promise.allSettled(
+      CORE.map(async u => {
+        const res = await fetch(new Request(u, { cache: "no-cache" }));
+        if (res.ok) await c.put(u, res);
+      })
+    ))
   );
   self.skipWaiting();
 });
@@ -37,7 +42,7 @@ self.addEventListener("fetch", e => {
   e.respondWith(
     caches.open(SHELL).then(async cache => {
       const cached = await cache.match(e.request, { ignoreSearch: true });
-      const net = fetch(e.request).then(async res => {
+      const net = fetch(new Request(e.request, { cache: "no-cache" })).then(async res => {
         if (res.ok) {
           if (cached) {
             const [a, b] = await Promise.all([cached.clone().text(), res.clone().text()]);
