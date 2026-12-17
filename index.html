@@ -142,6 +142,33 @@ header{position:sticky;top:0;z-index:6;background:var(--glass);backdrop-filter:b
 .wx-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .wx-actions button{flex:1;min-width:130px;font:inherit;font-size:12.5px;font-weight:800;padding:9px 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--blue-soft);color:var(--blue);cursor:pointer}
 .card-mini-btn{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border:1px solid rgba(30,78,121,.2);border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.card-mini-btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.vnote-box{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line-strong);display:flex;flex-direction:column;gap:6px}
+.vnote-hd{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--ink)}
+.vnote-in{width:100%;font:inherit;font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.88);color:var(--ink);resize:vertical;min-height:54px}
+.vnote-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted)}
+.vnote-save{font:inherit;font-size:12px;font-weight:700;padding:5px 12px;border-radius:9px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.vmap-box{max-width:680px;margin:14px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.vmap-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.vmap-hd b{font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:5px;color:var(--ink)}
+.vmap-go{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#fff;background:var(--blue);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.vmap-frame{width:100%;height:210px;border:0;display:block;background:#eef3f8}
+.vmap-off{padding:12px 14px;font-size:12.5px;color:var(--muted)}
+.cust-tools{width:100%;padding-top:10px;margin-top:4px;border-top:1px dashed var(--line-strong);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cust-tools-lbl{font-size:12.5px;font-weight:800;color:var(--ink);margin-right:2px}
+.sheet-scroll{max-height:74vh;overflow-y:auto;padding-right:2px}
+.f-grp{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
+.f-grp label{font-size:12px;font-weight:700;color:var(--muted)}
+.f-grp input,.f-grp select,.f-grp textarea{width:100%;font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f-btn{font:inherit;font-size:13.5px;font-weight:800;padding:10px 14px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;width:100%}
+.f-btn.sec{background:var(--blue-soft);color:var(--blue);border:1px solid rgba(30,78,121,.22)}
+.wx-city-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.wx-city-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:#f7f4ee;border:1px solid var(--line);font-size:13px;font-weight:700}
+.wx-city-acts{display:flex;gap:4px}
+.wx-city-acts button{font:inherit;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer}
+.wx-presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.wx-presets button{font:inherit;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer}
 
 .nearby-panel{display:none;padding:12px 14px;border-radius:16px;background:var(--surface);backdrop-filter:blur(12px);border:1.5px solid rgba(30,78,121,.28);box-shadow:var(--shadow)}
 .nearby-panel.show{display:block}
@@ -748,6 +775,16 @@ html[data-sky="night"] .card-mini-btn{
   border-color:rgba(125,211,252,.28);
   color:#bae6fd;
 }
+html[data-sky="night"] .card-mini-btn.on{
+  background:#38bdf8;color:#061224;border-color:#38bdf8;
+}
+html[data-sky="night"] .vmap-box{background:#111d36;border-color:rgba(184,228,244,.28)}
+html[data-sky="night"] .vmap-hd b{color:var(--ink)}
+html[data-sky="night"] .wx-city-item{background:#172748;border-color:rgba(168,204,255,.22)}
+html[data-sky="night"] .wx-city-acts button,html[data-sky="night"] .wx-presets button,
+html[data-sky="night"] .f-grp input,html[data-sky="night"] .f-grp select,html[data-sky="night"] .f-grp textarea{
+  background:#0b1529;color:var(--ink);border-color:rgba(168,204,255,.26);
+}
 html[data-sky="night"] .count{
   background:rgba(16,28,52,.82);
   border-color:rgba(168,204,255,.22);
@@ -1067,6 +1104,15 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
           加到手機桌面（安裝 App）
         </button>
       </div>
+      <div class="cust-tools">
+        <span class="cust-tools-lbl">個人客製化：</span>
+        <button class="chip" id="addCustomBtn" type="button">＋ 新增我的優惠券</button>
+        <button class="chip" id="manageCitiesBtn" type="button">⚙ 氣候顯示地區</button>
+        <button class="chip" id="exportBackupBtn" type="button">匯出備份</button>
+        <button class="chip" id="importBackupBtn" type="button">匯入還原</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+        <span style="font-size:11.5px;color:var(--muted)">（更換電腦或手機前，點「匯出備份」即可跨裝置還原）</span>
+      </div>
     </div>
     <div class="upd" id="upd"></div>
     <div class="disc">本頁為個人興趣製作，僅供自家旅遊備忘使用，請勿轉發或分享給他人。內容整理自公開資訊，不代表任何店家或品牌，圖片與標誌版權屬原權利人所有。</div>
@@ -1182,8 +1228,76 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     <div id="wxModalBody"></div>
     <div class="wx-actions">
       <button type="button" id="wxGoMadarao">看斑尾・Tangram 券 ↗</button>
-      <button type="button" id="wxGoCard">看信用卡優惠總表 ↗</button>
+      <button type="button" id="wxGoCard">看刷卡總表（台＋新）↗</button>
+      <button type="button" id="wxOpenCities">⚙ 管理顯示城市</button>
     </div>
+  </div>
+</div>
+
+<!-- Custom Weather Cities Modal -->
+<div class="sheet-bg" id="cityModal" role="dialog" aria-modal="true" aria-label="自訂氣候顯示地區">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <b>⚙ 自訂氣候顯示地區</b>
+      <button type="button" class="sheet-close" id="cityClose" aria-label="關閉">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-scroll">
+      <div class="wx-city-list" id="wxCityList"></div>
+      <div class="f-grp">
+        <label>快速加入常用地區</label>
+        <div class="wx-presets" id="wxCityPresets"></div>
+      </div>
+      <div class="f-grp">
+        <label>搜尋其他城市（英文或羅馬拼音，如 Karuizawa, Kyoto, Taipei）</label>
+        <div style="display:flex;gap:6px">
+          <input id="cityQuery" type="text" placeholder="輸入城市名稱…">
+          <button type="button" class="f-btn sec" id="citySearchBtn" style="width:auto;padding:8px 14px">搜尋</button>
+        </div>
+        <div id="cityResults" class="wx-presets"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Custom Coupon Modal -->
+<div class="sheet-bg" id="customModal" role="dialog" aria-modal="true" aria-label="新增或編輯自訂優惠券">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <b id="customModalTitle">＋ 新增我的優惠券／備忘</b>
+      <button type="button" class="sheet-close" id="customClose" aria-label="關閉">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="customForm" class="sheet-scroll">
+      <input type="hidden" id="cfId">
+      <div class="f-grp"><label>店名 / 標題 *</label><input id="cfName" required placeholder="例如：松本清 池袋東口店"></div>
+      <div class="f-row">
+        <div class="f-grp"><label>分類</label><select id="cfCat"></select></div>
+        <div class="f-grp"><label>地區</label><select id="cfArea"><option value="tokyo">東京</option><option value="airport">機場</option><option value="nationwide">全國連鎖</option><option value="other">東京以外</option></select></div>
+      </div>
+      <div class="f-row">
+        <div class="f-grp"><label>折扣 / 優惠 *</label><input id="cfDeal" required placeholder="例如：免稅 + 7% OFF"></div>
+        <div class="f-grp"><label>有效期限</label><input id="cfEnd" type="date"></div>
+      </div>
+      <div class="f-grp"><label>適用門市 / 地點</label><input id="cfStores" placeholder="例如：池袋、新宿、全國門市"></div>
+      <div class="f-grp"><label>條件與使用說明</label><textarea id="cfCond" rows="2" placeholder="例如：滿 ¥5,000 免稅、結帳出示條碼"></textarea></div>
+      <div class="f-grp"><label>官方連結（選填）</label><input id="cfLink" type="url" placeholder="https://..."></div>
+      <div class="f-grp">
+        <label>上傳券面截圖（選填，自動壓縮省空間）</label>
+        <input id="cfImgFile" type="file" accept="image/*">
+        <div id="cfImgPreview" style="margin-top:6px;display:none;align-items:center;gap:8px">
+          <img id="cfImgThumb" src="" alt="" style="height:56px;border-radius:8px;border:1px solid var(--line)">
+          <button type="button" id="cfImgClear" class="wx-city-acts" style="border:1px solid var(--line-strong);border-radius:8px;padding:4px 10px;background:#fff;cursor:pointer">移除圖片</button>
+        </div>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px" id="storageMeter"></div>
+      <div style="display:flex;gap:8px">
+        <button type="submit" class="f-btn">儲存優惠券</button>
+        <button type="button" id="cfDelete" class="f-btn sec" style="display:none;width:auto;padding:10px 14px;color:var(--red)">刪除</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -1216,9 +1330,10 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
 <script src="data.js"></script>
 <script>
 (function(){
-  const C = window.COUPONS, T = window.TRIP || {};
+  const BASE_C = window.COUPONS;
   const _is2027 = new Date().toISOString().slice(0,10) >= "2027-01-01";
-  if(_is2027) C.forEach(c=>{ if(c.cond2027) c.cond=c.cond2027; if(c.tip2027!==undefined) c.tip=c.tip2027; if(c.deal2027) c.deal=c.deal2027; });
+  if(_is2027) BASE_C.forEach(c=>{ if(c.cond2027) c.cond=c.cond2027; if(c.tip2027!==undefined) c.tip=c.tip2027; if(c.deal2027) c.deal=c.deal2027; });
+  let C = [];
 
   /* Crisp Consistent SVG Icon Set (stroke-width 2, aria-hidden) */
   const ico = (path, sz=14) => `<svg class="ico-svg" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
@@ -1301,30 +1416,67 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     if(days <= 14) return {k:"soon", t:(days===0?"今天到期":"剩 "+days+" 天")+"・"+fmt(c.end), rank:1};
     return {k:"ok", t:"至 "+fmt(c.end), rank:2};
   }
-  C.forEach(c=>{
-    c._s = status(c);
-    if(c.area==="other" && c._s.k!=="dead") c._s.rank+=5;
-  });
+  const T = window.TRIP || {};
+  let customCoupons = store.get("customCoupons_v1", []);
+  let cardNotes = store.get("cardNotes_v1", {});
+  function rebuildCoupons(){
+    C = [...customCoupons.map(x=>({...x, isCustom:true})), ...BASE_C];
+    C.forEach(c=>{
+      c._s = status(c);
+      if(c.area==="other" && c._s.k!=="dead") c._s.rank+=5;
+    });
+  }
+  rebuildCoupons();
 
   document.getElementById("tripLabel").innerHTML = I.snow + " " + esc(T.label || "日本自由行優惠夾");
   document.getElementById("today").textContent = "今天 " + today.getFullYear()+"/"+(today.getMonth()+1)+"/"+today.getDate();
   document.getElementById("upd").textContent = T.updated ? "資料更新日期：" + fmt(T.updated) : "";
 
-  /* Quick Credit Card Summary button + Madarao Snow & Local/Tokyo Weather Ticker */
-  document.getElementById("cardMiniBtn").onclick = ()=>{
-    const cardObj = C.find(x=>x.id==="card_perks_2027");
-    if(cardObj) open(cardObj);
-  };
+  /* Quick Credit Card Summary (Dual TW + SG cards) + Customizable Weather Ticker */
+  let cardsOnly = false;
+  const cardMiniBtn = document.getElementById("cardMiniBtn");
+  function activateCardsOnly(){
+    cardsOnly = !cardsOnly;
+    if(cardsOnly){ cats.clear(); areas.clear(); spots.clear(); favOnly=false; nearbyHub=null; paintNearbyPanel(); }
+    cardMiniBtn.classList.toggle("on", cardsOnly);
+    render();
+    if(cardsOnly) window.scrollTo({top:180,behavior:"smooth"});
+  }
+  cardMiniBtn.onclick = activateCardsOnly;
 
   const wxIco=document.getElementById("wxIco"), wxCopy=document.getElementById("wxCopy"),
         wxTitle=document.getElementById("wxTitle"), wxSub=document.getElementById("wxSub"),
         wxSwitch=document.getElementById("wxSwitch"), wxSwitchTxt=document.getElementById("wxSwitchTxt"),
-        wxD0=document.getElementById("wxD0"), wxD1=document.getElementById("wxD1"),
-        wxModal=document.getElementById("wxModal"), wxModalBody=document.getElementById("wxModalBody");
+        wxDotsEl=document.querySelector(".wx-dots"),
+        wxModal=document.getElementById("wxModal"), wxModalBody=document.getElementById("wxModalBody"),
+        cityModal=document.getElementById("cityModal"), wxCityList=document.getElementById("wxCityList"),
+        wxCityPresets=document.getElementById("wxCityPresets"), cityQuery=document.getElementById("cityQuery"),
+        cityResults=document.getElementById("cityResults");
 
-  const WX_MADARAO = {label:"斑尾高原", lat:36.8540, lng:138.2950, isSki:true};
-  let wxLocalTarget = {label:"東京", lat:35.6812, lng:139.7671, isSki:false};
-  let wxSlide = 0, wxData = {madarao:null, local:null}, wxTimer = null;
+  const DEFAULT_CITIES = [
+    {id:"madarao", label:"斑尾高原", lat:36.8540, lng:138.2950, isSki:true},
+    {id:"tokyo",   label:"東京",     lat:35.6812, lng:139.7671, isSki:false, followGps:true}
+  ];
+  const PRESET_CITIES = [
+    {id:"madarao",   label:"斑尾高原", lat:36.8540, lng:138.2950, isSki:true},
+    {id:"tokyo",     label:"東京",     lat:35.6812, lng:139.7671, isSki:false, followGps:true},
+    {id:"karuizawa", label:"輕井澤",   lat:36.3480, lng:138.6345, isSki:true},
+    {id:"narita",    label:"成田機場", lat:35.7720, lng:140.3929, isSki:false},
+    {id:"osaka",     label:"大阪",     lat:34.6937, lng:135.5023, isSki:false},
+    {id:"sapporo",   label:"札幌",     lat:43.0618, lng:141.3545, isSki:true},
+    {id:"taipei",    label:"台北",     lat:25.0330, lng:121.5654, isSki:false},
+    {id:"singapore", label:"新加坡",   lat:1.3521,  lng:103.8198, isSki:false}
+  ];
+  let wxCities = store.get("wxCities_v1", null);
+  if(!Array.isArray(wxCities) || !wxCities.length) wxCities = DEFAULT_CITIES.map(x=>({...x}));
+  let wxGpsOverride = null; // {label, lat, lng} when GPS/sim active
+  let wxSlide = 0, wxDataMap = {}, wxTimer = null;
+
+  function activeCityAt(idx){
+    const c = wxCities[idx] || wxCities[0];
+    if(c.followGps && wxGpsOverride) return {...c, label:wxGpsOverride.label, lat:wxGpsOverride.lat, lng:wxGpsOverride.lng};
+    return c;
+  }
 
   function wmoText(code){
     if(code===0) return "晴朗";
@@ -1346,7 +1498,7 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     const key = `wxCache_${target.lat.toFixed(2)}_${target.lng.toFixed(2)}`;
     const cached = store.get(key, null);
     if(cached && (Date.now() - cached.ts) < 1800000) return cached.data;
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lng}&current=temperature_2m,weather_code,snow_depth&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&forecast_days=3&timezone=Asia%2FTokyo`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lng}&current=temperature_2m,weather_code,snow_depth&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&forecast_days=3&timezone=auto`;
     try{
       const r = await fetch(url);
       if(!r.ok) throw new Error("wx");
@@ -1359,19 +1511,19 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   }
 
   function paintWxBanner(animate){
-    const useMadarao = (wxSlide === 0);
-    const target = useMadarao ? WX_MADARAO : wxLocalTarget;
-    const d = useMadarao ? wxData.madarao : wxData.local;
-    wxD0.classList.toggle("on", useMadarao);
-    wxD1.classList.toggle("on", !useMadarao);
-    wxSwitchTxt.textContent = useMadarao ? wxLocalTarget.label : "斑尾雪況";
+    if(wxSlide >= wxCities.length) wxSlide = 0;
+    const target = activeCityAt(wxSlide);
+    const nextTarget = activeCityAt((wxSlide + 1) % wxCities.length);
+    const d = wxDataMap[`${target.lat.toFixed(2)}_${target.lng.toFixed(2)}`];
+    wxDotsEl.innerHTML = wxCities.map((_,i)=>`<i class="${i===wxSlide?"on":""}"></i>`).join("");
+    wxSwitchTxt.textContent = wxCities.length > 1 ? nextTarget.label : "重整";
 
     const draw = ()=>{
-      wxIco.classList.toggle("snow", useMadarao);
+      wxIco.classList.toggle("snow", !!target.isSki);
       if(!d || !d.current || !d.daily){
-        wxIco.innerHTML = useMadarao ? I.snow : I.day;
+        wxIco.innerHTML = target.isSki ? I.snow : I.day;
         wxTitle.innerHTML = `${esc(target.label)} 天氣情報 <span class="wx-tag">離線／載入中</span>`;
-        wxSub.textContent = "連網後將自動更新即時氣溫與雪況・點此查看預報";
+        wxSub.textContent = "連網後將自動更新即時氣溫與預報・點此查看詳情";
         return;
       }
       const curT = Math.round(d.current.temperature_2m);
@@ -1382,14 +1534,14 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       const pop = d.daily.precipitation_probability_max ? d.daily.precipitation_probability_max[0] : 0;
       const snowCm = d.daily.snowfall_sum ? Number(d.daily.snowfall_sum[0]||0) : 0;
       const depthCm = d.current.snow_depth ? Math.round(d.current.snow_depth * 100) : 0;
-      wxIco.innerHTML = wmoIco(code, useMadarao && snowCm > 0);
-      if(useMadarao){
+      wxIco.innerHTML = wmoIco(code, target.isSki && snowCm > 0);
+      if(target.isSki){
         const snowTag = depthCm > 0 ? `積雪 ${depthCm}cm` : (snowCm > 0 ? `今日預估雪 ${snowCm.toFixed(1)}cm` : `雪場天氣`);
-        wxTitle.innerHTML = `斑尾高原 ${curT}°C・${cond} <span class="wx-tag">${snowTag}</span>`;
+        wxTitle.innerHTML = `${esc(target.label)} ${curT}°C・${cond} <span class="wx-tag">${snowTag}</span>`;
         wxSub.textContent = `今日 ${tmin}~${tmax}°C｜降水機率 ${pop}%${snowCm>0?`｜降雪 ${snowCm.toFixed(1)}cm`:""}（點看 3 日預報）`;
       } else {
         wxTitle.innerHTML = `${esc(target.label)} ${curT}°C・${cond} <span class="wx-tag">降水 ${pop}%</span>`;
-        wxSub.textContent = `今日 ${tmin}~${tmax}°C｜${wxLocalTarget.label==="東京"?"預設東京天氣（開「附近」即切換所在地）":"目前位置即時天氣"}（點看 3 日）`;
+        wxSub.textContent = `今日 ${tmin}~${tmax}°C｜${target.followGps&&!wxGpsOverride?"預設東京天氣（開「附近」即切換所在地）":"當地即時天氣"}（點看 3 日）`;
       }
     };
 
@@ -1402,53 +1554,117 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   }
 
   async function refreshWeather(){
-    const [m, l] = await Promise.all([fetchOneWx(WX_MADARAO), fetchOneWx(wxLocalTarget)]);
-    wxData.madarao = m; wxData.local = l;
+    const list = wxCities.map((_,i)=>activeCityAt(i));
+    const res = await Promise.all(list.map(t=>fetchOneWx(t)));
+    list.forEach((t,i)=>{ wxDataMap[`${t.lat.toFixed(2)}_${t.lng.toFixed(2)}`] = res[i]; });
     paintWxBanner(false);
   }
   function setLocalWxTarget(label, lat, lng){
-    wxLocalTarget = {label, lat, lng, isSki:false};
-    fetchOneWx(wxLocalTarget).then(d=>{ wxData.local = d; paintWxBanner(false); });
+    wxGpsOverride = (label==="東京" && Math.abs(lat-35.6812)<0.01) ? null : {label, lat, lng};
+    refreshWeather();
   }
   function startWxCycle(){
     clearInterval(wxTimer);
-    wxTimer = setInterval(()=>{ wxSlide = 1 - wxSlide; paintWxBanner(true); }, 5500);
+    if(wxCities.length > 1){
+      wxTimer = setInterval(()=>{ wxSlide = (wxSlide + 1) % wxCities.length; paintWxBanner(true); }, 5500);
+    }
   }
   wxSwitch.onclick = (e)=>{
     e.stopPropagation();
-    wxSlide = 1 - wxSlide;
-    paintWxBanner(true);
-    startWxCycle();
+    if(wxCities.length > 1){ wxSlide = (wxSlide + 1) % wxCities.length; paintWxBanner(true); startWxCycle(); }
+    else refreshWeather();
   };
   document.getElementById("wxMain").onclick = ()=>{
-    const sec = (title, d, isSki)=>{
-      if(!d || !d.daily) return `<div class="wx-sec-hd"><span>${esc(title)}</span><span style="color:var(--muted)">暫無離線資料</span></div>`;
+    const sec = (t)=>{
+      const d = wxDataMap[`${t.lat.toFixed(2)}_${t.lng.toFixed(2)}`];
+      if(!d || !d.daily) return `<div class="wx-sec-hd"><span>${esc(t.label)}</span><span style="color:var(--muted)">暫無離線資料</span></div>`;
       const days = d.daily.time.map((dt, i)=>{
         const lbl = i===0 ? "今天" : (i===1 ? "明天" : dt.slice(5).replace("-","/"));
         const hi = Math.round(d.daily.temperature_2m_max[i]), lo = Math.round(d.daily.temperature_2m_min[i]);
         const pop = d.daily.precipitation_probability_max ? d.daily.precipitation_probability_max[i] : 0;
         const sf = d.daily.snowfall_sum ? Number(d.daily.snowfall_sum[i]||0) : 0;
         const cd = d.daily.weather_code[i];
-        return `<div class="wx-day"><div class="wd">${lbl}</div><div class="wi">${wmoIco(cd, isSki && sf>0)}</div><div class="wt">${lo}° / ${hi}°</div><div class="ws">${isSki && sf>0 ? `雪 ${sf.toFixed(1)}cm` : `雨雪 ${pop}%`}</div></div>`;
+        return `<div class="wx-day"><div class="wd">${lbl}</div><div class="wi">${wmoIco(cd, t.isSki && sf>0)}</div><div class="wt">${lo}° / ${hi}°</div><div class="ws">${t.isSki && sf>0 ? `雪 ${sf.toFixed(1)}cm` : `雨雪 ${pop}%`}</div></div>`;
       }).join("");
-      const curD = (isSki && d.current && d.current.snow_depth) ? `｜積雪 ${Math.round(d.current.snow_depth*100)}cm` : "";
-      return `<div class="wx-sec-hd"><span>${esc(title)}</span><span style="color:var(--blue);font-size:12px">目前 ${Math.round(d.current.temperature_2m)}°C・${wmoText(d.current.weather_code)}${curD}</span></div><div class="wx-grid">${days}</div>`;
+      const curD = (t.isSki && d.current && d.current.snow_depth) ? `｜積雪 ${Math.round(d.current.snow_depth*100)}cm` : "";
+      return `<div class="wx-sec-hd"><span>${esc(t.label)}</span><span style="color:var(--blue);font-size:12px">目前 ${Math.round(d.current.temperature_2m)}°C・${wmoText(d.current.weather_code)}${curD}</span></div><div class="wx-grid">${days}</div>`;
     };
-    wxModalBody.innerHTML = sec("斑尾高原・Tangram 雪場", wxData.madarao, true) + sec(`${wxLocalTarget.label}（目前關注地點）`, wxData.local, false);
+    wxModalBody.innerHTML = wxCities.map((_,i)=>sec(activeCityAt(i))).join("");
     wxModal.classList.add("open");
   };
   document.getElementById("wxClose").onclick = ()=>wxModal.classList.remove("open");
   wxModal.addEventListener("click", e=>{ if(e.target===wxModal) wxModal.classList.remove("open"); });
   document.getElementById("wxGoMadarao").onclick = ()=>{
     wxModal.classList.remove("open");
+    cardsOnly=false; cardMiniBtn.classList.remove("on");
     cats.clear(); areas.clear(); spots.clear(); spots.add("madarao"); nearbyHub=null; paintNearbyPanel(); render();
     window.scrollTo({top:180,behavior:"smooth"});
   };
   document.getElementById("wxGoCard").onclick = ()=>{
     wxModal.classList.remove("open");
-    const cardObj = C.find(x=>x.id==="card_perks_2027");
-    if(cardObj) open(cardObj);
+    if(!cardsOnly) activateCardsOnly();
   };
+
+  /* City Manager Modal */
+  function saveCities(){ store.set("wxCities_v1", wxCities); refreshWeather(); startWxCycle(); }
+  function renderCityModal(){
+    wxCityList.innerHTML = wxCities.map((c, i)=>`<div class="wx-city-item">
+      <span>${c.isSki?"❄️ ":""}${esc(c.label)}${c.followGps?"（隨 GPS 自動切換）":""}</span>
+      <div class="wx-city-acts">
+        ${i>0?`<button type="button" data-cmove="-1" data-ci="${i}">↑</button>`:""}
+        ${i<wxCities.length-1?`<button type="button" data-cmove="1" data-ci="${i}">↓</button>`:""}
+        ${wxCities.length>1?`<button type="button" data-cdel="${i}" style="color:var(--red)">刪除</button>`:""}
+      </div>
+    </div>`).join("");
+    wxCityPresets.innerHTML = PRESET_CITIES.map(p=>{
+      const added = wxCities.some(x=>x.id===p.id);
+      return `<button type="button" data-cp="${p.id}" ${added?"disabled style='opacity:.45'":""}>${added?"✓ ":"＋ "}${esc(p.label)}</button>`;
+    }).join("");
+  }
+  function openCityModal(){ renderCityModal(); cityResults.innerHTML=""; cityModal.classList.add("open"); }
+  document.getElementById("manageCitiesBtn").onclick = openCityModal;
+  document.getElementById("wxOpenCities").onclick = ()=>{ wxModal.classList.remove("open"); openCityModal(); };
+  document.getElementById("cityClose").onclick = ()=>cityModal.classList.remove("open");
+  cityModal.addEventListener("click", e=>{ if(e.target===cityModal) cityModal.classList.remove("open"); });
+  wxCityList.addEventListener("click", e=>{
+    const mv = e.target.closest("[data-cmove]");
+    if(mv){
+      const i = Number(mv.dataset.ci), j = i + Number(mv.dataset.cmove);
+      if(j>=0 && j<wxCities.length){ [wxCities[i], wxCities[j]] = [wxCities[j], wxCities[i]]; saveCities(); renderCityModal(); }
+      return;
+    }
+    const dl = e.target.closest("[data-cdel]");
+    if(dl && wxCities.length > 1){
+      wxCities.splice(Number(dl.dataset.cdel), 1);
+      saveCities(); renderCityModal();
+    }
+  });
+  wxCityPresets.addEventListener("click", e=>{
+    const b = e.target.closest("[data-cp]"); if(!b) return;
+    const p = PRESET_CITIES.find(x=>x.id===b.dataset.cp);
+    if(p && !wxCities.some(x=>x.id===p.id)){ wxCities.push({...p}); saveCities(); renderCityModal(); showToast(`已加入「${p.label}」`); }
+  });
+  document.getElementById("citySearchBtn").onclick = async ()=>{
+    const qCity = cityQuery.value.trim(); if(!qCity) return;
+    cityResults.innerHTML = `<span style="font-size:12px;color:var(--muted)">搜尋中…</span>`;
+    try{
+      const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(qCity)}&count=5&language=zh`);
+      const j = await r.json();
+      if(!j.results || !j.results.length){ cityResults.innerHTML=`<span style="font-size:12px;color:var(--muted)">找不到，試試英文地名（如 Kyoto）</span>`; return; }
+      cityResults.innerHTML = j.results.map((g, idx)=>`<button type="button" data-gidx="${idx}">＋ ${esc(g.name)} (${esc(g.country_code||"")})</button>`).join("");
+      cityResults._res = j.results;
+    }catch(e){
+      cityResults.innerHTML=`<span style="font-size:12px;color:var(--red)">離線無法搜尋城市</span>`;
+    }
+  };
+  cityResults.addEventListener("click", e=>{
+    const b = e.target.closest("[data-gidx]"); if(!b || !cityResults._res) return;
+    const g = cityResults._res[Number(b.dataset.gidx)];
+    wxCities.push({id:`g_${Date.now()}`, label:g.name, lat:g.latitude, lng:g.longitude, isSki:/ski|niseko|hakuba|madarao|myoko|rusutsu/i.test(g.name)});
+    saveCities(); renderCityModal(); cityResults.innerHTML=""; cityQuery.value="";
+    showToast(`已加入「${g.name}」`);
+  });
+
   refreshWeather();
   startWxCycle();
 
@@ -1740,7 +1956,8 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   });
   qClear.onclick=()=>{ qInput.value=""; q=""; qClear.classList.remove("show"); render(); qInput.focus(); };
   function resetAll(){
-    cats.clear(); areas.clear(); spots.clear(); q=""; favOnly=false; nearbyHub=null;
+    cats.clear(); areas.clear(); spots.clear(); q=""; favOnly=false; nearbyHub=null; cardsOnly=false;
+    cardMiniBtn.classList.remove("on");
     qInput.value=""; qClear.classList.remove("show");
     paintNearbyPanel(); render();
   }
@@ -1912,11 +2129,13 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     </div>`;
   }
 
+  const imgSrc = f => /^data:|^https?:\/\//i.test(f) ? f : `img/${f}`;
   function card(c, isNearMatch){
     const s=c._s, isFav=favs.has(c.id), isUsed=useds.has(c.id);
     const hl=extractHighlight(c.deal);
-    const thumb = c.img.length
-      ? `<div class="thumb"><img loading="lazy" decoding="async" src="img/${c.img[0]}" alt="${esc(c.name)} 優惠券"><span class="pill-tag">${I.qr} 離線券面</span>${c.img.length>1?`<span class="count2">${c.img.length} 頁</span>`:""}</div>`
+    const hasNote = !!(cardNotes[c.id] && cardNotes[c.id].trim());
+    const thumb = (c.img && c.img.length)
+      ? `<div class="thumb"><img loading="lazy" decoding="async" src="${imgSrc(c.img[0])}" alt="${esc(c.name)} 優惠券"><span class="pill-tag">${I.qr} ${c.isCustom?"自訂券面":"離線券面"}</span>${c.img.length>1?`<span class="count2">${c.img.length} 頁</span>`:""}</div>`
       : brandCover(c);
     return `<article tabindex="0" role="button" class="card ${s.k==="dead"?"dead":""} ${isFav?"isfav":""} ${isUsed?"isused":""}" data-id="${c.id}">
       <button class="star ${isFav?"on":""}" type="button" data-star="${c.id}" aria-label="${isFav?"取消最愛":"加入最愛"}">${isFav?I.starF:I.starO}</button>
@@ -1924,6 +2143,8 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       <div class="row1">
         <div class="name">${esc(c.name)}</div>
         <div class="tags-row">
+          ${c.isCustom?`<span class="badge" style="background:var(--blue-soft);color:var(--blue)">自訂</span>`:""}
+          ${hasNote?`<span class="badge" style="background:var(--amber-soft);color:var(--amber)">筆記</span>`:""}
           ${isNearMatch?`<span class="badge b-near">${I.pin} 附近</span>`:""}
           ${isUsed?`<span class="badge b-used">${I.check} 已用</span>`:""}
           <span class="badge b-${s.k}">${esc(s.t)}</span>
@@ -1967,8 +2188,10 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     const isNearDirect=c=>!!nearRule && nearRule.test(c.name+" "+c.stores+" "+c.id);
     const nearOk=c=>!nearRule || isNearDirect(c) || c.area==="nationwide";
 
-    const isFiltered = (cats.size>0 || areas.size>0 || spots.size>0 || !!q || favOnly || !!nearbyHub);
-    let items = C.filter(c=>(cats.size===0||cats.has(c.cat)) && areaOk(c) && spotOk(c) && nearOk(c) && (!favOnly||favs.has(c.id)) && match(c));
+    const isFiltered = (cats.size>0 || areas.size>0 || spots.size>0 || !!q || favOnly || !!nearbyHub || cardsOnly);
+    let items = cardsOnly
+      ? C.filter(c=>c.id==="card_perks_2027" || c.id==="card_perks_sg_amex")
+      : C.filter(c=>(cats.size===0||cats.has(c.cat)) && areaOk(c) && spotOk(c) && nearOk(c) && (!favOnly||favs.has(c.id)) && match(c));
     items.sort(byRank);
 
     let live=items, dead=[];
@@ -1987,7 +2210,9 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
 
     let out="";
     const nearSet = new Set();
-    if(nearbyHub){
+    if(cardsOnly){
+      out += section("台灣＆新加坡刷卡總表", live, I.card, "var(--blue-soft)", "var(--blue)", null);
+    } else if(nearbyHub){
       const localHits = live.filter(isNearDirect);
       localHits.forEach(c=>nearSet.add(c.id));
       const chainHits = live.filter(c=>!nearSet.has(c.id));
@@ -2012,10 +2237,12 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   render();
 
   /* Floating Bottom Nav actions */
-  document.getElementById("bnAll").onclick=()=>{ favOnly=false; nearbyHub=null; paintNearbyPanel(); render(); window.scrollTo({top:0,behavior:"smooth"}); };
+  document.getElementById("bnAll").onclick=()=>{ favOnly=false; nearbyHub=null; cardsOnly=false; cardMiniBtn.classList.remove("on"); paintNearbyPanel(); render(); window.scrollTo({top:0,behavior:"smooth"}); };
   document.getElementById("bnFav").onclick=()=>{ favOnly=!favOnly; render(); window.scrollTo({top:0,behavior:"smooth"}); };
   document.getElementById("bnNear").onclick=()=>{
-    if(nearbyHub){ nearbyHub=null; paintNearbyPanel(); render(); }
+    if(cardsOnly){
+      out += section("台灣＆新加坡刷卡總表", live, I.card, "var(--blue-soft)", "var(--blue)", null);
+    } else if(nearbyHub){ nearbyHub=null; paintNearbyPanel(); render(); }
     else { triggerGps(); window.scrollTo({top:100,behavior:"smooth"}); }
   };
 
@@ -2097,40 +2324,70 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
 
   function openZoom(c){
     if(!c || !c.img.length) return;
-    ZS.innerHTML = c.img.map(f=>`<img src="img/${f}" alt="${esc(c.name)} 優惠券">`).join("");
+    ZS.innerHTML = c.img.map(f=>`<img src="${imgSrc(f)}" alt="${esc(c.name)} 優惠券">`).join("");
     ZB.classList.add("open");
     document.getElementById("zoomClose").focus();
   }
   document.getElementById("zoomClose").onclick=()=>{ ZB.classList.remove("open"); };
 
+  function buildMapQuery(c){
+    const cleanName = String(c.name||"").replace(/[（(][^）)]*[）)]/g,"").trim();
+    const firstStore = String(c.stores||"").split(/[｜|、\/／,，]/)[0].trim();
+    if(nearbyHub && c.area==="nationwide") return `${cleanName} ${nearbyHub.hub.label} 日本`;
+    if(spots.size===1 && c.area==="nationwide"){
+      const sp = SPOTS.find(s=>s[0]===[...spots][0]);
+      if(sp) return `${cleanName} ${sp[1]} 日本`;
+    }
+    if(firstStore && !/全國|線上|機場/i.test(firstStore)) return `${cleanName} ${firstStore} 日本`;
+    return `${cleanName} 日本`;
+  }
+
   function open(c){
     lastFocus = document.activeElement;
     curId=c.id; curCoupon=c;
     document.getElementById("vtitle").textContent=c.name;
-    const code=extractCode(c), hasImg=c.img.length>0, cm=catMeta(c);
+    const code=extractCode(c), hasImg=(c.img&&c.img.length>0), cm=catMeta(c);
     const linkLabel=c.link&&/\.pdf($|\?)/i.test(c.link)?"開啟內建 PDF 券面":(c.id==="donki"?"開啟唐吉訶德電子券":"開啟官方優惠券頁面");
     const bv = !hasImg ? getBrandVisual(c) : null;
     const topBanner = !hasImg
       ? `<div class="vmeta-cover ${bv.type==="logo"?"":"is-sign-v"}" style="background:${bv.bg};color:${bv.fg}">${bv.type==="logo"?`<div class="cov-logo"><img src="img/logos/${bv.file}" alt="${esc(c.name)} LOGO"></div>`:""}<div class="vmeta-cover-in"><span class="vmeta-cover-cat">${cm.icon} ${esc(c.cat)}｜${esc(AREA[c.area]||"")}</span><div class="vmeta-cover-title">${esc(c.name)}</div>${bv.sub?`<div class="vmeta-cover-sub">${esc(bv.sub)}</div>`:""}</div></div>`
       : "";
-    const actions = (c.link || hasImg)
-      ? `<div class="vactions">${c.link?`<a class="vbtn ${!hasImg?"full":""}" href="${c.link}" target="_blank" rel="noopener">${linkLabel} ${I.ext}</a>`:""}${hasImg?`<button type="button" class="vbtn sec" id="vZoomBtn">${I.zoom} 放大掃碼模式</button>`:""}</div>`
+    const actions = (c.link || hasImg || c.isCustom)
+      ? `<div class="vactions">${c.link?`<a class="vbtn ${!hasImg?"full":""}" href="${c.link}" target="_blank" rel="noopener">${linkLabel} ${I.ext}</a>`:""}${hasImg?`<button type="button" class="vbtn sec" id="vZoomBtn">${I.zoom} 放大掃碼模式</button>`:""}${c.isCustom?`<button type="button" class="vbtn sec" id="vEditCustomBtn">編輯自訂卡片</button>`:""}</div>`
       : "";
     const codeBox = code
       ? `<div class="code-pill"><span>優惠碼：</span><code>${esc(code)}</code><button type="button" data-copy="${esc(code)}">複製</button></div>`
       : "";
+    const curNote = cardNotes[c.id] || "";
+    const noteBox = `<div class="vnote-box">
+      <div class="vnote-hd"><span>我的個人筆記（僅存在此裝置）</span><span id="vNoteStatus" style="font-size:11px;color:var(--green)"></span></div>
+      <textarea class="vnote-in" id="vNoteInput" placeholder="隨手記下要買的商品、櫃位樓層或注意事項…">${esc(curNote)}</textarea>
+      <div class="vnote-acts"><span>重新更新頁面也不會覆蓋</span><button type="button" class="vnote-save" id="vNoteSaveBtn">儲存筆記</button></div>
+    </div>`;
+
     VM.innerHTML = topBanner + `<div class="vmeta-body">`+
       `<div class="row1"><div class="vdeal">${esc(c.deal)}</div><span class="badge b-${c._s.k}">${esc(c._s.t)}</span></div>`+
       actions + codeBox +
       `${c.warn?`<div class="warn">${esc(c.warn)}</div>`:""}`+
       `${c.tip?`<div class="tip">${esc(c.tip)}</div>`:""}`+
       `<dl>${detailRows(c)}</dl>`+
+      noteBox +
       `</div>`;
 
-    VI.innerHTML = hasImg
+    const mapQ = buildMapQuery(c);
+    const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}`;
+    const mapEmbed = navigator.onLine
+      ? `<iframe class="vmap-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(mapQ)}&hl=zh-TW&z=15&output=embed" title="${esc(c.name)} 地圖"></iframe>`
+      : `<div class="vmap-off">目前處於離線狀態，恢復連線後將顯示內嵌地圖；可先點上方按鈕開啟 Google Maps。</div>`;
+    const mapHtml = `<div class="vmap-box">
+      <div class="vmap-hd"><b>${I.pin} 商店位置：${esc(mapQ)}</b><a class="vmap-go" href="${mapHref}" target="_blank" rel="noopener">Google Maps 導航 ↗</a></div>
+      ${mapEmbed}
+    </div>`;
+
+    VI.innerHTML = (hasImg
       ? `<div class="vimg-bar"><span>${I.qr} 點擊券面圖片可全螢幕放大給店員掃碼</span><span>${c.img.length>1?`共 ${c.img.length} 頁`:""}</span></div>`+
-        c.img.map(f=>`<img decoding="async" src="img/${f}" data-zoom="1" alt="${esc(c.name)} 優惠券">`).join("")
-      : "";
+        c.img.map(f=>`<img decoding="async" src="${imgSrc(f)}" data-zoom="1" alt="${esc(c.name)} 優惠券">`).join("")
+      : "") + mapHtml;
 
     VH.innerHTML = I.bulb + " " + (hasImg
       ? "給店員掃碼時，請把螢幕亮度調高（點圖片可全螢幕放大）"
@@ -2150,11 +2407,20 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       return;
     }
     if(e.target.closest("#vZoomBtn")) openZoom(curCoupon);
+    if(e.target.closest("#vEditCustomBtn")) openCustomModal(curCoupon);
+    if(e.target.closest("#vNoteSaveBtn")){
+      const val = document.getElementById("vNoteInput").value.trim();
+      if(val) cardNotes[curId] = val; else delete cardNotes[curId];
+      store.set("cardNotes_v1", cardNotes);
+      const st = document.getElementById("vNoteStatus");
+      if(st){ st.textContent="✓ 已儲存"; setTimeout(()=>st.textContent="",1600); }
+      showToast(val ? "已儲存個人筆記" : "已清除筆記");
+    }
   });
   VI.addEventListener("click",e=>{ if(e.target.closest("[data-zoom]")) openZoom(curCoupon); });
 
   const hideViewer=()=>{ ZB.classList.remove("open"); if(!V.classList.contains("open")) return; V.classList.remove("open"); render(); if(lastFocus && lastFocus.focus) lastFocus.focus(); };
-  const close=()=>{ if(ZB.classList.contains("open")){ ZB.classList.remove("open"); return; } if(wxModal.classList.contains("open")){ wxModal.classList.remove("open"); return; } const instM=document.getElementById("installModal"); if(instM&&instM.classList.contains("open")){ instM.classList.remove("open"); return; } if(calcM.classList.contains("open")){ calcM.classList.remove("open"); return; } if(!V.classList.contains("open")) return; if(history.state&&history.state.v) history.back(); else hideViewer(); };
+  const close=()=>{ if(ZB.classList.contains("open")){ ZB.classList.remove("open"); return; } if(wxModal.classList.contains("open")){ wxModal.classList.remove("open"); return; } if(cityModal.classList.contains("open")){ cityModal.classList.remove("open"); return; } const cm=document.getElementById("customModal"); if(cm&&cm.classList.contains("open")){ cm.classList.remove("open"); return; } const instM=document.getElementById("installModal"); if(instM&&instM.classList.contains("open")){ instM.classList.remove("open"); return; } if(calcM.classList.contains("open")){ calcM.classList.remove("open"); return; } if(!V.classList.contains("open")) return; if(history.state&&history.state.v) history.back(); else hideViewer(); };
   window.addEventListener("popstate",hideViewer);
 
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2249,6 +2515,127 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   VU.onclick=()=>{ toggleUsed(curId); paintVActs(); showToast(useds.has(curId)?"已標記為使用過":"已取消使用標記"); };
   document.getElementById("vclose").onclick=close;
   document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+
+  /* Custom Coupons CRUD (with 900px auto-compressed screenshots) + JSON Export / Import Backup */
+  const customModal=document.getElementById("customModal"), customForm=document.getElementById("customForm"),
+        cfId=document.getElementById("cfId"), cfName=document.getElementById("cfName"), cfCat=document.getElementById("cfCat"),
+        cfArea=document.getElementById("cfArea"), cfDeal=document.getElementById("cfDeal"), cfEnd=document.getElementById("cfEnd"),
+        cfStores=document.getElementById("cfStores"), cfCond=document.getElementById("cfCond"), cfLink=document.getElementById("cfLink"),
+        cfImgFile=document.getElementById("cfImgFile"), cfImgPreview=document.getElementById("cfImgPreview"),
+        cfImgThumb=document.getElementById("cfImgThumb"), cfDelete=document.getElementById("cfDelete"),
+        storageMeter=document.getElementById("storageMeter");
+  CATS.slice(1).forEach(c=>{ const o=document.createElement("option"); o.value=c; o.textContent=c; cfCat.appendChild(o); });
+  let cfPendingImg = "";
+
+  function updateStorageMeter(){
+    let bytes=0;
+    try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); bytes+=(k.length+(localStorage.getItem(k)||"").length)*2; } }catch(e){}
+    const kb=Math.round(bytes/1024), pct=Math.min(100, Math.round((bytes/5242880)*100));
+    storageMeter.textContent=`本機已用空間：約 ${kb} KB / 5,120 KB（${pct}%）`;
+  }
+  function openCustomModal(c){
+    updateStorageMeter();
+    document.getElementById("customModalTitle").textContent = c ? "編輯自訂優惠券" : "＋ 新增我的優惠券／備忘";
+    cfId.value = c ? c.id : "";
+    cfName.value = c ? c.name : "";
+    cfCat.value = c ? c.cat : "藥妝";
+    cfArea.value = c ? c.area : "tokyo";
+    cfDeal.value = c ? c.deal : "";
+    cfEnd.value = c ? (c.end||"") : "";
+    cfStores.value = c ? (c.stores||"") : "";
+    cfCond.value = c ? (c.cond||"") : "";
+    cfLink.value = c ? (c.link||"") : "";
+    cfPendingImg = (c && c.img && c.img[0]) ? c.img[0] : "";
+    cfImgFile.value = "";
+    if(cfPendingImg){ cfImgThumb.src = imgSrc(cfPendingImg); cfImgPreview.style.display="flex"; }
+    else { cfImgPreview.style.display="none"; }
+    cfDelete.style.display = c ? "" : "none";
+    customModal.classList.add("open");
+  }
+  document.getElementById("addCustomBtn").onclick = ()=>openCustomModal(null);
+  document.getElementById("customClose").onclick = ()=>customModal.classList.remove("open");
+  customModal.addEventListener("click", e=>{ if(e.target===customModal) customModal.classList.remove("open"); });
+  document.getElementById("cfImgClear").onclick = ()=>{ cfPendingImg=""; cfImgFile.value=""; cfImgPreview.style.display="none"; };
+  cfImgFile.addEventListener("change", e=>{
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev=>{
+      const im = new Image();
+      im.onload = ()=>{
+        const maxW = 900, sc = Math.min(1, maxW / im.width);
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+        cfPendingImg = cv.toDataURL("image/jpeg", 0.78);
+        cfImgThumb.src = cfPendingImg;
+        cfImgPreview.style.display = "flex";
+        showToast(`圖片已壓縮（約 ${Math.round(cfPendingImg.length*0.75/1024)} KB）`);
+      };
+      im.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  customForm.onsubmit = e=>{
+    e.preventDefault();
+    const id = cfId.value || ("custom_" + Date.now());
+    const obj = {
+      id, cat:cfCat.value, name:cfName.value.trim(), deal:cfDeal.value.trim(),
+      end:cfEnd.value, area:cfArea.value, stores:cfStores.value.trim()||"自訂地點",
+      cond:cfCond.value.trim(), link:cfLink.value.trim(), img:cfPendingImg?[cfPendingImg]:[]
+    };
+    const idx = customCoupons.findIndex(x=>x.id===id);
+    if(idx >= 0) customCoupons[idx] = obj; else customCoupons.unshift(obj);
+    store.set("customCoupons_v1", customCoupons);
+    rebuildCoupons(); render();
+    customModal.classList.remove("open");
+    if(V.classList.contains("open") && curId===id){ const updated=C.find(x=>x.id===id); if(updated) open(updated); }
+    showToast(idx >= 0 ? "已更新自訂優惠券" : "已新增自訂優惠券");
+  };
+  cfDelete.onclick = ()=>{
+    const id = cfId.value; if(!id) return;
+    customCoupons = customCoupons.filter(x=>x.id!==id);
+    store.set("customCoupons_v1", customCoupons);
+    rebuildCoupons(); render();
+    customModal.classList.remove("open");
+    if(V.classList.contains("open")) hideViewer();
+    showToast("已刪除自訂優惠券");
+  };
+
+  document.getElementById("exportBackupBtn").onclick = ()=>{
+    const payload = {
+      v:1, exportedAt:new Date().toISOString(),
+      favs:[...favs], useds:[...useds], customCoupons, cardNotes, wxCities, skyMode, bgTheme
+    };
+    const blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `japan-coupons-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+    showToast("已匯出個人設定備份檔");
+  };
+  const importFile = document.getElementById("importFile");
+  document.getElementById("importBackupBtn").onclick = ()=>importFile.click();
+  importFile.addEventListener("change", e=>{
+    const f = e.target.files && e.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = ev=>{
+      try{
+        const p = JSON.parse(ev.target.result);
+        if(Array.isArray(p.favs)){ favs=new Set(p.favs); saveFavs(); }
+        if(Array.isArray(p.useds)){ useds=new Set(p.useds); saveUseds(); }
+        if(Array.isArray(p.customCoupons)){ customCoupons=p.customCoupons; store.set("customCoupons_v1",customCoupons); rebuildCoupons(); }
+        if(p.cardNotes && typeof p.cardNotes==="object"){ cardNotes=p.cardNotes; store.set("cardNotes_v1",cardNotes); }
+        if(Array.isArray(p.wxCities) && p.wxCities.length){ wxCities=p.wxCities; saveCities(); }
+        if(p.skyMode){ skyMode=p.skyMode; store.set("skyMode",skyMode); applySky(false); }
+        render();
+        showToast("已成功還原個人設定與自訂卡片！");
+      }catch(err){ showToast("備份檔格式不正確"); }
+    };
+    rd.readAsText(f);
+    importFile.value="";
+  });
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
