@@ -293,13 +293,13 @@ footer{color:var(--muted);font-size:12px;padding:30px 0 40px}
     b.onclick=()=>{area=(area===k)?"":k; render();}; chips.appendChild(b);
   });
   const SPOTS=[
-    ["ikebukuro","🏨 池袋",/(池袋|東武|西武|太陽城|sunshine|bic|唐吉|松本清|大國|sundrug|welcia|tomod|papasu|gurunavi|alpen|victoria|yamada|aoki|aoyama|orihica|loft|jins|owndays)/i],
-    ["ginza","🍽 銀座",/(銀座|有樂町|樂天免稅|松屋|三越|bic|唐吉|松本清|大國|papasu|tomod|gurunavi|laox|loft|jins|komehyo)/i],
-    ["tokyo_st","🚄 東京站",/(東京站|東京駅|一番街|大丸|八重洲|松本清|tomod|papasu|gurunavi|hands|jins)/i],
+    ["ikebukuro","🏨 池袋",/(池袋|東武|西武|太陽城|sunshine|bic|唐吉|松本清|大國|sundrug|welcia|tomod|papasu|gurunavi|alpen|victoria|yamada|aoki|aoyama|orihica|jins)/i],
+    ["ginza","🍽 銀座",/(銀座|有樂町|樂天免稅|松屋|三越|bic|唐吉|松本清|大國|papasu|tomod|gurunavi|laox|jins)/i],
+    ["tokyo_st","🚄 東京站",/(東京站|東京駅|一番街|大丸|八重洲|松本清|tomod|papasu|gurunavi|jins)/i],
     ["dome","🏟 東京巨蛋",/(東京巨蛋|laqua|成城石井|松本清)/i],
     ["narita","✈ 成田T1",/(成田|narita|fa-so-la|fasola|japan duty free|ana duty free 成田|skyliner|京成)/i],
     ["haneda","✈ 羽田機場",/(羽田|haneda|tiat|ana duty free 羽田)/i],
-    ["madarao","⛷ 斑尾・飯山",/(斑尾|飯山|長野|輕井澤|welcia|鶴羽|tsuruha|松本清|alpen|victoria|xebio|mega sports|murasaki)/i]
+    ["madarao","⛷ 斑尾・飯山",/(斑尾|飯山|長野|輕井澤|welcia|鶴羽|tsuruha|松本清|alpen|victoria|xebio|mega sports)/i]
   ];
   const spotsEl=document.getElementById("spots");
   SPOTS.forEach(([k,label])=>{

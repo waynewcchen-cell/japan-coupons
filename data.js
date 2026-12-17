@@ -315,21 +315,12 @@ window.COUPONS = [
   ,{ id:"kaiou_shibuya", cat:"美食・景點", name:"海王 澀谷店（Kaiou 壽司＆天婦羅居酒屋）", deal:"17:30 前飲品半價／預約套餐折 ¥1,000", end:"2027-12-31", area:"tokyo", stores:"海王 澀谷店（澀谷站步行 2 分）",
     cond:"壽司與天婦羅居酒屋，有繁中菜單與中文店員；Hot Pepper／Tabelog 優惠券享①每日 17:30 前生啤／Highball／沙瓦半價、②線上預約暢飲套餐現折 1,000 日圓（¥4,500→¥3,500）、③8 人以上預約 1 名免費。",
     tip:"有包廂、分煙，建議透過 Tabelog 或 Hot Pepper 預約套用優惠。", link:"https://tabelog.com/tokyo/A1303/A130301/13311378/", img:[] }
-  ,{ id:"ginza_shabutsu", cat:"美食・景點", name:"銀座 しゃぶ通 本店（Ginza Shabu-tsu）", deal:"2H 暢飲 ¥1,600→¥1,200／套餐最高折 ¥1,500", end:"2027-12-31", area:"tokyo", stores:"東京都中央區銀座 6-9-15 鳥繁ビル B1（銀座本店）",
-    cond:"創業 50 年元祖涮涮鍋吃到飽；①SAVOR JAPAN 優惠券（限預訂、點餐時出示）：2 小時暢飲 ¥1,600→¥1,200；②Tabelog 指定套餐預約折 ¥500～¥1,500（みゆき折 ¥500、金春折 ¥1,000、A5 神戶＆松阪牛折 ¥1,500）。",
-    tip:"12/31 跨年聚餐餐廳！點餐時記得先出示 SAVOR JAPAN 暢飲券，若尚未訂套餐可從 Tabelog 套用套餐折扣。", link:"https://tw.savorjapan.com/0008100158/coupons", img:[] }
+  ,{ id:"ginza_shabutsu", cat:"美食・景點", name:"銀座 しゃぶ通 本店（Ginza Shabu-tsu）", deal:"Tabelog 指定套餐預約折 ¥500～¥1,500", end:"2027-12-31", area:"tokyo", stores:"東京都中央區銀座 6-9-15 鳥繁ビル B1（銀座本店）",
+    cond:"創業 50 年元祖涮涮鍋吃到飽；Tabelog 指定套餐預約折 ¥500～¥1,500（みゆき折 ¥500、金春折 ¥1,000、A5 神戶＆松阪牛折 ¥1,500）。",
+    warn:"暢飲已調漲至 ¥2,000，SAVOR JAPAN 舊暢飲券可能失效，請改以 Tabelog 預約套餐折扣為主",
+    tip:"12/31 跨年聚餐餐廳（18:30–20:30）！以 Tabelog 預約套用套餐折扣最穩", link:"https://tw.savorjapan.com/0008100158/coupons", img:[] }
   ,{ id:"keisei_skyliner", cat:"其他・線上", name:"京成電鐵 Skyliner 外國人電子優惠票", deal:"單程省 ¥270（¥2,310）／來回省 ¥660（¥4,500）", end:"2027-03-12", area:"airport",
     stores:"成田機場 T1／T2・3 ⇄ 日暮里／京成上野（36 分鐘直達）", cond:"限訪日外國旅客事先於官網預購（乘車日前 30 天內）；兒童單程 ¥1,150、來回 ¥2,240", how:"於京成電鐵繁中官網線上刷卡購票，至成田機場櫃檯或支援機台換票（亦可選 Face Check-in Go）", combo:"另有 Skyliner＋Tokyo Subway Ticket 24/48/72H 優惠聯票", link:"https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/", img:[], tip:"日暮里轉山手線直達池袋超快！注意京成電鐵 2027/3/13 起正價將調漲 ¥200" }
   ,{ id:"jins", cat:"服飾", name:"JINS 眼鏡", deal:"免稅 10% ＋ 5% OFF", end:"2027-08-31", area:"nationwide",
-    stores:"全日本免稅 JINS 門市（池袋、銀座、東京站、新宿等）", cond:"限訪日外國旅客免稅結帳；特價品、JINS MEME 與部分配件除外", how:"於 Japan Travel by NAVITIME 搜尋 JINS 優惠券，結帳時出示條碼與護照", combo:"不可與其他折扣併用", link:"https://japantravel.navitime.com/en/area/jp/guide/", img:[], tip:"有現貨標準鏡片最快 30 分鐘取件；高度散光或客製鏡片需數天，建議行程前幾天先配" }
-  ,{ id:"owndays", cat:"服飾", name:"OWNDAYS 眼鏡", deal:"免稅 10% ＋ 5% OFF", end:"2027-02-28", area:"nationwide",
-    stores:"全日本 OWNDAYS 免稅門市（含 AEON MALL 館內店與東京市區店）", cond:"單價 ¥6,000 以上原鏡框或太陽眼鏡；限海外旅客本人出示護照", how:"至 AEON MALL 觀光優惠頁開啟 OWNDAYS 電子券出示給店員", combo:"不可與第二副半價等店內優惠併用", link:"https://en.aeonmall.global/coupons/discount", img:[], tip:"具備跨國保固（台灣門市也可維修調整）；買兩副時可請店員試算第二副半價與 5% 券哪個更省" }
-  ,{ id:"loft_jp", cat:"百貨", name:"LOFT 生活雜貨", deal:"免稅 10% ＋ 5% OFF（合作支付／活動券）", end:null, area:"tokyo",
-    stores:"西武池袋 LOFT、銀座 LOFT、澀谷 LOFT 等全日本門市", cond:"單筆未稅滿 ¥1,000 起（依當期街口 PayPay 或官方活動門檻為準）", how:"結帳前於街口支付 App 領取 LOFT PayPay 5% 優惠券，或至服務台詢問當期外國旅客活動", combo:"可併用免稅（部分商品除外）", link:"https://www.loft.co.jp/", img:[], tip:"西武池袋和銀座都有超大間 LOFT，買文具、美妝、冬季保暖小物很好逛" }
-  ,{ id:"hands_jp", cat:"百貨", name:"HANDS（原東急手創館）", deal:"免稅 10% ＋ 5% OFF（指定信用卡／活動）", end:null, area:"tokyo",
-    stores:"新宿店、澀谷店、大丸東京店（8–10F）、銀座等全日本門市", cond:"依指定信用卡（如台灣樂天卡）或當期觀光客優惠券門檻為準，特價品與部分商品除外", how:"結帳前出示適用信用卡優惠圖檔與護照", combo:"可併用免稅", link:"https://hands.net/", img:[], tip:"大丸東京 8–10F 館內逛完可直接合併看大丸優惠" }
-  ,{ id:"murasaki_sports", cat:"運動・戶外", name:"Murasaki Sports 紫運動（神田滑雪街）", deal:"免稅 10% ＋ 指定店優惠／官方 App 雪場券", end:null, area:"tokyo",
-    stores:"神田小川町滑雪街店、上野、新宿、AEON MALL 等分店", cond:"免稅門檻未稅滿 ¥5,000；AEON 等指定分店不定期有免稅＋5%～10% 優惠券", how:"出示護照辦理免稅；下載 Murasaki Sports 官方 App 另可領取多座日本滑雪場纜車折扣券", combo:"買整套雪板＋固定器＋雪鞋可主動詢問店員 Package 組合價", link:"https://www.murasaki.jp/", img:[], tip:"神田小川町（御茶水站）是東京最大滑雪裝備街，緊鄰 Victoria 本店可一次逛齊！" }
-  ,{ id:"komehyo", cat:"服飾", name:"KOMEHYO 日本最大二手精品百貨", deal:"10% 免稅 ＋ 不定期觀光客優惠", end:null, area:"tokyo",
-    stores:"新宿本店、銀座店、澀谷店、大阪心齋橋、名古屋本店等", cond:"達免稅門檻即可免稅；部分期間透過步步日本等旅遊平台提供滿額折扣券", how:"結帳前出示護照（出發前可再搜「KOMEHYO 優惠券」確認當期加碼）", combo:"依現場與活動公告為準", link:"https://komehyo.jp/", img:[], tip:"日本規模最大二手名牌包、手錶與珠寶連鎖，鑑定嚴格、退稅流程成熟" }
+    stores:"全日本免稅 JINS 門市（池袋、銀座、東京站、新宿等）", cond:"限訪日外國旅客免稅結帳；特價品、JINS MEME 與部分配件除外", how:"點上方按鈕開啟 NAVITIME JINS 專屬優惠券頁面，結帳時出示條碼與護照", combo:"不可與其他折扣併用", link:"https://japantravel.navitime.com/en/area/jp/coupon/NTCjins004/", img:[], tip:"有現貨標準鏡片最快 30 分鐘取件；高度散光或客製鏡片需數天，建議行程前幾天先配" }
 ];
