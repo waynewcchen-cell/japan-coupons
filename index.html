@@ -2001,6 +2001,35 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   }
   resetBtn.onclick=resetAll;
 
+  /* Embedded Holiday App Integration (only visible when opened inside 2027新年假期!) */
+  const IS_EMBED = (window.self !== window.top) || new URLSearchParams(location.search).get("embed") === "1";
+  function sendCouponToTrip(id){
+    const c = C.find(x => x.id === id);
+    if (!c || !window.parent) return;
+    window.parent.postMessage({
+      type: "addCouponToTrip",
+      coupon: { id: c.id, name: c.name, cat: c.cat, deal: c.deal, stores: c.stores || "", cond: c.cond || "", how: c.how || "", tip: c.tip || "" }
+    }, "*");
+    showToast("已傳送至「2027新年假期」新增行程");
+  }
+  function applyExternalQuery(term){
+    const val = String(term || "").trim();
+    cats.clear(); areas.clear(); spots.clear(); favOnly = false; nearbyHub = null; cardsOnly = false;
+    if (cardMiniBtn) cardMiniBtn.classList.remove("on");
+    qInput.value = val;
+    q = val.toLowerCase();
+    qClear.classList.toggle("show", val.length > 0);
+    if (V && V.classList.contains("open")) V.classList.remove("open");
+    paintNearbyPanel();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  const initQ = new URLSearchParams(location.search).get("q");
+  if (initQ) { qInput.value = initQ; q = initQ.trim().toLowerCase(); qClear.classList.toggle("show", initQ.length > 0); }
+  window.addEventListener("message", e => {
+    if (e.data && e.data.type === "filterCoupon") applyExternalQuery(e.data.q || "");
+  });
+
   const sel=document.getElementById("deadMode"); sel.value=deadMode;
   sel.onchange=()=>{deadMode=sel.value; store.set("deadMode",deadMode); render();};
 
@@ -2192,7 +2221,7 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       <dl>${detailRows(c)}</dl>
       ${c.warn?`<div class="warn">${esc(c.warn)}</div>`:""}
       ${c.tip?`<div class="tip">${esc(c.tip)}</div>`:""}
-      <div class="card-foot">${c.link?`<a class="card-link" href="${c.link}" target="_blank" rel="noopener">開啟${c.id==="donki"?"電子優惠券":"優惠頁面"} ${I.ext}</a>`:""}<button type="button" class="card-share" data-share="${c.id}" aria-label="分享 ${esc(c.name)}">📤 分享</button></div>
+      <div class="card-foot">${c.link?`<a class="card-link" href="${c.link}" target="_blank" rel="noopener">開啟${c.id==="donki"?"電子優惠券":"優惠頁面"} ${I.ext}</a>`:""}<span style="margin-left:auto;display:inline-flex;gap:5px;flex-wrap:wrap">${IS_EMBED?`<button type="button" class="card-share" style="margin-left:0;background:var(--green-soft);color:var(--green);border-color:rgba(29,107,71,.24)" data-addtrip="${c.id}">📅 加入行程</button>`:""}<button type="button" class="card-share" style="margin-left:0" data-share="${c.id}" aria-label="分享 ${esc(c.name)}">📤 分享</button></span></div>
     </div></article>`;
   }
 
@@ -2390,8 +2419,8 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     const topBanner = !hasImg
       ? `<div class="vmeta-cover ${bv.type==="logo"?"":"is-sign-v"}" style="background:${bv.bg};color:${bv.fg}">${bv.type==="logo"?`<div class="cov-logo"><img src="img/logos/${bv.file}" alt="${esc(c.name)} LOGO"></div>`:""}<div class="vmeta-cover-in"><span class="vmeta-cover-cat">${cm.icon} ${esc(c.cat)}｜${esc(AREA[c.area]||"")}</span><div class="vmeta-cover-title">${esc(c.name)}</div>${bv.sub?`<div class="vmeta-cover-sub">${esc(bv.sub)}</div>`:""}</div></div>`
       : "";
-    const actions = (c.link || hasImg || c.isCustom)
-      ? `<div class="vactions">${c.link?`<a class="vbtn ${!hasImg?"full":""}" href="${c.link}" target="_blank" rel="noopener">${linkLabel} ${I.ext}</a>`:""}${hasImg?`<button type="button" class="vbtn sec" id="vZoomBtn">${I.zoom} 放大掃碼模式</button>`:""}${c.isCustom?`<button type="button" class="vbtn sec" id="vEditCustomBtn">編輯自訂卡片</button>`:""}</div>`
+    const actions = (c.link || hasImg || c.isCustom || IS_EMBED)
+      ? `<div class="vactions">${c.link?`<a class="vbtn ${!hasImg?"full":""}" href="${c.link}" target="_blank" rel="noopener">${linkLabel} ${I.ext}</a>`:""}${hasImg?`<button type="button" class="vbtn sec" id="vZoomBtn">${I.zoom} 放大掃碼模式</button>`:""}${IS_EMBED?`<button type="button" class="vbtn sec" id="vAddTripBtn" style="background:var(--green-soft);color:var(--green);border-color:rgba(29,107,71,.25)">📅 加入假期行程</button>`:""}${c.isCustom?`<button type="button" class="vbtn sec" id="vEditCustomBtn">編輯自訂卡片</button>`:""}</div>`
       : "";
     const codeBox = code
       ? `<div class="code-pill"><span>優惠碼：</span><code>${esc(code)}</code><button type="button" data-copy="${esc(code)}">複製</button></div>`
@@ -2445,6 +2474,7 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       return;
     }
     if(e.target.closest("#vZoomBtn")) openZoom(curCoupon);
+    if(e.target.closest("#vAddTripBtn")) sendCouponToTrip(curId);
     if(e.target.closest("#vEditCustomBtn")) openCustomModal(curCoupon);
     if(e.target.closest("#vNoteSaveBtn")){
       const val = document.getElementById("vNoteInput").value.trim();
@@ -2538,6 +2568,12 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       const cardEl = st.closest(".card");
       if(cardEl) animateFavMove(cardEl, st, st.dataset.star);
       else { toggleFav(st.dataset.star); render(); }
+      return;
+    }
+    const at=e.target.closest("[data-addtrip]");
+    if(at){
+      e.stopPropagation();
+      sendCouponToTrip(at.dataset.addtrip);
       return;
     }
     const sh=e.target.closest("[data-share]");
