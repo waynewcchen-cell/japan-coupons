@@ -262,7 +262,8 @@ dd{margin:0;white-space:pre-line;color:var(--ink-2)}
 .card-share{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid rgba(33,96,158,.2);background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.25;transition:background .15s,transform .12s}
 .card-share:hover{background:rgba(33,96,158,.15)}
 .card-share:active{transform:scale(.95)}
-#shareModal{z-index:45}
+#shareModal{z-index:50}
+body.share-open .vmap-frame{visibility:hidden}
 .share-preview{background:rgba(14,76,122,.06);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.58;white-space:pre-wrap;word-break:break-word;max-height:44vh;overflow-y:auto;color:var(--ink);user-select:all}
 .share-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .sbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
@@ -2558,7 +2559,7 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   VU.onclick=()=>{ toggleUsed(curId); paintVActs(); showToast(useds.has(curId)?"已標記為使用過":"已取消使用標記"); };
   document.getElementById("vshare").onclick=()=>{ if(curId) shareCoupon(curId); };
   document.getElementById("vclose").onclick=close;
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){ if(shareModal.classList.contains("open")) shareModal.classList.remove("open"); else close(); }});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){ if(shareModal.classList.contains("open")) closeShareSheet(); else close(); }});
 
   /* Card Share (LINE / WhatsApp / Email / Native Mobile Share / Copy) */
   const shareModal=document.getElementById("shareModal"), sharePreview=document.getElementById("sharePreview"), shareBtns=document.getElementById("shareBtns");
@@ -2582,6 +2583,11 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       if(navigator.clipboard) navigator.clipboard.writeText(lastSharePayload.text).then(()=>showToast("已複製分享內容"));
     };
     shareModal.classList.add("open");
+    document.body.classList.add("share-open");
+  }
+  function closeShareSheet(){
+    shareModal.classList.remove("open");
+    document.body.classList.remove("share-open");
   }
   function shareCoupon(id){
     const c=C.find(x=>x.id===id);
@@ -2603,8 +2609,8 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     lines.push(`📲 優惠券夾：https://waynewcchen-cell.github.io/japan-coupons/`);
     openShareSheet(`日本優惠券｜${c.name}`, lines.join("\n"));
   }
-  document.getElementById("shareClose").onclick=()=>shareModal.classList.remove("open");
-  shareModal.addEventListener("click",e=>{ if(e.target===shareModal) shareModal.classList.remove("open"); });
+  document.getElementById("shareClose").onclick=closeShareSheet;
+  shareModal.addEventListener("click",e=>{ if(e.target===shareModal) closeShareSheet(); });
 
   /* Custom Coupons CRUD (with 900px auto-compressed screenshots) + JSON Export / Import Backup */
   const customModal=document.getElementById("customModal"), customForm=document.getElementById("customForm"),
