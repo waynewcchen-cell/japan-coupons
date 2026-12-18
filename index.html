@@ -258,6 +258,19 @@ dd{margin:0;white-space:pre-line;color:var(--ink-2)}
 .warn{font-size:12.5px;background:var(--red-soft);color:#8a1c1c;border-radius:10px;padding:7px 10px;line-height:1.45;font-weight:600}
 .card a.card-link{display:inline-flex;align-items:center;gap:4px;color:var(--red);font-weight:700;font-size:12.5px;text-decoration:none;margin-top:2px}
 .card a.card-link:hover{text-decoration:underline}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap}
+.card-share{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid rgba(33,96,158,.2);background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.25;transition:background .15s,transform .12s}
+.card-share:hover{background:rgba(33,96,158,.15)}
+.card-share:active{transform:scale(.95)}
+#shareModal{z-index:45}
+.share-preview{background:rgba(14,76,122,.06);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.58;white-space:pre-wrap;word-break:break-word;max-height:44vh;overflow-y:auto;color:var(--ink);user-select:all}
+.share-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+.sbtn:hover{filter:brightness(.96)}
+.sbtn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.sbtn.line{background:#06c755;border-color:#06c755;color:#fff}
+.sbtn.wa{background:#25d366;border-color:#25d366;color:#fff}
+.sbtn.ice{background:var(--blue-soft);border-color:rgba(33,96,158,.24);color:var(--blue)}
 
 /* Compact List View */
 .grid.list-mode{grid-template-columns:1fr;gap:8px}
@@ -923,6 +936,13 @@ html[data-sky="night"] #zoomBox,html[data-sky="night"] #zoomBar{background:#fff;
 html[data-sky="night"] #zoomBar b{color:#1f1b18}
 html[data-sky="night"] #zoomBar button{background:#1f1b18;color:#fff}
 html[data-sky="night"] .sheet{background:#111e38;border-color:rgba(168,204,255,.24)}
+html[data-sky="night"] .card-share{background:rgba(96,165,250,.18);color:#bfdbfe;border-color:rgba(147,197,253,.3)}
+html[data-sky="night"] .share-preview{background:rgba(255,255,255,.07);color:#eef6ff;border-color:rgba(168,204,255,.24)}
+html[data-sky="night"] .sbtn{background:#18294a;color:#eef6ff;border-color:rgba(168,204,255,.26)}
+html[data-sky="night"] .sbtn.primary{background:#ef4444;border-color:#ef4444;color:#fff}
+html[data-sky="night"] .sbtn.line{background:#06c755;border-color:#06c755;color:#fff}
+html[data-sky="night"] .sbtn.wa{background:#25d366;border-color:#25d366;color:#fff}
+html[data-sky="night"] .sbtn.ice{background:rgba(96,165,250,.22);border-color:rgba(147,197,253,.35);color:#dbeafe}
 html[data-sky="night"] .calc-in,html[data-sky="night"] .calc-presets button,html[data-sky="night"] .calc-rates input{
   background:#0b1529;color:var(--ink);border-color:rgba(168,204,255,.26);
 }
@@ -1153,6 +1173,9 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     </button>
     <b id="vtitle"></b>
     <div class="vbar-acts">
+      <button id="vshare" type="button" class="vicon" aria-label="分享優惠券" title="分享此優惠券">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
       <button id="vused" type="button" class="vicon vused" aria-label="標記已使用" title="標記本次已使用">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
       </button>
@@ -1314,6 +1337,20 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       </button>
     </div>
     <div id="installBody"></div>
+  </div>
+</div>
+
+<!-- Card Share Sheet (LINE / WhatsApp / Email / Native Share / Copy) -->
+<div class="sheet-bg" id="shareModal" role="dialog" aria-modal="true" aria-label="分享優惠券">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <b id="shareModalTitle">📤 分享優惠券</b>
+      <button type="button" class="sheet-close" id="shareClose" aria-label="關閉分享視窗">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="share-preview" id="sharePreview"></div>
+    <div class="share-btns" id="shareBtns"></div>
   </div>
 </div>
 
@@ -2154,7 +2191,7 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       <dl>${detailRows(c)}</dl>
       ${c.warn?`<div class="warn">${esc(c.warn)}</div>`:""}
       ${c.tip?`<div class="tip">${esc(c.tip)}</div>`:""}
-      ${c.link?`<div><a class="card-link" href="${c.link}" target="_blank" rel="noopener">開啟${c.id==="donki"?"電子優惠券":"優惠頁面"} ${I.ext}</a></div>`:""}
+      <div class="card-foot">${c.link?`<a class="card-link" href="${c.link}" target="_blank" rel="noopener">開啟${c.id==="donki"?"電子優惠券":"優惠頁面"} ${I.ext}</a>`:""}<button type="button" class="card-share" data-share="${c.id}" aria-label="分享 ${esc(c.name)}">📤 分享</button></div>
     </div></article>`;
   }
 
@@ -2502,6 +2539,12 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       else { toggleFav(st.dataset.star); render(); }
       return;
     }
+    const sh=e.target.closest("[data-share]");
+    if(sh){
+      e.stopPropagation();
+      shareCoupon(sh.dataset.share);
+      return;
+    }
     if(e.target.closest("a")) return;
     const el=e.target.closest(".card"); if(!el) return;
     const c=C.find(x=>x.id===el.dataset.id); if(c) open(c);
@@ -2513,8 +2556,55 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   });
   VF.onclick=()=>{ toggleFav(curId); paintVActs(); VF.classList.remove("popping"); void VF.offsetWidth; VF.classList.add("popping"); showToast(favs.has(curId)?"已加入我的最愛":"已取消最愛"); };
   VU.onclick=()=>{ toggleUsed(curId); paintVActs(); showToast(useds.has(curId)?"已標記為使用過":"已取消使用標記"); };
+  document.getElementById("vshare").onclick=()=>{ if(curId) shareCoupon(curId); };
   document.getElementById("vclose").onclick=close;
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){ if(shareModal.classList.contains("open")) shareModal.classList.remove("open"); else close(); }});
+
+  /* Card Share (LINE / WhatsApp / Email / Native Mobile Share / Copy) */
+  const shareModal=document.getElementById("shareModal"), sharePreview=document.getElementById("sharePreview"), shareBtns=document.getElementById("shareBtns");
+  let lastSharePayload={ title:"", text:"" };
+  function openShareSheet(title, text){
+    lastSharePayload={ title, text };
+    document.getElementById("shareModalTitle").textContent="📤 分享優惠券";
+    sharePreview.textContent=text;
+    const lineUrl=`https://line.me/R/share?text=${encodeURIComponent(text)}`;
+    const waUrl=`https://wa.me/?text=${encodeURIComponent(text)}`;
+    const mailUrl=`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}`;
+    const canNative=!!(navigator.share);
+    shareBtns.innerHTML=
+      (canNative?`<button type="button" class="sbtn primary" id="sNativeBtn">📱 手機系統分享</button>`:"")+
+      `<a class="sbtn line" href="${lineUrl}" target="_blank" rel="noopener">💬 LINE</a>`+
+      `<a class="sbtn wa" href="${waUrl}" target="_blank" rel="noopener">🟢 WhatsApp</a>`+
+      `<a class="sbtn ice" href="${mailUrl}">✉️ Email</a>`+
+      `<button type="button" class="sbtn" id="sCopyBtn">📋 複製文字</button>`;
+    if(canNative) document.getElementById("sNativeBtn").onclick=()=>navigator.share({ title:lastSharePayload.title, text:lastSharePayload.text }).catch(()=>{});
+    document.getElementById("sCopyBtn").onclick=()=>{
+      if(navigator.clipboard) navigator.clipboard.writeText(lastSharePayload.text).then(()=>showToast("已複製分享內容"));
+    };
+    shareModal.classList.add("open");
+  }
+  function shareCoupon(id){
+    const c=C.find(x=>x.id===id);
+    if(!c) return;
+    const lines=[`🎫 【日本優惠券】${c.name}`];
+    if(c.deal) lines.push(`💰 優惠：${c.deal}`);
+    lines.push(`🏷️ 分類：${c.cat}${AREA[c.area]?" ｜ 地區："+AREA[c.area]:""}`);
+    lines.push(`📅 期限：${c._s?c._s.t:(c.end||"未標期限")}`);
+    if(c.stores) lines.push(`📍 地點：${c.stores}`);
+    if(c.cond) lines.push(`📋 條件：${c.cond}`);
+    if(c.how) lines.push(`💡 使用：${c.how}`);
+    if(c.warn) lines.push(`⚠️ 注意：${c.warn}`);
+    if(c.tip) lines.push(`✨ 備註：${c.tip}`);
+    const note=(cardNotes[c.id]||"").trim();
+    if(note) lines.push(`📝 個人筆記：${note}`);
+    const mapQ=buildMapQuery(c);
+    if(mapQ) lines.push("", `🗺️ Google 地圖：https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}`);
+    if(c.link) lines.push(`🔗 優惠頁面：${c.link}`);
+    lines.push(`📲 優惠券夾：https://waynewcchen-cell.github.io/japan-coupons/`);
+    openShareSheet(`日本優惠券｜${c.name}`, lines.join("\n"));
+  }
+  document.getElementById("shareClose").onclick=()=>shareModal.classList.remove("open");
+  shareModal.addEventListener("click",e=>{ if(e.target===shareModal) shareModal.classList.remove("open"); });
 
   /* Custom Coupons CRUD (with 900px auto-compressed screenshots) + JSON Export / Import Backup */
   const customModal=document.getElementById("customModal"), customForm=document.getElementById("customForm"),
