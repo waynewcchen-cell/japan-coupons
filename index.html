@@ -316,8 +316,10 @@ footer{margin:26px 0 20px;padding:18px;background:linear-gradient(155deg,rgba(25
 #toTop.show{display:flex}
 
 /* Fullscreen Viewer */
-.viewer{position:fixed;inset:0;height:100vh;height:100dvh;z-index:25;background:#f7f5f1;display:none;flex-direction:column}
+.viewer{position:fixed;inset:0;height:100vh;height:100dvh;z-index:25;background:#f7f5f1;display:none;flex-direction:column;transform-origin:center center;transition:transform 240ms cubic-bezier(.22,1,.36,1),opacity 240ms ease,border-radius 240ms ease}
 .viewer.open{display:flex}
+.viewer.closing{pointer-events:none;overflow:hidden;border-radius:18px;box-shadow:0 18px 44px rgba(24,36,54,.22)}
+@media (prefers-reduced-motion:reduce){.viewer{transition:none}}
 .vbar{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:rgba(255,253,250,.96);backdrop-filter:blur(10px)}
 .vbar-in{max-width:700px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .vbar b{font-size:15.5px;font-weight:800;flex:1;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2385,7 +2387,7 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   const V=document.getElementById("viewer"), VM=document.getElementById("vmeta"), VI=document.getElementById("vimgs"),
         VS=document.getElementById("vscroll"), VF=document.getElementById("vfav"), VU=document.getElementById("vused"), VH=document.getElementById("vhint");
   const ZB=document.getElementById("zoomBox"), ZS=document.getElementById("zoomScroll");
-  let curId=null, curCoupon=null, lastFocus=null;
+  let curId=null, curCoupon=null, lastFocus=null, openOriginRect=null, isViewerClosing=false, viewerCloseTimer=0;
   function paintVActs(){
     const onFav=favs.has(curId), onUsed=useds.has(curId);
     VF.innerHTML=onFav?I.starF:I.starO;
@@ -2417,8 +2419,16 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     return `${cleanName} 日本`;
   }
 
-  function open(c){
+  function open(c, sourceCardEl){
+    if(viewerCloseTimer){ clearTimeout(viewerCloseTimer); viewerCloseTimer=0; }
+    isViewerClosing=false;
+    V.classList.remove("closing");
+    V.style.transform="";
+    V.style.opacity="";
     lastFocus = document.activeElement;
+    const cardNode = sourceCardEl || document.querySelector(`#list .card[data-id="${CSS.escape(c.id)}"]`);
+    const titleNode = cardNode ? (cardNode.querySelector(".name") || cardNode) : null;
+    openOriginRect = titleNode ? titleNode.getBoundingClientRect() : null;
     curId=c.id; curCoupon=c;
     document.getElementById("vtitle").textContent=c.name;
     const code=extractCode(c), hasImg=(c.img&&c.img.length>0), cm=catMeta(c);
@@ -2512,7 +2522,37 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     close();
   });
 
-  const hideViewer=()=>{ ZB.classList.remove("open"); if(!V.classList.contains("open")) return; V.classList.remove("open"); render(); if(lastFocus && lastFocus.focus) lastFocus.focus(); };
+  const finalizeHideViewer=()=>{
+    if(viewerCloseTimer){ clearTimeout(viewerCloseTimer); viewerCloseTimer=0; }
+    isViewerClosing=false;
+    V.classList.remove("open","closing");
+    V.style.transform="";
+    V.style.opacity="";
+    render();
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+  const hideViewer=()=>{
+    ZB.classList.remove("open");
+    if(!V.classList.contains("open") || isViewerClosing) return;
+    if(reducedMotion){ finalizeHideViewer(); return; }
+    const cardNode = curId ? document.querySelector(`#list .card[data-id="${CSS.escape(curId)}"]`) : null;
+    const titleNode = cardNode ? (cardNode.querySelector(".name") || cardNode) : null;
+    const liveRect = titleNode ? titleNode.getBoundingClientRect() : null;
+    const targetRect = (liveRect && liveRect.width > 0 && liveRect.height > 0) ? liveRect : openOriginRect;
+    isViewerClosing=true;
+    V.classList.add("closing");
+    void V.offsetWidth;
+    if(targetRect && targetRect.width > 0){
+      const dx = (targetRect.left + targetRect.width / 2) - (window.innerWidth / 2);
+      const dy = (targetRect.top + targetRect.height / 2) - (window.innerHeight / 2);
+      const sc = Math.max(0.14, Math.min(0.42, targetRect.width / Math.max(1, window.innerWidth)));
+      V.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+    } else {
+      V.style.transform = "scale(0.92)";
+    }
+    V.style.opacity = "0";
+    viewerCloseTimer = setTimeout(finalizeHideViewer, 250);
+  };
   const close=()=>{ if(ZB.classList.contains("open")){ ZB.classList.remove("open"); return; } if(wxModal.classList.contains("open")){ wxModal.classList.remove("open"); return; } if(cityModal.classList.contains("open")){ cityModal.classList.remove("open"); return; } const cm=document.getElementById("customModal"); if(cm&&cm.classList.contains("open")){ cm.classList.remove("open"); return; } const instM=document.getElementById("installModal"); if(instM&&instM.classList.contains("open")){ instM.classList.remove("open"); return; } if(calcM.classList.contains("open")){ calcM.classList.remove("open"); return; } if(!V.classList.contains("open")) return; if(history.state&&history.state.v) history.back(); else hideViewer(); };
   window.addEventListener("popstate",hideViewer);
 
@@ -2609,11 +2649,11 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     }
     if(e.target.closest("a")) return;
     const el=e.target.closest(".card"); if(!el) return;
-    const c=C.find(x=>x.id===el.dataset.id); if(c) open(c);
+    const c=C.find(x=>x.id===el.dataset.id); if(c) open(c, el);
   });
   document.getElementById("list").addEventListener("keydown",e=>{
     if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){
-      e.preventDefault(); const c=C.find(x=>x.id===e.target.dataset.id); if(c) open(c);
+      e.preventDefault(); const c=C.find(x=>x.id===e.target.dataset.id); if(c) open(c, e.target);
     }
   });
   VF.onclick=()=>{ toggleFav(curId); paintVActs(); VF.classList.remove("popping"); void VF.offsetWidth; VF.classList.add("popping"); showToast(favs.has(curId)?"已加入我的最愛":"已取消最愛"); };
