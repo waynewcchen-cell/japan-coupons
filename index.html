@@ -2185,7 +2185,7 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     const tag = `<span class="pill-tag">${c.link?I.globe+" 電子券":I.note+" 備忘卡"}</span>`;
     if(b.type === "logo"){
       return `<div class="cover has-logo" style="background:${b.bg};color:${b.fg}">
-        <div class="cov-logo"><img loading="lazy" decoding="async" src="img/logos/${b.file}" alt="${esc(c.name)} LOGO"></div>
+        <div class="cov-logo"><img loading="lazy" decoding="async" src="img/logos/${b.file}" alt="${esc(c.name)} LOGO" onerror="this.style.display='none'"></div>
         <div class="cov-txt"><div class="cov-title">${esc(b.title)}</div><div class="cov-sub">${esc(b.sub)}</div></div>
         ${tag}
       </div>`;
@@ -2197,13 +2197,20 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     </div>`;
   }
 
+  /* Broken-image safety net: if a coupon thumbnail fails to load, swap in the branded gradient cover (never show a broken icon) */
+  window.__cpImgFallback = (imgEl, id) => {
+    const c = C.find(x => x.id === id);
+    const th = imgEl && imgEl.closest(".thumb");
+    if (!c || !th) { if (imgEl) imgEl.style.display = "none"; return; }
+    th.outerHTML = brandCover(c);
+  };
   const imgSrc = f => /^data:|^https?:\/\//i.test(f) ? f : `img/${f}`;
   function card(c, isNearMatch){
     const s=c._s, isFav=favs.has(c.id), isUsed=useds.has(c.id);
     const hl=extractHighlight(c.deal);
     const hasNote = !!(cardNotes[c.id] && cardNotes[c.id].trim());
     const thumb = (c.img && c.img.length)
-      ? `<div class="thumb"><img loading="lazy" decoding="async" src="${imgSrc(c.img[0])}" alt="${esc(c.name)} 優惠券"><span class="pill-tag">${I.qr} ${c.isCustom?"自訂券面":"離線券面"}</span>${c.img.length>1?`<span class="count2">${c.img.length} 頁</span>`:""}</div>`
+      ? `<div class="thumb"><img loading="lazy" decoding="async" src="${imgSrc(c.img[0])}" alt="${esc(c.name)} 優惠券" onerror="window.__cpImgFallback(this,'${c.id}')"><span class="pill-tag">${I.qr} ${c.isCustom?"自訂券面":"離線券面"}</span>${c.img.length>1?`<span class="count2">${c.img.length} 頁</span>`:""}</div>`
       : brandCover(c);
     return `<article tabindex="0" role="button" class="card ${s.k==="dead"?"dead":""} ${isFav?"isfav":""} ${isUsed?"isused":""}" data-id="${c.id}">
       <button class="star ${isFav?"on":""}" type="button" data-star="${c.id}" aria-label="${isFav?"取消最愛":"加入最愛"}">${isFav?I.starF:I.starO}</button>
@@ -2418,7 +2425,7 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
     const linkLabel=c.link&&/\.pdf($|\?)/i.test(c.link)?"開啟內建 PDF 券面":(c.id==="donki"?"開啟唐吉訶德電子券":"開啟官方優惠券頁面");
     const bv = !hasImg ? getBrandVisual(c) : null;
     const topBanner = !hasImg
-      ? `<div class="vmeta-cover ${bv.type==="logo"?"":"is-sign-v"}" style="background:${bv.bg};color:${bv.fg}">${bv.type==="logo"?`<div class="cov-logo"><img src="img/logos/${bv.file}" alt="${esc(c.name)} LOGO"></div>`:""}<div class="vmeta-cover-in"><span class="vmeta-cover-cat">${cm.icon} ${esc(c.cat)}｜${esc(AREA[c.area]||"")}</span><div class="vmeta-cover-title">${esc(c.name)}</div>${bv.sub?`<div class="vmeta-cover-sub">${esc(bv.sub)}</div>`:""}</div></div>`
+      ? `<div class="vmeta-cover ${bv.type==="logo"?"":"is-sign-v"}" style="background:${bv.bg};color:${bv.fg}">${bv.type==="logo"?`<div class="cov-logo"><img src="img/logos/${bv.file}" alt="${esc(c.name)} LOGO" onerror="this.style.display='none'"></div>`:""}<div class="vmeta-cover-in"><span class="vmeta-cover-cat">${cm.icon} ${esc(c.cat)}｜${esc(AREA[c.area]||"")}</span><div class="vmeta-cover-title">${esc(c.name)}</div>${bv.sub?`<div class="vmeta-cover-sub">${esc(bv.sub)}</div>`:""}</div></div>`
       : "";
     const actions = (c.link || hasImg || c.isCustom || IS_EMBED)
       ? `<div class="vactions">${c.link?`<a class="vbtn ${!hasImg?"full":""}" href="${c.link}" target="_blank" rel="noopener">${linkLabel} ${I.ext}</a>`:""}${hasImg?`<button type="button" class="vbtn sec" id="vZoomBtn">${I.zoom} 放大掃碼模式</button>`:""}${IS_EMBED?`<button type="button" class="vbtn sec" id="vAddTripBtn" style="background:var(--green-soft);color:var(--green);border-color:rgba(29,107,71,.25)">📅 加入假期行程</button>`:""}${c.isCustom?`<button type="button" class="vbtn sec" id="vEditCustomBtn">編輯自訂卡片</button>`:""}</div>`
@@ -2454,7 +2461,7 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
 
     VI.innerHTML = (hasImg
       ? `<div class="vimg-bar"><span>${I.qr} 點擊券面圖片可全螢幕放大給店員掃碼</span><span>${c.img.length>1?`共 ${c.img.length} 頁`:""}</span></div>`+
-        c.img.map(f=>`<img decoding="async" src="${imgSrc(f)}" data-zoom="1" alt="${esc(c.name)} 優惠券">`).join("")
+        c.img.map(f=>`<img decoding="async" src="${imgSrc(f)}" data-zoom="1" alt="${esc(c.name)} 優惠券" onerror="this.outerHTML='<div class=&quot;vmap-off&quot;>券面圖片暫時無法載入（離線時請先於首頁按「下載全部券面」）</div>'">`).join("")
       : "") + mapHtml;
 
     VH.innerHTML = I.bulb + " " + (hasImg
@@ -2474,6 +2481,8 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
   }
 
   VM.addEventListener("click",e=>{
+    /* Buttons / links inside the viewer must never trigger the click-anywhere-to-close handler below */
+    if(e.target.closest("a,button,input,textarea,select,label")) e.stopPropagation();
     const cp=e.target.closest("[data-copy]");
     if(cp){
       const val=cp.dataset.copy;
@@ -2492,7 +2501,16 @@ html[data-sky="night"] .toast,html[data-sky="night"] .updbar{
       showToast(val ? "已儲存個人筆記" : "已清除筆記");
     }
   });
-  VI.addEventListener("click",e=>{ if(e.target.closest("[data-zoom]")) openZoom(curCoupon); });
+  VI.addEventListener("click",e=>{ if(e.target.closest("[data-zoom]")){ e.stopPropagation(); openZoom(curCoupon); } });
+
+  /* Expanded coupon viewer: tap anywhere on blank / non-interactive areas to collapse it (touch friendly for phone & iPad) */
+  VS.addEventListener("click",e=>{
+    if(!V.classList.contains("open") || ZB.classList.contains("open")) return;
+    if(e.target.closest("a,button,input,textarea,select,label,iframe,[data-zoom],[data-copy],.vnote-box,.vmap-box,.code-pill,.vactions")) return;
+    const sel = window.getSelection && window.getSelection();
+    if(sel && String(sel).length > 0) return;
+    close();
+  });
 
   const hideViewer=()=>{ ZB.classList.remove("open"); if(!V.classList.contains("open")) return; V.classList.remove("open"); render(); if(lastFocus && lastFocus.focus) lastFocus.focus(); };
   const close=()=>{ if(ZB.classList.contains("open")){ ZB.classList.remove("open"); return; } if(wxModal.classList.contains("open")){ wxModal.classList.remove("open"); return; } if(cityModal.classList.contains("open")){ cityModal.classList.remove("open"); return; } const cm=document.getElementById("customModal"); if(cm&&cm.classList.contains("open")){ cm.classList.remove("open"); return; } const instM=document.getElementById("installModal"); if(instM&&instM.classList.contains("open")){ instM.classList.remove("open"); return; } if(calcM.classList.contains("open")){ calcM.classList.remove("open"); return; } if(!V.classList.contains("open")) return; if(history.state&&history.state.v) history.back(); else hideViewer(); };
